@@ -400,9 +400,9 @@ Growth Operator: filip-sudermann.com
 Instagram: @filip.sudermann
 ```
 
-**Betreff:** „Inspiration für <ihre Welt>“ mit einem Begriff, den nur dieser
+**Betreff:** „Inspiration für dich & <ihre Community>“ mit einem Begriff, den nur dieser
 Creator benutzt (Community-Name, Name der Follower, Marke), z. B.
-„Inspiration für deine Moonies“, „Inspiration für deine Baddies“. Kurz, kein
+„Inspiration für dich & deine Moonies“, „Inspiration für dich & deine Baddies“; ohne eigenen Begriff „Inspiration für dich & deine Frauen“. Kurz, kein
 Zitat, kein „kurz dazu“, keine Zahlen. Follow-ups: „Re: <Betreff>“. Anrede
 im Tonfall des Creators („Deinen“ groß, wenn er so schreibt). Muster von
 Filip am 29.11.2026 abgenommen.

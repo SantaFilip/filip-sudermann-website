@@ -106,7 +106,7 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
 
 ## Outreach (siehe Agent, Schritt 6b)
 
-- **Betreff:** „Inspiration für <ihre Welt>“, z. B. „Inspiration für deine
+- **Betreff:** „Inspiration für dich & <ihre Community>“, z. B. „Inspiration für dich & deine
   Moonies“; Follow-ups „Re: …“. Kein Zitat im Betreff.
 - **Einstieg:** ein echtes Kommentar-Zitat oder das Reel-Muster. Keine nackten
   Viewzahlen als Einstieg.
