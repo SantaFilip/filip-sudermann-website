@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
 import PageNotFound from '@/lib/PageNotFound';
@@ -451,6 +451,69 @@ function Hintergrund({ geschlecht }) {
   );
 }
 
+// Zoomen und Schieben wie in Figma (Filip, 29.11.2026, fuer den Loom):
+// Strg/Cmd + Mausrad (bzw. Trackpad-Pinch) zoomt zum Mauszeiger hin, Maus
+// gedrueckt halten und ziehen schiebt das Board. Browser-Zoom hilft hier nicht,
+// weil das Board sich immer auf die Fensterbreite einpasst.
+function useZoomUndSchieben(aktiv) {
+  const [zoom, setZoom] = useState(1);
+  const zoomRef = useRef(1);
+  const anker = useRef(null);
+
+  useEffect(() => {
+    if (!aktiv) return undefined;
+    const rad = (e) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const alt = zoomRef.current;
+      const neu = Math.min(4, Math.max(1, alt * Math.exp(-e.deltaY * 0.0025)));
+      if (neu === alt) return;
+      anker.current = { x: (window.scrollX + e.clientX) / alt, y: (window.scrollY + e.clientY) / alt, cx: e.clientX, cy: e.clientY, neu };
+      zoomRef.current = neu;
+      setZoom(neu);
+    };
+    let zieh = null;
+    const runter = (e) => {
+      if (e.button !== 0 || e.target.closest('a, button, input, textarea, select')) return;
+      // Sonst startet der Browser auf Bildern sein eigenes Ziehen und das Board bewegt sich nicht
+      e.preventDefault();
+      zieh ={ x: e.clientX, y: e.clientY, sx: window.scrollX, sy: window.scrollY };
+      document.body.style.cursor = 'grabbing';
+      document.body.style.userSelect = 'none';
+    };
+    const bewegen = (e) => {
+      // behavior instant: die Website scrollt sonst weich (index.css) und hinkt hinterher
+      if (zieh) window.scrollTo({ left: zieh.sx - (e.clientX - zieh.x), top: zieh.sy - (e.clientY - zieh.y), behavior: 'instant' });
+    };
+    const hoch = () => {
+      zieh = null;
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+    };
+    window.addEventListener('wheel', rad, { passive: false });
+    window.addEventListener('mousedown', runter);
+    window.addEventListener('mousemove', bewegen);
+    window.addEventListener('mouseup', hoch);
+    return () => {
+      window.removeEventListener('wheel', rad);
+      window.removeEventListener('mousedown', runter);
+      window.removeEventListener('mousemove', bewegen);
+      window.removeEventListener('mouseup', hoch);
+      hoch();
+    };
+  }, [aktiv]);
+
+  // Nach dem Zoomen so scrollen, dass der Punkt unter dem Mauszeiger stehen bleibt
+  useLayoutEffect(() => {
+    const a = anker.current;
+    if (!a) return;
+    anker.current = null;
+    window.scrollTo({ left: a.x * a.neu - a.cx, top: a.y * a.neu - a.cy, behavior: 'instant' });
+  }, [zoom]);
+
+  return zoom;
+}
+
 export default function Pitch() {
   const { slug } = useParams();
   const [params] = useSearchParams();
@@ -461,19 +524,32 @@ export default function Pitch() {
   // Tab-Titel = Titel des Deck-Links im Loom (Filip, 29.11.2026)
   useNurPerLink(c ? `${c.fullName} – Potenzialanalyse` : 'Seite nicht gefunden');
   const vw = useFensterBreite();
+  const { t } = useLanguage();
+  const nutzerZoom = useZoomUndSchieben(vw >= DESKTOP);
   if (!c) return <PageNotFound />;
-  // Desktop: das ganze Board passt auf den Bildschirm wie in Figma
-  const boardZoom = vw >= DESKTOP ? Math.min(1, vw / BOARD_BREITE) : 1;
+  // Desktop: das ganze Board passt auf den Bildschirm wie in Figma, dazu der
+  // eigene Zoom (Strg + Mausrad)
+  const boardZoom = (vw >= DESKTOP ? Math.min(1, vw / BOARD_BREITE) : 1) * nutzerZoom;
 
   return (
+    // data-lenis-prevent: kein Smooth-Scrolling der Website auf dem Deck, sonst
+    // ruckeln Zoomen und Schieben
     <div
-      className="relative isolate min-h-screen text-[#111]"
+      data-lenis-prevent
+      className={`relative isolate min-h-screen text-[#111] ${nutzerZoom > 1 ? 'cursor-grab' : ''}`}
       style={neu ? undefined : {
         background: c.background || 'radial-gradient(circle at 15% 20%, #f6e8f3 0%, transparent 45%), radial-gradient(circle at 85% 30%, #e6e9fb 0%, transparent 50%), radial-gradient(circle at 50% 90%, #f3e6f7 0%, transparent 55%), #eee9f6',
       }}
     >
       {neu && <Hintergrund geschlecht={geschlecht} />}
       <div className={`flex min-h-screen flex-col ${neu ? '' : 'bg-[radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:22px_22px]'}`}>
+        {/* Kopfzeile wie auf der Website, schlank: Logo links, Erstgespraech rechts */}
+        <header className="relative z-10 border-b border-black/10 bg-background">
+          <div className="flex h-16 items-center justify-between gap-4 px-5 lg:px-10">
+            <Link to="/" className="font-heading text-lg font-bold tracking-tight">Filip Sudermann</Link>
+            <Link to="/#beratung" className="btn-fill relative z-0 whitespace-nowrap bg-foreground px-5 py-2.5 text-sm font-medium text-white">{t.nav.cta}</Link>
+          </div>
+        </header>
         <main className="flex flex-col gap-12 px-4 py-10 lg:w-max lg:flex-row lg:items-start lg:gap-10 lg:px-[120px] lg:py-[100px]" style={{ zoom: boardZoom }}>
           {/* Gelbe und gruene Box gleich hoch */}
           <div className="flex flex-col gap-12 lg:flex-row lg:items-stretch lg:gap-10">
@@ -488,13 +564,16 @@ export default function Pitch() {
             <RoadMap unten={Boolean(c.website)} stil={c.roadmapStil} neu={neu} />
           </div>
         </main>
-        {/* Pflichtangaben und Link zur Startseite, ganz unten und schwarz (Filip, 29.11.2026) */}
-        <footer className="mt-auto pb-6 pt-4 text-center text-[13px] font-medium text-[#111]">
-          <Link to="/" className="hover:underline">filip-sudermann.com</Link>
-          <span className="mx-2">·</span>
-          <Link to="/impressum" className="hover:underline">Impressum</Link>
-          <span className="mx-2">·</span>
-          <Link to="/datenschutz" className="hover:underline">Datenschutz</Link>
+        {/* Fusszeile als eigene Leiste, schneidet den Hintergrund nicht mehr (Filip, 29.11.2026) */}
+        <footer className="relative z-10 mt-auto border-t border-black/10 bg-background">
+          <div className="flex flex-col items-center justify-between gap-2 px-5 py-4 text-[13px] font-medium text-[#111] sm:flex-row lg:px-10">
+            <Link to="/" className="font-heading text-base font-bold tracking-tight hover:underline">Filip Sudermann</Link>
+            <div>
+              <Link to="/impressum" className="hover:underline">Impressum</Link>
+              <span className="mx-2">·</span>
+              <Link to="/datenschutz" className="hover:underline">Datenschutz</Link>
+            </div>
+          </div>
         </footer>
       </div>
     </div>
