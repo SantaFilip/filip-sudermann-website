@@ -473,7 +473,7 @@ export default function Pitch() {
       }}
     >
       {neu && <Hintergrund geschlecht={geschlecht} />}
-      <div className={`min-h-screen ${neu ? '' : 'bg-[radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:22px_22px]'}`}>
+      <div className={`flex min-h-screen flex-col ${neu ? '' : 'bg-[radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:22px_22px]'}`}>
         <main className="flex flex-col gap-12 px-4 py-10 lg:w-max lg:flex-row lg:items-start lg:gap-10 lg:px-[120px] lg:py-[100px]" style={{ zoom: boardZoom }}>
           {/* Gelbe und gruene Box gleich hoch */}
           <div className="flex flex-col gap-12 lg:flex-row lg:items-stretch lg:gap-10">
@@ -488,8 +488,10 @@ export default function Pitch() {
             <RoadMap unten={Boolean(c.website)} stil={c.roadmapStil} neu={neu} />
           </div>
         </main>
-        {/* Pflichtangaben: auch die Pitch-Seiten brauchen Impressum und Datenschutz */}
-        <footer className="pb-6 text-center text-[12px] text-black/50">
+        {/* Pflichtangaben und Link zur Startseite, ganz unten und schwarz (Filip, 29.11.2026) */}
+        <footer className="mt-auto pb-6 pt-4 text-center text-[13px] font-medium text-[#111]">
+          <Link to="/" className="hover:underline">filip-sudermann.com</Link>
+          <span className="mx-2">·</span>
           <Link to="/impressum" className="hover:underline">Impressum</Link>
           <span className="mx-2">·</span>
           <Link to="/datenschutz" className="hover:underline">Datenschutz</Link>
