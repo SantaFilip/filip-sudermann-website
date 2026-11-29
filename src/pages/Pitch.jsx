@@ -524,7 +524,6 @@ export default function Pitch() {
   // Tab-Titel = Titel des Deck-Links im Loom (Filip, 29.11.2026)
   useNurPerLink(c ? `${c.fullName} – Potenzialanalyse` : 'Seite nicht gefunden');
   const vw = useFensterBreite();
-  const { t } = useLanguage();
   const nutzerZoom = useZoomUndSchieben(vw >= DESKTOP);
   if (!c) return <PageNotFound />;
   // Desktop: das ganze Board passt auf den Bildschirm wie in Figma, dazu der
@@ -539,15 +538,17 @@ export default function Pitch() {
       className={`relative isolate min-h-screen text-[#111] ${nutzerZoom > 1 ? 'cursor-grab' : ''}`}
       style={neu ? undefined : {
         background: c.background || 'radial-gradient(circle at 15% 20%, #f6e8f3 0%, transparent 45%), radial-gradient(circle at 85% 30%, #e6e9fb 0%, transparent 50%), radial-gradient(circle at 50% 90%, #f3e6f7 0%, transparent 55%), #eee9f6',
+        backgroundAttachment: 'fixed',
       }}
     >
       {neu && <Hintergrund geschlecht={geschlecht} />}
-      <div className={`flex min-h-screen flex-col ${neu ? '' : 'bg-[radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:22px_22px]'}`}>
-        {/* Kopfzeile wie auf der Website, schlank: Logo links, Erstgespraech rechts */}
-        <header className="relative z-10 border-b border-black/10 bg-background">
+      <div className={`flex min-h-screen flex-col pb-12 pt-16 ${neu ? '' : 'bg-[radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:22px_22px] [background-attachment:fixed]'}`}>
+        {/* Kopfzeile wie auf der Website, schlank: Logo links, Erstgespraech rechts.
+            Fest am oberen Rand: zoomt und wandert nicht mit dem Board (Filip, 29.11.2026) */}
+        <header className="fixed inset-x-0 top-0 z-30 border-b border-black/10 bg-background">
           <div className="flex h-16 items-center justify-between gap-4 px-5 lg:px-10">
             <Link to="/" className="font-heading text-lg font-bold tracking-tight">Filip Sudermann</Link>
-            <Link to="/#beratung" className="btn-fill relative z-0 whitespace-nowrap bg-foreground px-5 py-2.5 text-sm font-medium text-white">{t.nav.cta}</Link>
+            <Link to="/#beratung" className="btn-fill relative z-0 whitespace-nowrap bg-foreground px-5 py-2.5 text-sm font-medium text-white">Kostenloses Erstgespräch</Link>
           </div>
         </header>
         <main className="flex flex-col gap-12 px-4 py-10 lg:w-max lg:flex-row lg:items-start lg:gap-10 lg:px-[120px] lg:py-[100px]" style={{ zoom: boardZoom }}>
@@ -564,15 +565,13 @@ export default function Pitch() {
             <RoadMap unten={Boolean(c.website)} stil={c.roadmapStil} neu={neu} />
           </div>
         </main>
-        {/* Fusszeile als eigene Leiste, schneidet den Hintergrund nicht mehr (Filip, 29.11.2026) */}
-        <footer className="relative z-10 mt-auto border-t border-black/10 bg-background">
-          <div className="flex flex-col items-center justify-between gap-2 px-5 py-4 text-[13px] font-medium text-[#111] sm:flex-row lg:px-10">
-            <Link to="/" className="font-heading text-base font-bold tracking-tight hover:underline">Filip Sudermann</Link>
-            <div>
-              <Link to="/impressum" className="hover:underline">Impressum</Link>
-              <span className="mx-2">·</span>
-              <Link to="/datenschutz" className="hover:underline">Datenschutz</Link>
-            </div>
+        {/* Fusszeile als feste Leiste am unteren Rand, nur Impressum und Datenschutz
+            mittig (Filip, 29.11.2026) */}
+        <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-background">
+          <div className="flex items-center justify-center px-5 py-3 text-[13px] font-medium text-[#111]">
+            <Link to="/impressum" className="hover:underline">Impressum</Link>
+            <span className="mx-2">·</span>
+            <Link to="/datenschutz" className="hover:underline">Datenschutz</Link>
           </div>
         </footer>
       </div>
