@@ -102,8 +102,19 @@ Filip den Kontostand melden.
    Einzelanalyse der Reels.
 5. **TikTok-Videos:** `vidiq_tiktok_profile_videos`, nur wenn TikTok mehr
    Follower als Instagram hat. Sonst gilt TikTok nicht als Hauptplattform.
-6. **YouTube nie über den Namen suchen,** immer über den Handle (Skript). Kleine
-   Kanäle heißen oft anders (Nedas Kanal heißt nur „Neda“).
+6. **YouTube nie über die Namenssuche suchen,** immer über Handles (Skript).
+   Kleine Kanäle heißen oft anders (Nedas Kanal heißt nur „Neda“). Nicht nur
+   den Instagram-Handle probieren (seit 29.11.2026, Jessicas Kanal
+   @jessica-lenz fehlte): für YouTube und TikTok auch `vorname-nachname`,
+   `vornamenachname`, `vorname.nachname` sowie Marken- und Website-Namen
+   (z. B. `seeleundmagie`, `soulwhisper`). Jeden Treffer prüfen (Name, Themen,
+   Verlinkung), fremde Kanäle nicht zählen.
+7. **Kopfkommentar und Deck müssen zusammenpassen:** Jede Plattform, die im
+   Kopfkommentar mit Follower- oder Abozahl steht, gehört in `reach` (und
+   bei Video-Plattformen in `channelsLeft` und `systemPlatforms`). Bewusst
+   weggelassene Plattformen im selben Satz mit „nicht“ begründen (z. B.
+   „18 Follower, daher nicht als Kanal geführt“). Der Rechner-Test prüft das
+   und blockiert sonst den Live-Gang.
 
 Danach diese Checkliste ausfüllen. Jede Zeile hat einen Wert oder „nicht
 vorhanden (geprüft über …)“:

@@ -30,4 +30,23 @@ for (const c of CREATORS) {
   const { score } = berechnePotenzial(c);
   assert.equal(c.premium[0].price, vipPreis(score, Boolean(c.vipHoch)), `${c.slug}: VIP-Preis ${c.premium[0].price} statt ${vipPreis(score, Boolean(c.vipHoch))} (Score ${score}, vipHoch ${Boolean(c.vipHoch)})`);
 }
+// Regel seit 29.11.2026: Jede Plattform, die im Kopfkommentar einer Datendatei
+// mit Follower- oder Abozahl steht, muss auch in reach stehen. Ausnahme: Der
+// Satz begruendet ausdruecklich, warum nicht ("nicht als Kanal", "nicht
+// gezaehlt", "gehoert jemand anderem" ...), erkennbar am Wort "nicht".
+// Anlass: Jessicas YouTube-Kanal stand nur im Kommentar, nicht im Deck.
+const PLATTFORMEN = ['Instagram', 'TikTok', 'YouTube'];
+for (const d of readdirSync(ordner).filter((x) => x.endsWith('.js') && x !== 'index.js')) {
+  const quelle = (await import('node:fs')).readFileSync(new URL(d, ordner), 'utf8');
+  const kopf = quelle.slice(0, quelle.indexOf('export default'))
+    .split('\n').filter((z) => z.trim().startsWith('//')).map((z) => z.replace(/^\s*\/\/\s?/, '')).join(' ');
+  const c = CREATORS.find((x) => `${x.slug}.js` === d);
+  const imDeck = c.reach.map((x) => x.platform);
+  for (const satz of kopf.split(/\.\s+(?=[A-ZÄÖÜ])/)) {
+    const p = PLATTFORMEN.find((pl) => satz.trimStart().startsWith(pl));
+    if (!p || imDeck.includes(p) || /nicht/i.test(satz)) continue;
+    assert.ok(!/\d[\d.,]*\s*(Tsd\.|K)?\s*(Follower|Abos)/.test(satz), `${c.slug}: ${p} steht im Kopfkommentar mit Zahl, fehlt aber in reach: "${satz.trim().slice(0, 120)}"`);
+  }
+}
+
 console.log('Rechner stimmt (Excel-Basis mit Abo-Quote 0,375 %, VIP 10 % der Abo-Kaeufer, max. 15, VIP-Preis-Regel).');
