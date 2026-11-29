@@ -122,6 +122,9 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
 - **Links:** zuerst Loom, direkt dahinter der Deck-Link.
 - **Rahmen:** Gewinnbeteiligung, keine Kosten vorab, alles gehört dem Creator.
 - **Abschluss:** eine Ja/Nein-Frage.
+- **Signatur** unter Mail und Follow-ups, als Text ohne Links:
+  „Filip Sudermann / Growth Operator: filip-sudermann.com / Instagram:
+  @filip.sudermann“.
 - **Dazu:** 2 Follow-ups und eine Instagram-DM.
 
 ## Daten und Kosten

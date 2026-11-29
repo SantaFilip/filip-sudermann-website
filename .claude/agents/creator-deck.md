@@ -391,6 +391,15 @@ von Filip am 29.11.2026 abgenommen):
 Keine Klammern mit Zusatzzahlen, keine internen Rechendetails. Die Mail soll
 nur zum Loom und zum Deck führen.
 
+**Signatur** unter Mail und beiden Follow-ups (nicht unter der DM), als Text,
+nicht als klickbare Links (Zustellbarkeit, Fokus auf Loom und Deck):
+
+```
+Filip Sudermann
+Growth Operator: filip-sudermann.com
+Instagram: @filip.sudermann
+```
+
 **Betreff:** Name des Creators plus Potenzial oder Aufhänger, unter 50 Zeichen.
 
 **Dazu:**
