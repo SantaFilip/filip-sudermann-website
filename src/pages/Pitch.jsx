@@ -458,7 +458,8 @@ export default function Pitch() {
   // Neues Design pro Creator per design: 'neu' in der Datendatei; ?design=neu/alt ueberschreibt
   const neu = params.get('design') ? params.get('design') === 'neu' : c?.design === 'neu';
   const geschlecht = params.get('geschlecht') || c?.geschlecht || 'w';
-  useNurPerLink(c ? `${c.name} × Filip Sudermann` : 'Seite nicht gefunden');
+  // Tab-Titel = Titel des Deck-Links im Loom (Filip, 29.11.2026)
+  useNurPerLink(c ? `${c.fullName} – Potenzialanalyse` : 'Seite nicht gefunden');
   const vw = useFensterBreite();
   if (!c) return <PageNotFound />;
   // Desktop: das ganze Board passt auf den Bildschirm wie in Figma
