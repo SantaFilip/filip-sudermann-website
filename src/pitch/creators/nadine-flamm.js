@@ -17,7 +17,7 @@
 // ihr Gratis-Audio), z. B. "VOLLMOND 🙏🌝💞".
 // Themen: Seelenpartner und Dualseele, Rueckzuege und On/Off, karmische Liebe,
 // Vollmond und Portaltage, Blockaden energetisch loesen.
-// Rechner: 166 + 15 Kaeufer (VIP 1.000 EUR, Standard), Launch netto 17.833 EUR, MRR 4.092 EUR.
+// Rechner: 83 + 8 Kaeufer (VIP 1.000 EUR, Standard), Launch netto 9.366 EUR, MRR 2.046 EUR.
 export default {
   slug: 'nadine-flamm',
   design: 'neu',

@@ -7,9 +7,12 @@
 // und der VIP-Preis haengt am Score (vipPreis). Im Excel nachziehen.
 
 // Annahmen (C21:D23), Preise kommen pro Creator aus den Daten
+// Seit 26.11.2026 nach Abgleich mit Jake Whan (643K Follower, 296 Zahlende):
+// Abo-Quote halbiert (Excel 0,75 %), VIP = 10 % der Abo-Kaeufer statt
+// eigener Quote (Excel 0,25 %), hoechstens 15.
 export const ANNAHMEN = {
-  convLow: 0.0075,
-  convHigh: 0.0025,
+  convLow: 0.00375,
+  vipAnteil: 0.1,
   churn: 0.15,
   gebuehren: 0.1,
   realismus: 0.7,
@@ -55,7 +58,7 @@ export function rechne({ follower, likes, kommentare, views, preisLow, preisHigh
     : 0;
   const faktor = Math.min(1.4, Math.max(0.4, score / 50));
   const kaeuferLow = Math.max(1, runde(follower * a.convLow * faktor * a.realismus)); // C27
-  const kaeuferHigh = Math.min(a.maxVip, Math.max(0, runde(follower * a.convHigh * faktor * a.realismus))); // D27, gedeckelt
+  const kaeuferHigh = Math.min(a.maxVip, runde(kaeuferLow * a.vipAnteil)); // 10 % der Abo-Kaeufer, gedeckelt
   const bruttoLow = kaeuferLow * preisLow; // C28
   const bruttoHigh = kaeuferHigh * preisHigh;
   const nettoLow = bruttoLow * (1 - a.gebuehren); // C30

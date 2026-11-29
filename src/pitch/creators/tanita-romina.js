@@ -17,7 +17,7 @@
 // "Ich fühl es 100%. Jedes einzelne Wort davon."
 // Themen: Selbstliebe, Authentizitaet, weibliche Kraft, Fuelle und Erfuellung,
 // Selbstvertrauen und Mut, Meditation, Retreats.
-// Rechner: 105 + 15 Kaeufer (VIP 2.000 EUR, Score 100), Launch netto 30.686 EUR, MRR 3.481 EUR.
+// Rechner: 52 + 5 Kaeufer (VIP 2.000 EUR, vipHoch), Launch netto 10.825 EUR, MRR 1.724 EUR.
 export default {
   slug: 'tanita-romina',
   design: 'neu',
