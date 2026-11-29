@@ -32,8 +32,10 @@ function Beleg({ src, alt, neu }) {
 // sie als Ganzes verkleinert statt umzubrechen, damit sie 1:1 aussieht.
 const DESKTOP = 1024;
 const RAND = 32;
-// Breite aller Spalten nebeneinander: Sektionen + 4 Abstaende + Rand links/rechts
-const BOARD_BREITE = 440 + 400 + 460 + 560 + 560 + 4 * 40 + 2 * 40;
+// Breite aller Spalten nebeneinander: Sektionen + 4 Abstaende + Rand links/rechts.
+// Rand 120 px (29.11.2026, Filip): Freiraum aussen zum Rein- und Rauszoomen im Loom.
+const BOARD_RAND = 120;
+const BOARD_BREITE = 440 + 400 + 460 + 560 + 560 + 4 * 40 + 2 * BOARD_RAND;
 
 function useFensterBreite() {
   const [vw, setVw] = useState(() => window.innerWidth);
@@ -471,7 +473,7 @@ export default function Pitch() {
     >
       {neu && <Hintergrund geschlecht={geschlecht} />}
       <div className={`min-h-screen ${neu ? '' : 'bg-[radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:22px_22px]'}`}>
-        <main className="flex flex-col gap-12 px-4 py-10 lg:w-max lg:flex-row lg:items-start lg:gap-10 lg:px-10 lg:py-14" style={{ zoom: boardZoom }}>
+        <main className="flex flex-col gap-12 px-4 py-10 lg:w-max lg:flex-row lg:items-start lg:gap-10 lg:px-[120px] lg:py-[100px]" style={{ zoom: boardZoom }}>
           {/* Gelbe und gruene Box gleich hoch */}
           <div className="flex flex-col gap-12 lg:flex-row lg:items-stretch lg:gap-10">
             <Portfolio c={c} neu={neu} />
