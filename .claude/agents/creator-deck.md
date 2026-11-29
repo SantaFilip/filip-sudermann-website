@@ -382,7 +382,8 @@ von Filip am 29.11.2026 abgenommen):
    Jonas die Skool Games gewonnen.“ Die Manifestation Masterclass nicht als
    Referenz in Mails nennen (Filip, 29.11.2026).
 6. **Links:** zuerst `[LOOM-LINK]` (setzt Filip ein), direkt dahinter der
-   Deck-Link `https://filip-sudermann.com/pitch/<slug>`.
+   Deck-Link als „Dein persönliches Deck: https://filip-sudermann.com/pitch/<slug>“
+   (auch in den Follow-ups).
 7. **Rahmen:** „Ich arbeite auf Gewinnbeteiligung: keine Kosten vorab, alles
    gehört dir.“
 8. **Ja/Nein-Frage:** „Soll ich dir zeigen, wie wir das in 30 Tagen live
