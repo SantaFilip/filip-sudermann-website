@@ -393,12 +393,13 @@ Keine Klammern mit Zusatzzahlen, keine internen Rechendetails. Die Mail soll
 nur zum Loom und zum Deck führen.
 
 **Signatur** unter Mail und beiden Follow-ups (nicht unter der DM), als Text,
-nicht als klickbare Links (Zustellbarkeit, Fokus auf Loom und Deck):
+nicht als klickbare Links (Zustellbarkeit, Fokus auf Loom und Deck), ohne
+Instagram (Filip, 29.11.2026). In Gmail-Entwürfen Filips Namen in der
+Signatur und den Vornamen des Creators in der Anrede fett:
 
 ```
 Filip Sudermann
 Growth Operator: filip-sudermann.com
-Instagram: @filip.sudermann
 ```
 
 **Betreff:** „Inspiration für dich und <dein/deine/deinen + Community-Name aus dem Deck>“, mit dem Namen, den nur dieser

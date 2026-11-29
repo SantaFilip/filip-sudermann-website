@@ -130,8 +130,8 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
 - **Rahmen:** Gewinnbeteiligung, keine Kosten vorab, alles gehört dem Creator.
 - **Abschluss:** eine Ja/Nein-Frage.
 - **Signatur** unter Mail und Follow-ups, als Text ohne Links:
-  „Filip Sudermann / Growth Operator: filip-sudermann.com / Instagram:
-  @filip.sudermann“.
+  „Filip Sudermann / Growth Operator: filip-sudermann.com“, kein Instagram.
+  In Gmail-Entwürfen Filips Name und der Vorname in der Anrede fett.
 - **Dazu:** 2 Follow-ups und eine Instagram-DM.
 
 ## Daten und Kosten
