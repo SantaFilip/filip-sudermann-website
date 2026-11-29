@@ -367,18 +367,20 @@ von Filip am 29.11.2026 abgenommen):
 2. **Marketinglücke:** „Genau da ist gerade eine Lücke.“ Warum genau diese
    Reels laufen (Anleitung, Dringlichkeit, persönliche Geschichte …) und dass
    die Leute danach keinen Ort haben, an dem sie dranbleiben.
-3. **Lösung und Zeitgewinn:** Community mit Name auf Skool für X €/Monat,
-   „dazu ein VIP-Programm“ (ohne Preis, ohne Platzzahl, das steht im Deck).
-   Einmal aufnehmen, dauerhaft wirken statt täglich neu liefern.
+3. **Lösung:** Die Community klar als Evergreen: „… auf Skool für X €/Monat:
+   einmal aufgenommen, läuft er als Evergreen praktisch ohne Aufwand
+   weiter.“ Das VIP-Programm ehrlich als zeitintensiv, aber gewinnstark:
+   „Dazu ein VIP-Programm, das mehr Zeit braucht, aber den größten Teil des
+   Gewinns bringt.“ Ohne VIP-Preis und ohne Platzzahl, das steht im Deck.
 4. **Zahlen, sauber getrennt:** „Mit deinen Zahlen sind das rund <Launch> €
    zum Launch aus <Community> und VIP-Programm zusammen, danach <MRR> €
    jeden Monat allein aus <der Community>. Die genaue Berechnung findest du
    im Deck.“ Nicht „konservativ gerechnet“, nicht „Rechnung im Deck“.
 5. **Beleg:** „In der Spiritualität werfen heute viele Skool-Communities
    regelmäßig rund 10.000 € im Monat ab, Jake Whan zeigt es zum Beispiel.“
-   Dazu Filips eigener Beleg als kurzer Satz: „Meine eigene Referenz: die
-   Manifestation Masterclass.“ oder „Ich selbst habe mit Phil und Jonas die
-   Skool Games gewonnen.“
+   Dazu Filips eigener Beleg als kurzer Satz: „Ich selbst habe mit Phil und
+   Jonas die Skool Games gewonnen.“ Die Manifestation Masterclass nicht als
+   Referenz in Mails nennen (Filip, 29.11.2026).
 6. **Links:** zuerst `[LOOM-LINK]` (setzt Filip ein), direkt dahinter der
    Deck-Link `https://filip-sudermann.com/pitch/<slug>`.
 7. **Rahmen:** „Ich arbeite auf Gewinnbeteiligung: keine Kosten vorab, alles
