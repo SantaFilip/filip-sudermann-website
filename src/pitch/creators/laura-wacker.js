@@ -57,8 +57,8 @@ export default {
 
   systemPlatforms: ['Instagram'],
   community: {
-    name: 'youmoon Moonies',
-    url: 'skool.com/youmoon-moonies',
+    name: 'Moonies',
+    url: 'skool.com/moonies',
     description: 'Zurück zu dir, zur Natur, zur Magie: Mondrituale, Manifestation und Selfcare mit Laura und den Moonies.',
     features: ['Mond- & Jahreskreisrituale', 'Manifestation & Portaltage', 'Energie & Selfcare', 'Live-Rituale & Q&As'],
     eyebrow: 'Laura Wacker',
@@ -75,7 +75,7 @@ export default {
   ],
   gruende: [
     'Basic: Deine Mond-, Ritual- und Manifestations-Reels holen jeden Tag neue Moonies zu dir',
-    'Advanced: youmoon Moonies auf Skool für 39 €/Monat macht aus Shop-Kundinnen eine Gemeinschaft',
+    'Advanced: Die Moonies auf Skool für 39 €/Monat machen aus Shop-Kundinnen eine Gemeinschaft',
     'Premium: VIP-Programm und Retreats für alle, die den Jahreskreis tief mit dir gehen',
   ],
 };
