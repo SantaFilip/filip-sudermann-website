@@ -120,6 +120,11 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
   - Knapp: kein VIP-Preis, keine Platzzahl, keine Klammern, kein
     „konservativ gerechnet“ (Muster 29.11.2026)
 - **Links:** zuerst Loom, direkt dahinter der Deck-Link.
+- **Loom-Links eintragen (Daueraufgabe):** Sobald Filip ein Loom für einen
+  Creator gedreht hat, findet Claude es über die Atlassian-Verbindung
+  (`listLoomObjects`, Loom liegt in filips-workspace.atlassian.net), prüft,
+  ob der Deck-Link angepinnt ist (Anpinnen kann nur Filip), und ersetzt
+  `[LOOM-LINK]` in `fertige-decks/<slug>/Mail und Instagram-DM.txt`.
 - **Rahmen:** Gewinnbeteiligung, keine Kosten vorab, alles gehört dem Creator.
 - **Abschluss:** eine Ja/Nein-Frage.
 - **Signatur** unter Mail und Follow-ups, als Text ohne Links:
