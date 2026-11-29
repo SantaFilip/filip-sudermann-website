@@ -400,7 +400,12 @@ Growth Operator: filip-sudermann.com
 Instagram: @filip.sudermann
 ```
 
-**Betreff:** Name des Creators plus Potenzial oder Aufhänger, unter 50 Zeichen.
+**Betreff:** „Inspiration für <ihre Welt>“ mit einem Begriff, den nur dieser
+Creator benutzt (Community-Name, Name der Follower, Marke), z. B.
+„Inspiration für deine Moonies“, „Inspiration für deine Baddies“. Kurz, kein
+Zitat, kein „kurz dazu“, keine Zahlen. Follow-ups: „Re: <Betreff>“. Anrede
+im Tonfall des Creators („Deinen“ groß, wenn er so schreibt). Muster von
+Filip am 29.11.2026 abgenommen.
 
 **Dazu:**
 - **Follow-up 1 nach 3 Tagen:** nur die Links und „ein kurzes Ja oder Nein
