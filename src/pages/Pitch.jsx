@@ -101,7 +101,8 @@ const Titel = ({ children }) => (
   <h2 className="text-center font-heading text-[34px] font-semibold leading-none tracking-tight text-[#2a2218]">{children}</h2>
 );
 const Akzent = ({ children, farbe = 'gold' }) => (
-  <span className={`bg-clip-text italic text-transparent ${farbe === 'gold' ? 'bg-gradient-to-r from-[#b9652a] via-[#e0893f] to-[#c9772f]' : 'bg-gradient-to-r from-[#2f7a3c] to-[#4fa957]'}`}>{children}</span>
+  // pr: Platz fuer die Ueberhaenge der Kursiven, sonst schneidet bg-clip-text das Ende ab (z. B. "Filip?")
+  <span className={`bg-clip-text pr-[0.14em] italic text-transparent ${farbe === 'gold' ? 'bg-gradient-to-r from-[#b9652a] via-[#e0893f] to-[#c9772f]' : 'bg-gradient-to-r from-[#2f7a3c] to-[#4fa957]'}`}>{children}</span>
 );
 const Trenner = ({ farbe }) => (
   <div className="mx-auto mt-2.5 flex items-center justify-center gap-2" aria-hidden="true">
@@ -373,9 +374,10 @@ function RoadMap({ unten, stil, neu }) {
             <Phase nr={1} titel={ROADMAP[0]} neu={neu} />
             <Pfeil>→</Pfeil>
             <Phase nr={2} titel={ROADMAP[1]} neu={neu} />
+            {/* Pfeil von 2 (oben rechts) zu 3 (unten links), mittig zwischen den Zeilen */}
             <span />
+            <Pfeil>↙</Pfeil>
             <span />
-            <Pfeil className="justify-self-start pl-6">↙</Pfeil>
             <Phase nr={3} titel={ROADMAP[2]} neu={neu} />
             <Pfeil>→</Pfeil>
             <Phase nr={4} titel={ROADMAP[3]} neu={neu} />
