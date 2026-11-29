@@ -29,10 +29,11 @@ export default {
   instagram: { followers: 58600, following: 182, posts: 909 },
   reach: [
     { platform: 'Instagram', followers: 58600 },
+    { platform: 'YouTube', followers: 588 },
   ],
   // Likes ausgeblendet, deshalb 0 (konservativ)
   kennzahlen: { hauptplattform: 'Instagram', likes: 0, kommentare: 17.6, views: 28091.7, posts: 12, stand: '21.11.2026' },
-  channelsLeft: ['Instagram'],
+  channelsLeft: ['Instagram', 'YouTube'],
   channelsRight: ['Website'],
 
   strengths: [
@@ -49,7 +50,7 @@ export default {
   referenz: 'jake-whan',
   website: 'https://seeleundmagie.com',
 
-  systemPlatforms: ['Instagram'],
+  systemPlatforms: ['YouTube', 'Instagram'],
   community: {
     name: 'Seele & Magie Universum',
     url: 'skool.com/seele-und-magie-universum',
