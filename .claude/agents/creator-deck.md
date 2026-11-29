@@ -173,9 +173,10 @@ Der Rechner ist `src/pitch/potenzial.js`, eine 1:1-Kopie von Filips Excel
     die Community sehr engagiert und kaufbereit ist (Engagement-Rate ab 3 %)
     oder der Creator schon Kurse bzw. Programme ab ca. 300 € verkauft. Score
     unter 25: 500 €. Preis über `vipPreis(score, hoch)` in `potenzial.js`
-    bestimmen und als `premium[0].price` eintragen. Der Rechner deckelt auf
-    höchstens 15 VIP-Käufer pro Launch, weil das Programm persönlich und
-    zeitintensiv ist. In Texten „mit höchstens 15 Plätzen“ nennen. Der
+    bestimmen und als `premium[0].price` eintragen. VIP-Käufer = 10 % der
+    Abo-Käufer, höchstens 15 pro Launch, weil das Programm persönlich und
+    zeitintensiv ist. Die Abo-Quote ist seit dem Abgleich mit Jake Whan
+    halbiert (0,375 % statt 0,75 % der Follower × Faktor × 0,7). In Texten „mit höchstens 15 Plätzen“ nennen. Der
     Rechner-Test prüft den Preis jeder Datendatei.
   - **Retreat (`premium[1]`):** Standard 1.000 €. Verlangt der Creator schon
     einen eigenen Retreat-Preis, diesen nehmen. Das Retreat muss nicht teurer

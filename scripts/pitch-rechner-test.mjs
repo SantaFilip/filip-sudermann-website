@@ -13,11 +13,11 @@ const r = rechne({ follower: 50000, likes: 1201, kommentare: 160, views: 62000, 
 const nah = (ist, soll) => assert.ok(Math.abs(ist - soll) < 0.01, `${ist} != ${soll}`);
 nah(r.engagementRate, 0.02722);
 assert.equal(r.score, 100);
-assert.equal(r.kaeufer.low, 368);
-assert.equal(r.kaeufer.high, 15); // Excel: 123, gedeckelt auf 15
-nah(r.brutto.gesamt, 368 * 39 + 15 * 299);
-nah(r.netto.gesamt, (368 * 39 + 15 * 299) * 0.9);
-nah(r.mrr, 12199.2);
+assert.equal(r.kaeufer.low, 184); // Excel: 368, Abo-Quote halbiert
+assert.equal(r.kaeufer.high, 15); // 10 % von 184 = 18, gedeckelt auf 15 (Excel: 123)
+nah(r.brutto.gesamt, 184 * 39 + 15 * 299);
+nah(r.netto.gesamt, (184 * 39 + 15 * 299) * 0.9);
+nah(r.mrr, 184 * 39 * 0.85);
 assert.equal(r.label, '🔥 Heiß – sehr kaufbereite Audience');
 
 assert.equal(vipPreis(100), 1000);
@@ -30,4 +30,4 @@ for (const c of CREATORS) {
   const { score } = berechnePotenzial(c);
   assert.equal(c.premium[0].price, vipPreis(score, Boolean(c.vipHoch)), `${c.slug}: VIP-Preis ${c.premium[0].price} statt ${vipPreis(score, Boolean(c.vipHoch))} (Score ${score}, vipHoch ${Boolean(c.vipHoch)})`);
 }
-console.log('Rechner stimmt mit dem Excel ueberein (mit VIP-Deckel und VIP-Preis nach Score).');
+console.log('Rechner stimmt (Excel-Basis mit Abo-Quote 0,375 %, VIP 10 % der Abo-Kaeufer, max. 15, VIP-Preis-Regel).');

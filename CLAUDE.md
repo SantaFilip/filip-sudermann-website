@@ -34,7 +34,9 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
 - **Rechner** `src/pitch/potenzial.js`: Filips Excel „Creator Revenue
   Rechner“. Nur ändern, wenn Filip es vorgibt. Test:
   `node scripts/pitch-rechner-test.mjs`. Abweichung vom Excel seit
-  26.11.2026: höchstens 15 VIP-Käufer pro Launch. VIP und Retreat Standard
+  26.11.2026 (Abgleich mit Jake Whan: 643K Follower, 296 Zahlende): Abo-Quote
+  halbiert auf 0,375 %, VIP-Käufer = 10 % der Abo-Käufer, höchstens 15 pro
+  Launch. VIP und Retreat Standard
   je 1.000 €; VIP 2.000 € nur mit `vipHoch` (Engagement-Rate ab 3 % oder
   schon Kurse ab ca. 300 €), Score unter 25: 500 €. Filip zieht das Excel
   nach.
@@ -154,10 +156,11 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
   Reel-Zahlen über Chrome, 0 Credits, erster echter Lauf des
   Auto-Live-Workflows): Laura Wacker (@youmoon_de), Nadine Flamm
   (@nadine.soulwhisper), Tanita Romina (@moveyourlove).
-- **Neu gerechnet mit VIP-Regel (26.11.):** Jessica 42.128 € (VIP 2.000),
-  Nicole 36.091 € (VIP 2.000), Tanita 30.686 € (VIP 2.000), Laura 26.522 €,
-  Nadine 17.833 €, Neda 17.820 €, Denise 6.894 € (VIP 500, jetzt über
-  5.000 €), Anna 4.755 € (weiter darunter).
+- **Neu gerechnet mit realistischem Modell (Launch netto / MRR):** Jessica
+  34.547 / 7.127 € (VIP 2.000), Nicole 27.963 / 4.310 € (VIP 2.000), Laura
+  19.994 / 6.133 €, Tanita 10.825 / 1.724 € (VIP 2.000), Nadine
+  9.366 / 2.046 €, Neda 9.360 / 2.040 €. Unter 5.000 € und nicht
+  anschreiben: Denise 1.422 €, Anna 789 €.
 - **Schon geprüft und raus (26.11., nicht erneut aufrufen):** komplettes
   System: @akashacircle, @amir_reichart, @paulfunk247, @selbstliebe_robin,
   @akashachronikmediumjanin_ (Ausbildung mit Community zählt als bezahlte
@@ -178,8 +181,7 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
   nur eine lokale Session (siehe oben).
 - **VidIQ:** 30 Credits übrig bis zum Reset am 21.12.2026.
 - **Alle 4 neueren Decks** (Jessica, Nicole, Anna, Denise) im neuen Design.
-  Anna liegt unter 5.000 € und wird nicht angeschrieben; Denise liegt seit
-  dem VIP-Deckel darüber.
+  Anna und Denise liegen unter 5.000 € und werden nicht angeschrieben.
 - **Outreach v3** für Jessica und Nicole steht (26.11.2026, lokal in
   `export/outreach/`). YouTube-Schlüssel greift. Jessicas Kanal heißt
   @jessica-lenz, Nicoles @nicolespov.
