@@ -354,32 +354,40 @@ echten Daten gerendert.
 
 ## 6b. Outreach-Texte
 
-Als `export/outreach/<slug>.md` speichern. Der Ordner wird nicht gepusht,
-weil Kontaktdaten darin stehen. Zuerst die Kontaktadresse suchen: Linktree,
-Bio, Impressum der Website.
+Als `fertige-decks/<slug>/Mail und Instagram-DM.txt` im Projektordner
+speichern (lokal, nie im Repo, weil Kontaktdaten darin stehen), dazu
+`Deck Desktop.png`. Zuerst die Kontaktadresse suchen: Linktree, Bio,
+Impressum der Website.
 
-**Mail, 120–180 Wörter, Tonfall des Creators, in dieser Reihenfolge:**
+**Mail, knapp und im Tonfall des Creators, in dieser Reihenfolge** (Muster
+von Filip am 29.11.2026 abgenommen):
 1. **Aufhänger:** ein echtes Kommentar-Zitat aus Schritt 1b. Ohne Zitat das
    Reel-Muster, z. B. „Deine stärksten Reels sind die mit Ablaufdatum“.
-   **Keine nackten Viewzahlen als Einstieg.** Die sieht der Creator selbst
-   jeden Tag; Views nur als Beleg im Nebensatz.
-2. **Marketinglücke:** warum genau diese Reels so gut laufen (Anleitung,
-   Dringlichkeit, persönliche Geschichte …) und dass dieser Wert gerade
-   verschenkt wird.
-3. **Verschenktes Potenzial:**
-   - **Zeitgewinn:** einmal aufnehmen, dauerhaft verkaufen statt täglich neu
-     zu liefern.
-   - **Finanzielle Freiheit:** Launch netto und MRR aus dem Rechner, gerundet.
-4. **Zwei Hebel:** Community mit Abo und Premium-Angebot, konkret mit Namen
-   und Preis aus dem Deck.
-5. **Ein Satz Beleg:** „Jake Whan verdient mit seiner spirituellen
-   Skool-Community rund 10.000 $ im Monat (rund 300 Mitglieder à 47 $).“
+   **Keine Viewzahlen**, auch nicht in Klammern.
+2. **Marketinglücke:** „Genau da ist gerade eine Lücke.“ Warum genau diese
+   Reels laufen (Anleitung, Dringlichkeit, persönliche Geschichte …) und dass
+   die Leute danach keinen Ort haben, an dem sie dranbleiben.
+3. **Lösung und Zeitgewinn:** Community mit Name auf Skool für X €/Monat,
+   „dazu ein VIP-Programm“ (ohne Preis, ohne Platzzahl, das steht im Deck).
+   Einmal aufnehmen, dauerhaft wirken statt täglich neu liefern.
+4. **Zahlen, sauber getrennt:** „Mit deinen Zahlen sind das rund <Launch> €
+   zum Launch aus <Community> und VIP-Programm zusammen, danach <MRR> €
+   jeden Monat allein aus <der Community>. Die genaue Berechnung findest du
+   im Deck.“ Nicht „konservativ gerechnet“, nicht „Rechnung im Deck“.
+5. **Beleg:** „In der Spiritualität werfen heute viele Skool-Communities
+   regelmäßig rund 10.000 € im Monat ab, Jake Whan zeigt es zum Beispiel.“
+   Dazu Filips eigener Beleg als kurzer Satz: „Meine eigene Referenz: die
+   Manifestation Masterclass.“ oder „Ich selbst habe mit Phil und Jonas die
+   Skool Games gewonnen.“
 6. **Links:** zuerst `[LOOM-LINK]` (setzt Filip ein), direkt dahinter der
    Deck-Link `https://filip-sudermann.com/pitch/<slug>`.
-7. **Rahmen in einem Satz:** Gewinnbeteiligung, keine Kosten vorab,
-   Plattform, Domain und Liste gehören dem Creator.
-8. **Ja/Nein-Frage:** „Soll ich Dir zeigen, wie wir das in 30 Tagen live
+7. **Rahmen:** „Ich arbeite auf Gewinnbeteiligung: keine Kosten vorab, alles
+   gehört dir.“
+8. **Ja/Nein-Frage:** „Soll ich dir zeigen, wie wir das in 30 Tagen live
    bringen?“
+
+Keine Klammern mit Zusatzzahlen, keine internen Rechendetails. Die Mail soll
+nur zum Loom und zum Deck führen.
 
 **Betreff:** Name des Creators plus Potenzial oder Aufhänger, unter 50 Zeichen.
 

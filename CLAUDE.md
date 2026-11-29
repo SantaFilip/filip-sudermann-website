@@ -111,8 +111,13 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
 - **Danach:**
   - Marketinglücke: warum die Top-Reels laufen
   - Zeitgewinn
-  - finanzielle Freiheit (Launch und MRR)
-  - Beleg Jake Whan: rund 10.000 $ im Monat mit rund 300 Mitgliedern à 47 $
+  - Zahlen getrennt: Launch aus Community und VIP-Programm zusammen, MRR
+    allein aus der Community, „Die genaue Berechnung findest du im Deck.“
+  - Beleg: „In der Spiritualität werfen heute viele Skool-Communities
+    regelmäßig rund 10.000 € im Monat ab, Jake Whan zeigt es zum Beispiel.“
+    plus Filips eigener Beleg
+  - Knapp: kein VIP-Preis, keine Platzzahl, keine Klammern, kein
+    „konservativ gerechnet“ (Muster 29.11.2026)
 - **Links:** zuerst Loom, direkt dahinter der Deck-Link.
 - **Rahmen:** Gewinnbeteiligung, keine Kosten vorab, alles gehört dem Creator.
 - **Abschluss:** eine Ja/Nein-Frage.
