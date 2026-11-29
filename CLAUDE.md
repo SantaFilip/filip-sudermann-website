@@ -33,7 +33,8 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
     `index.js`
 - **Rechner** `src/pitch/potenzial.js`: Filips Excel „Creator Revenue
   Rechner“. Nur ändern, wenn Filip es vorgibt. Test:
-  `node scripts/pitch-rechner-test.mjs`. Abweichung vom Excel seit
+  `node scripts/pitch-rechner-test.mjs` (prüft auch, dass jede Plattform mit
+  Zahl im Kopfkommentar in `reach` steht). Abweichung vom Excel seit
   26.11.2026 (Abgleich mit Jake Whan: 643K Follower, 296 Zahlende): Abo-Quote
   halbiert auf 0,375 %, VIP-Käufer = 10 % der Abo-Käufer, höchstens 15 pro
   Launch. VIP und Retreat Standard
