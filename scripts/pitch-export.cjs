@@ -13,7 +13,7 @@ if (!slug) { console.error('Slug fehlt'); process.exit(1); }
   fs.mkdirSync(ordner, { recursive: true });
   const browser = await chromium.launch();
   const seite = await browser.newPage({ viewport: { width: 2300, height: 1100 }, deviceScaleFactor: 2 });
-  await seite.goto(`http://localhost:4173/pitch/${slug}`, { waitUntil: 'networkidle' });
+  await seite.goto(`http://localhost:4173/deck/${slug}`, { waitUntil: 'networkidle' });
   await seite.waitForTimeout(1000);
   for (const el of await seite.$$('[data-export]')) {
     const name = await el.getAttribute('data-export');

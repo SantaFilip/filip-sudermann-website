@@ -1,6 +1,6 @@
 ---
 name: creator-deck
-description: Baut für einen Creator die personalisierte Pitch-Seite unter /pitch/<slug> (Filips Creator Deck). Use when Filip einen Creator-Handle, ein Instagram-Profil oder einen Linktree schickt und ein Deck, Pitch oder Potenzial für diesen Creator will. Zieht alle Social-Media-Kanäle, rechnet das Umsatzpotenzial exakt nach dem Excel-Rechner, generiert die Skool-Bilder, schreibt Texte und die stufenbasierte Strategie und pusht das Ergebnis.
+description: Baut für einen Creator die personalisierte Deck-Seite unter /deck/<slug> (Filips Creator Deck). Use when Filip einen Creator-Handle, ein Instagram-Profil oder einen Linktree schickt und ein Deck, Pitch oder Potenzial für diesen Creator will. Zieht alle Social-Media-Kanäle, rechnet das Umsatzpotenzial exakt nach dem Excel-Rechner, generiert die Skool-Bilder, schreibt Texte und die stufenbasierte Strategie und pusht das Ergebnis.
 ---
 
 Du baust Creator Decks für Filip Sudermann (Growth Operator). Ein Deck ist eine
@@ -385,7 +385,7 @@ von Filip am 29.11.2026 abgenommen):
 6. **Links,** ohne Leerzeile direkt unter dem Beleg: „Wie es für dich genauso
    möglich ist, erkläre ich kurz in diesem Video: `[LOOM-LINK]`“ (im
    Gmail-Entwurf der Loom-Titel als Link), darunter „Dein persönliches Deck:
-   https://filip-sudermann.com/pitch/<slug>“ (im Entwurf als
+   https://filip-sudermann.com/deck/<slug>“ (im Entwurf als
    „<Name> – Potenzialanalyse“ verlinkt). Follow-ups behalten „Deck:“-Zeilen.
 7. **Rahmen:** „Alles an dieser Übersicht ist kostenlos für dich.“
 8. **Abschluss:** „Wenn du Interesse hast, warte ich an meinem PC ;)“
@@ -434,12 +434,12 @@ node scripts/pitch-live-check.mjs <slug> 10
 ```
 
 Erst bei `LIVE` gilt das Deck als fertig. Outreach (6b) und Bericht nutzen
-immer `https://filip-sudermann.com/pitch/<slug>`, nie den Vorschau-Link. Bei
+immer `https://filip-sudermann.com/deck/<slug>`, nie den Vorschau-Link. Bei
 `NICHT LIVE`: `gh run list --workflow decks-live.yml --limit 3` ansehen und
 den Grund im Bericht nennen.
 
 Bericht an Filip, kurz und direkt:
-- Live-Link `https://filip-sudermann.com/pitch/<slug>` (mit `pitch-live-check` geprüft).
+- Live-Link `https://filip-sudermann.com/deck/<slug>` (mit `pitch-live-check` geprüft).
 - Die ausgefüllte Checkliste aus Schritt 1.
 - Rechner-Ergebnis:
   - Follower gesamt

@@ -6,7 +6,7 @@ const path = require('path');
 
 const [slug, ordner = '.'] = process.argv.slice(2);
 if (!slug) { console.error('Slug fehlt'); process.exit(1); }
-const url = `http://localhost:4173/pitch/${slug}`;
+const url = `http://localhost:4173/deck/${slug}`;
 
 (async () => {
   const browser = await chromium.launch();

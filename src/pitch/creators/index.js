@@ -1,4 +1,4 @@
-// Ein Creator = eine Datei in diesem Ordner, erreichbar unter /pitch/<slug>.
+// Ein Creator = eine Datei in diesem Ordner, erreichbar unter /deck/<slug>.
 // Neue Datei anlegen (Vorlage: neda-rezawi.js) und hier eintragen.
 //
 // Recherche pro Creator, in dieser Reihenfolge:
