@@ -14,7 +14,7 @@ async function text(url) {
 }
 
 async function istLive() {
-  const html = await text(`${basis}/pitch/${slug}`);
+  const html = await text(`${basis}/deck/${slug}`);
   const haupt = html.match(/src="(\/assets\/[^"]+\.js)"/)?.[1];
   if (!haupt) return false;
   const pitch = (await text(basis + haupt)).match(/\.\/(Pitch-[\w-]+\.js)/)?.[1];
@@ -25,7 +25,7 @@ async function istLive() {
 for (;;) {
   let live = false;
   try { live = await istLive(); } catch (e) { console.error(e.message); }
-  if (live) { console.log(`LIVE ${basis}/pitch/${slug}`); process.exit(0); }
-  if (Date.now() >= ende) { console.error(`NICHT LIVE ${basis}/pitch/${slug}`); process.exit(1); }
+  if (live) { console.log(`LIVE ${basis}/deck/${slug}`); process.exit(0); }
+  if (Date.now() >= ende) { console.error(`NICHT LIVE ${basis}/deck/${slug}`); process.exit(1); }
   await new Promise((r) => setTimeout(r, 30_000));
 }

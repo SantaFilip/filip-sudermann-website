@@ -20,12 +20,12 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
 - **Decks gehen ohne Merge-Schritt live:** Ein Push auf einen `claude/`-Branch,
   der nur `src/pitch/creators/` und `public/pitch/` ändert, wird von
   `.github/workflows/decks-live.yml` nach Test und Build in `main` gemergt.
-  Ab Erstellung gilt `https://filip-sudermann.com/pitch/<slug>`; prüfen mit
+  Ab Erstellung gilt `https://filip-sudermann.com/deck/<slug>`; prüfen mit
   `node scripts/pitch-live-check.mjs <slug>`. Filip will keinen separaten
   Merge machen: Claude merged und schaltet live, Filip prüft danach das
   Deck, nimmt den Loom auf und verschickt Mail und DM selbst. Der Branch darf
   `main` nur mit Deck-Dateien voraus sein, sonst greift der Workflow nicht.
-- **Creator Decks** unter `/pitch/<slug>`: personalisierte Pitch-Seiten, nur
+- **Creator Decks** unter `/deck/<slug>` (alte Links `/pitch/<slug>` leiten weiter): personalisierte Deck-Seiten, nur
   per Link (noindex, nicht verlinkt, nicht in der Sitemap), mit Impressum- und
   Datenschutz-Link. Sie kosten nichts extra.
   - Template: `src/pages/Pitch.jsx`, Mockups in `src/pitch/`
@@ -190,7 +190,7 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
   @georgia_birkensee, @alles_nur_bewusstsein. Bestehende Leads:
   @nati_manifestieren (Natalie Goller), @iam_sylwia.
 - **Live:** PR SantaFilip/filip-sudermann-website#15 ist am 26.11.2026
-  gemergt. Alle Decks laufen unter `https://filip-sudermann.com/pitch/<slug>`
+  gemergt. Alle Decks laufen unter `https://filip-sudermann.com/deck/<slug>`
   (noindex), Nicole und Jessica geprüft. Branch für Decks weiter
   `claude/admiring-pasteur-rm6vep`; der Auto-Merge-Workflow ist noch nicht an
   einem echten Deck getestet, beim ersten neuen Deck `pitch-live-check` genau

@@ -1,7 +1,7 @@
 # Schaltet neue Creator Decks automatisch live: Ein Push auf einen claude/-Branch,
 # der gegenüber main nur Deck-Dateien ändert, wird nach erfolgreichem Build in
 # main gemergt. Cloudflare Pages baut main, danach läuft das Deck unter
-# https://filip-sudermann.com/pitch/<slug>. Ändert der Branch noch etwas anderes
+# https://filip-sudermann.com/deck/<slug>. Ändert der Branch noch etwas anderes
 # (Template, Website), passiert nichts: Das bleibt ein PR, den Filip selbst merged.
 name: Decks live schalten
 
