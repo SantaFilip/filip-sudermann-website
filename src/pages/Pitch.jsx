@@ -415,7 +415,9 @@ function Webseite({ c, neu }) {
 // Mann: Sonnenaufgang ueber Bergketten in Nebel, wie Filips Referenz.
 const KORN = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")";
 
-function Hintergrund({ geschlecht }) {
+// fest: am Fenster fixiert (Handy). Sonst liegt der Hintergrund auf der
+// Leinwand und wird mit dem Board gezoomt wie ein Bild.
+function Hintergrund({ geschlecht, fest = true }) {
   const mann = geschlecht === 'm';
   const himmel = mann
     ? 'linear-gradient(180deg, #7d8794 0%, #a7aab0 22%, #d6c6ad 46%, #f2d9ae 60%, #f7e3c0 68%, #b9b4ad 100%)'
@@ -435,83 +437,141 @@ function Hintergrund({ geschlecht }) {
         ['#c49ab8', 0.55, 'M0 290 C200 265 380 285 600 272 C820 260 1000 290 1200 275 L1200 320 L0 320 Z'],
       ];
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true" style={{ background: himmel }}>
+    <div className={`pointer-events-none ${fest ? 'fixed' : 'absolute'} inset-0 -z-10 overflow-hidden`} aria-hidden="true" style={{ background: himmel }}>
       <div className="absolute inset-0" style={{ background: sonne }} />
-      {/* weiche Wolken- bzw. Lichtschleier */}
-      <div className="absolute -left-[10%] top-[8%] h-[38vh] w-[60vw] rounded-full blur-[90px]" style={{ background: mann ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.55)' }} />
-      <div className="absolute right-[-5%] top-[18%] h-[30vh] w-[45vw] rounded-full blur-[90px]" style={{ background: mann ? 'rgba(240,220,190,0.45)' : 'rgba(214,190,245,0.55)' }} />
-      {!mann && <div className="absolute left-[30%] top-[40%] h-[22vh] w-[40vw] rounded-full blur-[100px]" style={{ background: 'rgba(255,190,200,0.4)' }} />}
-      <svg className="absolute bottom-0 left-0 h-[42vh] w-full" viewBox="0 0 1200 320" preserveAspectRatio="none">
+      {/* weiche Wolken- bzw. Lichtschleier; Prozent statt vh/vw, damit es auf der Leinwand gleich aussieht */}
+      <div className="absolute -left-[10%] top-[8%] h-[38%] w-[60%] rounded-full blur-[90px]" style={{ background: mann ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.55)' }} />
+      <div className="absolute right-[-5%] top-[18%] h-[30%] w-[45%] rounded-full blur-[90px]" style={{ background: mann ? 'rgba(240,220,190,0.45)' : 'rgba(214,190,245,0.55)' }} />
+      {!mann && <div className="absolute left-[30%] top-[40%] h-[22%] w-[40%] rounded-full blur-[100px]" style={{ background: 'rgba(255,190,200,0.4)' }} />}
+      <svg className="absolute bottom-0 left-0 h-[42%] w-full" viewBox="0 0 1200 320" preserveAspectRatio="none">
         {ketten.map(([farbe, deckkraft, d]) => <path key={d} d={d} fill={farbe} opacity={deckkraft} />)}
       </svg>
       {/* Dunst ueber den Ketten */}
-      <div className="absolute inset-x-0 bottom-[14vh] h-[18vh] blur-2xl" style={{ background: mann ? 'rgba(230,225,215,0.35)' : 'rgba(255,235,240,0.45)' }} />
+      <div className="absolute inset-x-0 bottom-[14%] h-[18%] blur-2xl" style={{ background: mann ? 'rgba(230,225,215,0.35)' : 'rgba(255,235,240,0.45)' }} />
       <div className="absolute inset-0 opacity-[0.10] mix-blend-multiply" style={{ backgroundImage: KORN }} />
     </div>
   );
 }
 
-// Zoomen und Schieben wie in Figma (Filip, 29.11.2026, fuer den Loom):
-// Strg/Cmd + Mausrad (bzw. Trackpad-Pinch) zoomt zum Mauszeiger hin, Maus
-// gedrueckt halten und ziehen schiebt das Board. Browser-Zoom hilft hier nicht,
-// weil das Board sich immer auf die Fensterbreite einpasst.
-function useZoomUndSchieben(aktiv) {
-  const [zoom, setZoom] = useState(1);
-  const zoomRef = useRef(1);
-  const anker = useRef(null);
+// Feste Kopf- und Fusszeile (zoomen nie mit) und dazwischen die Leinwand.
+const KOPF_H = 64;
+const FUSS_H = 45;
+
+// Leinwand-Geometrie: auf Fensterbreite eingepasst (fit), die Leinwand fuellt die
+// Buehne immer ganz aus, damit der Hintergrund nie aufhoert.
+function geometrie(m, z) {
+  const fit = m.w ? Math.min(1, m.w / BOARD_BREITE) : 1;
+  const breite = Math.max(BOARD_BREITE, m.w / fit);
+  const hoehe = Math.max(m.inhaltH, m.h / fit);
+  return { fit, breite, hoehe, s: fit * z };
+}
+// Verschiebung so begrenzen, dass die Leinwand die Buehne nie freilegt
+function begrenzen(m, v) {
+  const g = geometrie(m, v.z);
+  return {
+    z: v.z,
+    x: Math.min(0, Math.max(m.w - g.breite * g.s, v.x)),
+    y: Math.min(0, Math.max(m.h - g.hoehe * g.s, v.y)),
+  };
+}
+
+// Das Deck als feste Datei unter der Lupe (Filip, 29.11.2026, fuer den Loom):
+// Board und Hintergrund liegen zusammen auf einer Leinwand und werden gemeinsam
+// vergroessert und verschoben. Strg/Cmd + Mausrad (oder Pinch) zoomt zum
+// Mauszeiger, Strg + Plus/Minus zoomt zur Mitte, Strg + 0 setzt zurueck, Ziehen
+// mit der Maus oder das Mausrad verschieben.
+function Buehne({ children, ebene, stil, klasse = '' }) {
+  const buehneRef = useRef(null);
+  const inhaltRef = useRef(null);
+  const [mass, setMass] = useState({ w: 0, h: 0, inhaltH: 0 });
+  const [ansicht, setAnsicht] = useState({ z: 1, x: 0, y: 0 });
+  const massRef = useRef(mass);
+  const ansichtRef = useRef(ansicht);
+  massRef.current = mass;
+  ansichtRef.current = ansicht;
+
+  useLayoutEffect(() => {
+    const messen = () => {
+      if (!buehneRef.current || !inhaltRef.current) return;
+      setMass({ w: buehneRef.current.clientWidth, h: buehneRef.current.clientHeight, inhaltH: inhaltRef.current.offsetHeight });
+    };
+    messen();
+    const ro = new ResizeObserver(messen);
+    ro.observe(buehneRef.current);
+    ro.observe(inhaltRef.current);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (!aktiv) return undefined;
+    const el = buehneRef.current;
+    const zoomen = (faktor, px, py) => {
+      const m = massRef.current;
+      const v = ansichtRef.current;
+      const z = Math.min(4, Math.max(1, v.z * faktor));
+      if (z === v.z) return;
+      const q = geometrie(m, z).s / geometrie(m, v.z).s;
+      setAnsicht(begrenzen(m, { z, x: px - (px - v.x) * q, y: py - (py - v.y) * q }));
+    };
     const rad = (e) => {
-      if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
-      const alt = zoomRef.current;
-      const neu = Math.min(4, Math.max(1, alt * Math.exp(-e.deltaY * 0.0025)));
-      if (neu === alt) return;
-      anker.current = { x: (window.scrollX + e.clientX) / alt, y: (window.scrollY + e.clientY) / alt, cx: e.clientX, cy: e.clientY, neu };
-      zoomRef.current = neu;
-      setZoom(neu);
+      const r = el.getBoundingClientRect();
+      if (e.ctrlKey || e.metaKey) {
+        zoomen(Math.exp(-e.deltaY * 0.0025), e.clientX - r.left, e.clientY - r.top);
+      } else {
+        const v = ansichtRef.current;
+        setAnsicht(begrenzen(massRef.current, { ...v, x: v.x - e.deltaX, y: v.y - e.deltaY }));
+      }
+    };
+    const taste = (e) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      const r = el.getBoundingClientRect();
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomen(1.25, r.width / 2, r.height / 2); }
+      else if (e.key === '-') { e.preventDefault(); zoomen(1 / 1.25, r.width / 2, r.height / 2); }
+      else if (e.key === '0') { e.preventDefault(); setAnsicht({ z: 1, x: 0, y: 0 }); }
     };
     let zieh = null;
     const runter = (e) => {
       if (e.button !== 0 || e.target.closest('a, button, input, textarea, select')) return;
-      // Sonst startet der Browser auf Bildern sein eigenes Ziehen und das Board bewegt sich nicht
+      // Sonst startet der Browser auf Bildern sein eigenes Ziehen
       e.preventDefault();
-      zieh ={ x: e.clientX, y: e.clientY, sx: window.scrollX, sy: window.scrollY };
-      document.body.style.cursor = 'grabbing';
-      document.body.style.userSelect = 'none';
+      zieh = { x: e.clientX, y: e.clientY, v: ansichtRef.current };
+      el.style.cursor = 'grabbing';
     };
     const bewegen = (e) => {
-      // behavior instant: die Website scrollt sonst weich (index.css) und hinkt hinterher
-      if (zieh) window.scrollTo({ left: zieh.sx - (e.clientX - zieh.x), top: zieh.sy - (e.clientY - zieh.y), behavior: 'instant' });
+      if (!zieh) return;
+      setAnsicht(begrenzen(massRef.current, { ...zieh.v, x: zieh.v.x + e.clientX - zieh.x, y: zieh.v.y + e.clientY - zieh.y }));
     };
     const hoch = () => {
       zieh = null;
-      document.body.style.cursor = '';
-      document.body.style.userSelect = '';
+      el.style.cursor = '';
     };
-    window.addEventListener('wheel', rad, { passive: false });
-    window.addEventListener('mousedown', runter);
+    el.addEventListener('wheel', rad, { passive: false });
+    el.addEventListener('mousedown', runter);
     window.addEventListener('mousemove', bewegen);
     window.addEventListener('mouseup', hoch);
+    window.addEventListener('keydown', taste);
     return () => {
-      window.removeEventListener('wheel', rad);
-      window.removeEventListener('mousedown', runter);
+      el.removeEventListener('wheel', rad);
+      el.removeEventListener('mousedown', runter);
       window.removeEventListener('mousemove', bewegen);
       window.removeEventListener('mouseup', hoch);
-      hoch();
+      window.removeEventListener('keydown', taste);
     };
-  }, [aktiv]);
+  }, []);
 
-  // Nach dem Zoomen so scrollen, dass der Punkt unter dem Mauszeiger stehen bleibt
-  useLayoutEffect(() => {
-    const a = anker.current;
-    if (!a) return;
-    anker.current = null;
-    window.scrollTo({ left: a.x * a.neu - a.cx, top: a.y * a.neu - a.cy, behavior: 'instant' });
-  }, [zoom]);
-
-  return zoom;
+  const v = begrenzen(mass, ansicht);
+  const g = geometrie(mass, v.z);
+  return (
+    <div ref={buehneRef} className="fixed inset-x-0 cursor-grab select-none overflow-hidden" style={{ top: KOPF_H, bottom: FUSS_H }}>
+      <div
+        className={`absolute left-0 top-0 isolate origin-top-left ${klasse}`}
+        style={{ width: g.breite, height: g.hoehe, transform: `translate(${v.x}px, ${v.y}px) scale(${g.s})`, ...stil }}
+      >
+        {ebene}
+        <div ref={inhaltRef} className="relative w-max">{children}</div>
+      </div>
+    </div>
+  );
 }
 
 export default function Pitch() {
@@ -524,34 +584,35 @@ export default function Pitch() {
   // Tab-Titel = Titel des Deck-Links im Loom (Filip, 29.11.2026)
   useNurPerLink(c ? `${c.fullName} – Potenzialanalyse` : 'Seite nicht gefunden');
   const vw = useFensterBreite();
-  const nutzerZoom = useZoomUndSchieben(vw >= DESKTOP);
   if (!c) return <PageNotFound />;
-  // Desktop: das ganze Board passt auf den Bildschirm wie in Figma, dazu der
-  // eigene Zoom (Strg + Mausrad)
-  const boardZoom = (vw >= DESKTOP ? Math.min(1, vw / BOARD_BREITE) : 1) * nutzerZoom;
+  const desktop = vw >= DESKTOP;
+  const altStil = {
+    background: c.background || 'radial-gradient(circle at 15% 20%, #f6e8f3 0%, transparent 45%), radial-gradient(circle at 85% 30%, #e6e9fb 0%, transparent 50%), radial-gradient(circle at 50% 90%, #f3e6f7 0%, transparent 55%), #eee9f6',
+  };
+  const altPunkte = 'bg-[radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:22px_22px]';
 
-  return (
-    // data-lenis-prevent: kein Smooth-Scrolling der Website auf dem Deck, sonst
-    // ruckeln Zoomen und Schieben
-    <div
-      data-lenis-prevent
-      className={`relative isolate min-h-screen text-[#111] ${nutzerZoom > 1 ? 'cursor-grab' : ''}`}
-      style={neu ? undefined : {
-        background: c.background || 'radial-gradient(circle at 15% 20%, #f6e8f3 0%, transparent 45%), radial-gradient(circle at 85% 30%, #e6e9fb 0%, transparent 50%), radial-gradient(circle at 50% 90%, #f3e6f7 0%, transparent 55%), #eee9f6',
-        backgroundAttachment: 'fixed',
-      }}
-    >
-      {neu && <Hintergrund geschlecht={geschlecht} />}
-      <div className={`flex min-h-screen flex-col pb-12 pt-16 ${neu ? '' : 'bg-[radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:22px_22px] [background-attachment:fixed]'}`}>
-        {/* Kopfzeile wie auf der Website, schlank: Logo links, Erstgespraech rechts.
-            Fest am oberen Rand: zoomt und wandert nicht mit dem Board (Filip, 29.11.2026) */}
-        <header className="fixed inset-x-0 top-0 z-30 border-b border-black/10 bg-background">
-          <div className="flex h-16 items-center justify-between gap-4 px-5 lg:px-10">
-            <Link to="/" className="font-heading text-lg font-bold tracking-tight">Filip Sudermann</Link>
-            <Link to="/#beratung" className="btn-fill relative z-0 whitespace-nowrap bg-foreground px-5 py-2.5 text-sm font-medium text-white">Kostenloses Erstgespräch</Link>
-          </div>
-        </header>
-        <main className="flex flex-col gap-12 px-4 py-10 lg:w-max lg:flex-row lg:items-start lg:gap-10 lg:px-[120px] lg:py-[100px]" style={{ zoom: boardZoom }}>
+  // Kopfzeile wie auf der Website, schlank: Logo links, Erstgespraech rechts.
+  // Fest am oberen Rand, zoomt nie mit (Filip, 29.11.2026)
+  const kopf = (
+    <header className="fixed inset-x-0 top-0 z-30 border-b border-black/10 bg-background" style={{ height: KOPF_H }}>
+      <div className="flex h-full items-center justify-between gap-4 px-5 lg:px-10">
+        <Link to="/" className="font-heading text-lg font-bold tracking-tight">Filip Sudermann</Link>
+        <Link to="/#beratung" className="btn-fill relative z-0 whitespace-nowrap bg-foreground px-5 py-2.5 text-sm font-medium text-white">Kostenloses Erstgespräch</Link>
+      </div>
+    </header>
+  );
+  // Fusszeile fest am unteren Rand, nur Impressum und Datenschutz mittig
+  const fuss = (
+    <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-background" style={{ height: FUSS_H }}>
+      <div className="flex h-full items-center justify-center px-5 text-[13px] font-medium text-[#111]">
+        <Link to="/impressum" className="hover:underline">Impressum</Link>
+        <span className="mx-2">·</span>
+        <Link to="/datenschutz" className="hover:underline">Datenschutz</Link>
+      </div>
+    </footer>
+  );
+  const board = (
+        <main className="flex flex-col gap-12 px-4 py-10 lg:w-max lg:flex-row lg:items-start lg:gap-10 lg:px-[120px] lg:py-[100px]">
           {/* Gelbe und gruene Box gleich hoch */}
           <div className="flex flex-col gap-12 lg:flex-row lg:items-stretch lg:gap-10">
             <Portfolio c={c} neu={neu} />
@@ -565,15 +626,34 @@ export default function Pitch() {
             <RoadMap unten={Boolean(c.website)} stil={c.roadmapStil} neu={neu} />
           </div>
         </main>
-        {/* Fusszeile als feste Leiste am unteren Rand, nur Impressum und Datenschutz
-            mittig (Filip, 29.11.2026) */}
-        <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-background">
-          <div className="flex items-center justify-center px-5 py-3 text-[13px] font-medium text-[#111]">
-            <Link to="/impressum" className="hover:underline">Impressum</Link>
-            <span className="mx-2">·</span>
-            <Link to="/datenschutz" className="hover:underline">Datenschutz</Link>
-          </div>
-        </footer>
+  );
+
+  // Desktop: Deck als feste Datei unter der Lupe. data-lenis-prevent: kein
+  // Smooth-Scrolling der Website, sonst ruckeln Zoomen und Schieben.
+  if (desktop) {
+    return (
+      <div data-lenis-prevent className="relative h-screen overflow-hidden text-[#111]">
+        {kopf}
+        <Buehne
+          ebene={neu ? <Hintergrund geschlecht={geschlecht} fest={false} /> : null}
+          stil={neu ? undefined : altStil}
+          klasse={neu ? '' : altPunkte}
+        >
+          {board}
+        </Buehne>
+        {fuss}
+      </div>
+    );
+  }
+
+  // Handy: normale Seite, Hintergrund fest, Kopf- und Fusszeile fest
+  return (
+    <div className="relative isolate min-h-screen text-[#111]" style={neu ? undefined : { ...altStil, backgroundAttachment: 'fixed' }}>
+      {neu && <Hintergrund geschlecht={geschlecht} />}
+      <div className={neu ? '' : `${altPunkte} [background-attachment:fixed]`} style={{ paddingTop: KOPF_H, paddingBottom: FUSS_H }}>
+        {kopf}
+        {board}
+        {fuss}
       </div>
     </div>
   );
