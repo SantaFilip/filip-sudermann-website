@@ -119,7 +119,7 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
   - Beleg: „In der Spiritualität werfen heute viele Skool-Communities
     regelmäßig rund 10.000 € im Monat ab, Jake Whan zeigt es zum Beispiel.“
     plus „Ich selbst habe mit Phil und Jonas die Skool Games gewonnen.“ (Masterclass nicht nennen)
-  - Community als Evergreen „praktisch ohne Aufwand“, VIP-Programm „braucht mehr Zeit, bringt aber den größten Teil des Gewinns“
+  - Community „auf der Community Plattform "Skool"“, läuft als "Evergreen" „praktisch ohne Aufwand“; VIP-Programm „Optional dazu …, welches mehr Zeit braucht, aber auch viel mehr Geld und Mehrwert produziert“; Zahlen „sind rund … zusammen möglich“ (Muster 30.11.2026)
   - Knapp: kein VIP-Preis, keine Platzzahl, keine Klammern, kein
     „konservativ gerechnet“ (Muster 29.11.2026)
 - **Links:** zuerst Loom, direkt dahinter der Deck-Link.

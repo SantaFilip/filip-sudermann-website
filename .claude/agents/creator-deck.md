@@ -368,13 +368,15 @@ von Filip am 29.11.2026 abgenommen):
    dies?“, dann warum genau diese Reels laufen (Anleitung, Dringlichkeit,
    persönliche Geschichte …) und mit „jedoch“, dass die Leute danach keinen
    Ort haben, an dem sie dranbleiben. Muster von Filip am 29.11.2026.
-3. **Lösung:** Die Community klar als Evergreen: „… auf Skool für X €/Monat:
-   einmal aufgenommen, läuft er als Evergreen praktisch ohne Aufwand
-   weiter.“ Das VIP-Programm ehrlich als zeitintensiv, aber gewinnstark:
-   „Dazu ein VIP-Programm, das mehr Zeit braucht, aber den größten Teil des
-   Gewinns bringt.“ Ohne VIP-Preis und ohne Platzzahl, das steht im Deck.
-4. **Zahlen, sauber getrennt:** „Mit deinen Zahlen sind das rund <Launch> €
-   zum Launch aus <Community> und VIP-Programm zusammen, danach <MRR> €
+3. **Lösung:** Die Community klar als Evergreen: „Das ändert <Community> auf
+   der Community Plattform "Skool" für X €/Monat: Du gibst deine <Inhalte>
+   einmal hinein, danach läuft deine Community-Plattform als "Evergreen"
+   praktisch ohne Aufwand weiter.“ Das VIP-Programm als Option:
+   „Optional dazu ein VIP-Programm <Bezug>, welches mehr Zeit braucht, aber
+   auch viel mehr Geld und Mehrwert produziert.“ Ohne VIP-Preis und ohne
+   Platzzahl, das steht im Deck. (Muster von Filip, 30.11.2026)
+4. **Zahlen, sauber getrennt:** „Mit deinen Zahlen sind rund <Launch> €
+   zum Launch aus <Community> und VIP-Programm zusammen möglich, danach <MRR> €
    jeden Monat allein aus <der Community>. Die genaue Berechnung findest du
    im Deck.“ Nicht „konservativ gerechnet“, nicht „Rechnung im Deck“.
 5. **Beleg:** „In der Spiritualität werfen heute viele Skool-Communities
