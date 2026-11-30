@@ -480,7 +480,7 @@ function begrenzen(m, v) {
 // vergroessert und verschoben. Strg/Cmd + Mausrad (oder Pinch) zoomt zum
 // Mauszeiger, Strg + Plus/Minus zoomt zur Mitte, Strg + 0 setzt zurueck, Ziehen
 // mit der Maus oder das Mausrad verschieben.
-function Buehne({ children, ebene, stil, klasse = '' }) {
+function Buehne({ children, ebene, stil, klasse = '', leisten = [] }) {
   const buehneRef = useRef(null);
   const inhaltRef = useRef(null);
   const leinwandRef = useRef(null);
@@ -492,6 +492,8 @@ function Buehne({ children, ebene, stil, klasse = '' }) {
   // Bewegung skaliert die Grafikkarte das fertige Bild (will-change), erst
   // 150 ms nach dem letzten Schritt zeichnet der Browser wieder scharf.
   const ansichtRef = useRef({ z: 1, x: 0, y: 0 });
+  const leistenRef = useRef(leisten);
+  leistenRef.current = leisten;
 
   const zeichnen = useRef(null);
   zeichnen.current = () => {
@@ -503,13 +505,19 @@ function Buehne({ children, ebene, stil, klasse = '' }) {
     const g = geometrie(m, v.z);
     el.style.width = `${g.breite}px`;
     el.style.height = `${g.hoehe}px`;
-    el.style.transform = `translate(${v.x}px, ${v.y}px) scale(${g.s})`;
+    el.style.transform = `translate(${v.x}px, ${v.y + KOPF_H}px) scale(${g.s})`;
+    // Kopf- und Fusszeile haengen am oberen und unteren Rand der Leinwand und
+    // wandern mit wie der Hintergrund, behalten aber ihre Groesse. Ungezoomt
+    // stehen sie am Bildschirmrand, beim Zoomen verlassen sie das Sichtfeld.
+    const [kopf, fuss] = leistenRef.current.map((l) => l.current);
+    if (kopf) kopf.style.transform = `translateY(${v.y}px)`;
+    if (fuss) fuss.style.transform = `translateY(${v.y + g.hoehe * g.s - m.h}px)`;
   };
 
   useLayoutEffect(() => {
     const messen = () => {
       if (!buehneRef.current || !inhaltRef.current) return;
-      setMass({ w: buehneRef.current.clientWidth, h: buehneRef.current.clientHeight, inhaltH: inhaltRef.current.offsetHeight });
+      setMass({ w: buehneRef.current.clientWidth, h: buehneRef.current.clientHeight - KOPF_H - FUSS_H, inhaltH: inhaltRef.current.offsetHeight });
     };
     messen();
     const ro = new ResizeObserver(messen);
@@ -525,7 +533,8 @@ function Buehne({ children, ebene, stil, klasse = '' }) {
     const leinwand = leinwandRef.current;
     let frame = 0;
     let ruhe = 0;
-    const setzen = (v) => {
+    const setzen = (neu) => {
+      const v = begrenzen(massRef.current, neu);
       ansichtRef.current = v;
       leinwand.style.willChange = 'transform';
       clearTimeout(ruhe);
@@ -544,7 +553,7 @@ function Buehne({ children, ebene, stil, klasse = '' }) {
       e.preventDefault();
       const r = el.getBoundingClientRect();
       if (e.ctrlKey || e.metaKey) {
-        zoomen(Math.exp(-e.deltaY * 0.0025), e.clientX - r.left, e.clientY - r.top);
+        zoomen(Math.exp(-e.deltaY * 0.0025), e.clientX - r.left, e.clientY - r.top - KOPF_H);
       } else {
         const v = ansichtRef.current;
         setzen(begrenzen(massRef.current, { ...v, x: v.x - e.deltaX, y: v.y - e.deltaY }));
@@ -553,8 +562,8 @@ function Buehne({ children, ebene, stil, klasse = '' }) {
     const taste = (e) => {
       if (!(e.ctrlKey || e.metaKey)) return;
       const r = el.getBoundingClientRect();
-      if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomen(1.25, r.width / 2, r.height / 2); }
-      else if (e.key === '-') { e.preventDefault(); zoomen(1 / 1.25, r.width / 2, r.height / 2); }
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomen(1.25, r.width / 2, r.height / 2 - KOPF_H); }
+      else if (e.key === '-') { e.preventDefault(); zoomen(1 / 1.25, r.width / 2, r.height / 2 - KOPF_H); }
       else if (e.key === '0') { e.preventDefault(); setzen({ z: 1, x: 0, y: 0 }); }
     };
     let zieh = null;
@@ -590,7 +599,7 @@ function Buehne({ children, ebene, stil, klasse = '' }) {
   }, []);
 
   return (
-    <div ref={buehneRef} className="fixed inset-x-0 cursor-grab select-none overflow-hidden" style={{ top: KOPF_H, bottom: FUSS_H }}>
+    <div ref={buehneRef} className="fixed inset-0 cursor-grab select-none overflow-hidden">
       <div ref={leinwandRef} className={`absolute left-0 top-0 isolate origin-top-left ${klasse}`} style={stil}>
         {ebene}
         <div ref={inhaltRef} className="relative w-max">{children}</div>
@@ -609,6 +618,8 @@ export default function Pitch() {
   // Tab-Titel = Titel des Deck-Links im Loom (Filip, 29.11.2026)
   useNurPerLink(c ? `${c.fullName} – Potenzialanalyse` : 'Seite nicht gefunden');
   const vw = useFensterBreite();
+  const kopfRef = useRef(null);
+  const fussRef = useRef(null);
   if (!c) return <PageNotFound />;
   const desktop = vw >= DESKTOP;
   const altStil = {
@@ -617,9 +628,10 @@ export default function Pitch() {
   const altPunkte = 'bg-[radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:22px_22px]';
 
   // Kopfzeile wie auf der Website, schlank: Logo links, Erstgespraech rechts.
-  // Fest am oberen Rand, zoomt nie mit (Filip, 29.11.2026)
+  // Desktop: haengt am oberen Rand der Leinwand, waechst nicht mit, wandert aber
+  // beim Zoomen und Schieben aus dem Bild (Filip, 30.11.2026)
   const kopf = (
-    <header className="fixed inset-x-0 top-0 z-30 border-b border-black/10 bg-background" style={{ height: KOPF_H }}>
+    <header ref={kopfRef} className="fixed inset-x-0 top-0 z-30 border-b border-black/10 bg-background" style={{ height: KOPF_H }}>
       <div className="flex h-full items-center justify-between gap-4 px-5 lg:px-10">
         <a href="/" className="font-heading text-lg font-bold tracking-tight">Filip Sudermann</a>
         <a href="/#beratung" className="btn-fill relative z-0 whitespace-nowrap bg-foreground px-5 py-2.5 text-sm font-medium text-white">Kostenloses Erstgespräch</a>
@@ -628,7 +640,7 @@ export default function Pitch() {
   );
   // Fusszeile fest am unteren Rand, nur Impressum und Datenschutz mittig
   const fuss = (
-    <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-background" style={{ height: FUSS_H }}>
+    <footer ref={fussRef} className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-background" style={{ height: FUSS_H }}>
       <div className="flex h-full items-center justify-center px-5 text-[13px] font-medium text-[#111]">
         <a href="/impressum" className="hover:underline">Impressum</a>
         <span className="mx-2">·</span>
@@ -663,6 +675,7 @@ export default function Pitch() {
           ebene={neu ? <Hintergrund geschlecht={geschlecht} fest={false} /> : null}
           stil={neu ? undefined : altStil}
           klasse={neu ? '' : altPunkte}
+          leisten={[kopfRef, fussRef]}
         >
           {board}
         </Buehne>
