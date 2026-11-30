@@ -364,9 +364,10 @@ von Filip am 29.11.2026 abgenommen):
 1. **Aufhänger:** ein echtes Kommentar-Zitat aus Schritt 1b. Ohne Zitat das
    Reel-Muster, z. B. „Deine stärksten Reels sind die mit Ablaufdatum“.
    **Keine Viewzahlen**, auch nicht in Klammern.
-2. **Marketinglücke:** „Genau da ist gerade eine Lücke.“ Warum genau diese
-   Reels laufen (Anleitung, Dringlichkeit, persönliche Geschichte …) und dass
-   die Leute danach keinen Ort haben, an dem sie dranbleiben.
+2. **Marketinglücke:** direkt unter dem Zitat (ohne Leerzeile) „Was zeigt
+   dies?“, dann warum genau diese Reels laufen (Anleitung, Dringlichkeit,
+   persönliche Geschichte …) und mit „jedoch“, dass die Leute danach keinen
+   Ort haben, an dem sie dranbleiben. Muster von Filip am 29.11.2026.
 3. **Lösung:** Die Community klar als Evergreen: „… auf Skool für X €/Monat:
    einmal aufgenommen, läuft er als Evergreen praktisch ohne Aufwand
    weiter.“ Das VIP-Programm ehrlich als zeitintensiv, aber gewinnstark:
@@ -381,13 +382,13 @@ von Filip am 29.11.2026 abgenommen):
    Dazu Filips eigener Beleg als kurzer Satz: „Ich selbst habe mit Phil und
    Jonas die Skool Games gewonnen.“ Die Manifestation Masterclass nicht als
    Referenz in Mails nennen (Filip, 29.11.2026).
-6. **Links:** zuerst `[LOOM-LINK]` (setzt Filip ein), direkt dahinter der
-   Deck-Link als „Dein persönliches Deck: https://filip-sudermann.com/pitch/<slug>“
-   (auch in den Follow-ups).
-7. **Rahmen:** „Ich arbeite auf Gewinnbeteiligung: keine Kosten vorab, alles
-   gehört dir.“
-8. **Ja/Nein-Frage:** „Soll ich dir zeigen, wie wir das in 30 Tagen live
-   bringen?“
+6. **Links,** ohne Leerzeile direkt unter dem Beleg: „Wie es für dich genauso
+   möglich ist, erkläre ich kurz in diesem Video: `[LOOM-LINK]`“ (im
+   Gmail-Entwurf der Loom-Titel als Link), darunter „Dein persönliches Deck:
+   https://filip-sudermann.com/pitch/<slug>“ (im Entwurf als
+   „<Name> – Potenzialanalyse“ verlinkt). Follow-ups behalten „Deck:“-Zeilen.
+7. **Rahmen:** „Alles an dieser Übersicht ist kostenlos für dich.“
+8. **Abschluss:** „Wenn du Interesse hast, warte ich an meinem PC ;)“
 
 Keine Klammern mit Zusatzzahlen, keine internen Rechendetails. Die Mail soll
 nur zum Loom und zum Deck führen.

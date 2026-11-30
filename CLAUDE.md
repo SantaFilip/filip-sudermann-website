@@ -111,7 +111,8 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
 - **Einstieg:** ein echtes Kommentar-Zitat oder das Reel-Muster. Keine nackten
   Viewzahlen als Einstieg.
 - **Danach:**
-  - Marketinglücke: warum die Top-Reels laufen
+  - Marketinglücke: „Was zeigt dies?“ direkt unter dem Zitat, warum die
+    Top-Reels laufen, mit „jedoch“ die Lücke
   - Zeitgewinn
   - Zahlen getrennt: Launch aus Community und VIP-Programm zusammen, MRR
     allein aus der Community, „Die genaue Berechnung findest du im Deck.“
@@ -127,8 +128,11 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
   (`listLoomObjects`, Loom liegt in filips-workspace.atlassian.net), prüft,
   ob der Deck-Link angepinnt ist (Anpinnen kann nur Filip), und ersetzt
   `[LOOM-LINK]` in `fertige-decks/<slug>/Mail und Instagram-DM.txt`.
-- **Rahmen:** Gewinnbeteiligung, keine Kosten vorab, alles gehört dem Creator.
-- **Abschluss:** eine Ja/Nein-Frage.
+- **Video-Zeile:** „Wie es für dich genauso möglich ist, erkläre ich kurz in
+  diesem Video: <Loom>“, darunter „Dein persönliches Deck: <Link>“.
+- **Rahmen:** „Alles an dieser Übersicht ist kostenlos für dich.“
+- **Abschluss:** „Wenn du Interesse hast, warte ich an meinem PC ;)“
+  (Muster von Filip, 29.11.2026; Follow-ups bleiben wie gehabt)
 - **Signatur** unter Mail und Follow-ups, als Text ohne Links:
   „Filip Sudermann / Growth Operator: filip-sudermann.com“, kein Instagram.
   In Gmail-Entwürfen Filips Name und der Vorname in der Anrede fett.
