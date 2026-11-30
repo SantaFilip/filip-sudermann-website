@@ -6,6 +6,3 @@
 # Creator-Pitches sind nur per Link gedacht, nicht fuer Suchmaschinen.
 /deck/*
   X-Robots-Tag: noindex, nofollow
-
-/pitch/*
-  X-Robots-Tag: noindex, nofollow

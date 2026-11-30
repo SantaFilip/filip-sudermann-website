@@ -25,7 +25,7 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
   Merge machen: Claude merged und schaltet live, Filip prüft danach das
   Deck, nimmt den Loom auf und verschickt Mail und DM selbst. Der Branch darf
   `main` nur mit Deck-Dateien voraus sein, sonst greift der Workflow nicht.
-- **Creator Decks** unter `/deck/<slug>` (alte Links `/pitch/<slug>` leiten weiter): personalisierte Deck-Seiten, nur
+- **Creator Decks** unter `/deck/<slug>`: personalisierte Deck-Seiten, nur
   per Link (noindex, nicht verlinkt, nicht in der Sitemap), mit Impressum- und
   Datenschutz-Link. Sie kosten nichts extra.
   - Template: `src/pages/Pitch.jsx`, Mockups in `src/pitch/`
