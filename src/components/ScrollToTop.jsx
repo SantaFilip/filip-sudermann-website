@@ -28,7 +28,9 @@ export default function ScrollToTop() {
         const el = document.getElementById(id);
         const buehneFertig = !el?.closest("[data-rotary-index]") || el.closest("[data-rotary-root]");
         if (el && buehneFertig) {
-          timer = window.setTimeout(() => scrollToSection(id), navigationType === "POP" ? 600 : 50);
+          // Erster Aufruf mit Anker: sofort offen, ohne Gebaeude-Drehfahrt
+          const sofort = navigationType === "POP";
+          timer = window.setTimeout(() => scrollToSection(id, { sofort }), 50);
         } else if (Date.now() - start < 10000) {
           timer = window.setTimeout(versuchen, 100);
         }

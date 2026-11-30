@@ -733,7 +733,17 @@ export default function RotaryStage({
       // der reagiert seit dem Ziehen-Feature nur noch auf Pointer-Events
       // (pointerdown/-move/-up), ein echtes 'click' dort loest nichts mehr
       // aus. Ein eigenes Event auf der Flaeche selbst umgeht das sauber.
-      const onExternOeffnen = () => klickAuf(i);
+      // detail.sofort (Direktaufruf per Anker-Link): ohne Drehfahrt direkt
+      // offen, damit nach dem Ladevorhang gleich die Flaeche dasteht.
+      const onExternOeffnen = (e) => {
+        if (!e.detail?.sofort) { klickAuf(i); return; }
+        if (seekTween) seekTween.kill();
+        const ziel = pos + (((i - pos) % sides + sides) % sides);
+        modus = 'open';
+        offeneFlaeche = i;
+        setOpenIndex(i);
+        apply(ziel);
+      };
 
       overlay.addEventListener('pointerdown', onPointerDown);
       overlay.addEventListener('pointermove', ziehBewegen);

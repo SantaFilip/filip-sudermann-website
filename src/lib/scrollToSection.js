@@ -12,7 +12,7 @@ import { getLenis } from './lenisInstance';
  * nur noch auf Pointer-Events (pointerdown/-move/-up), ein 'click' dort loest
  * nichts mehr aus.
  */
-function tryRotaryExpand(el) {
+function tryRotaryExpand(el, sofort) {
   const panel = el.closest('[data-rotary-index]');
   if (!panel) return false;
   const root = panel.closest('[data-rotary-root]');
@@ -21,27 +21,29 @@ function tryRotaryExpand(el) {
   const lenis = getLenis();
   const HEADER_OFFSET = 80;
   const y = window.scrollY + root.getBoundingClientRect().top - HEADER_OFFSET;
+  // sofort: Direktaufruf (z. B. /#beratung aus dem Deck) - ohne Scroll-
+  // und ohne Drehfahrt, die Flaeche steht beim ersten Bild schon offen.
   if (lenis) {
-    lenis.scrollTo(y);
+    lenis.scrollTo(y, sofort ? { immediate: true } : undefined);
   } else {
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    window.scrollTo({ top: y, behavior: sofort ? 'instant' : 'smooth' });
   }
 
   // Schon offen? Dann nur hinscrollen, nicht per Klick wieder schliessen.
   const closeBtn = panel.querySelector('[data-rotary-close]');
   const schonOffen = closeBtn && getComputedStyle(closeBtn).visibility === 'visible';
   if (!schonOffen) {
-    panel.dispatchEvent(new CustomEvent('rotary-open'));
+    panel.dispatchEvent(new CustomEvent('rotary-open', { detail: { sofort } }));
   }
 
   return true;
 }
 
-export function scrollToSection(id) {
+export function scrollToSection(id, { sofort = false } = {}) {
   const el = document.getElementById(id);
   if (!el) return;
 
-  if (tryRotaryExpand(el)) return;
+  if (tryRotaryExpand(el, sofort)) return;
 
   const lenis = getLenis();
   if (lenis) {
