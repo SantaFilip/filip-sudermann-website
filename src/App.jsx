@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import SmoothScroll from './components/SmoothScroll';
 import Home from '@/pages/Home';
@@ -14,13 +14,6 @@ import { MusikProvider } from '@/lib/MusikContext';
 // Creator-Pitches nur bei Bedarf laden, damit die Startseite nicht waechst
 const Pitch = lazy(() => import('@/pages/Pitch'));
 
-// Alte Links /pitch/<slug> leiten auf /deck/<slug> weiter (Query bleibt erhalten)
-function AlteDeckUrl() {
-  const { slug } = useParams();
-  const { search } = useLocation();
-  return <Navigate to={`/deck/${slug}${search}`} replace />;
-}
-
 function App() {
   return (
     <SmoothScroll>
@@ -33,7 +26,6 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/inspiration-hub" element={<InspirationHub />} />
               <Route path="/deck/:slug" element={<Suspense fallback={null}><Pitch /></Suspense>} />
-              <Route path="/pitch/:slug" element={<AlteDeckUrl />} />
               <Route path="/impressum" element={<Legal doc="impressum" />} />
               <Route path="/datenschutz" element={<Legal doc="datenschutz" />} />
               <Route path="/agb" element={<Legal doc="agb" />} />
