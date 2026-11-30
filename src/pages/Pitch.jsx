@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
 import PageNotFound from '@/lib/PageNotFound';
 import { IMAGES } from '@/lib/links';
@@ -483,12 +483,28 @@ function begrenzen(m, v) {
 function Buehne({ children, ebene, stil, klasse = '' }) {
   const buehneRef = useRef(null);
   const inhaltRef = useRef(null);
+  const leinwandRef = useRef(null);
   const [mass, setMass] = useState({ w: 0, h: 0, inhaltH: 0 });
-  const [ansicht, setAnsicht] = useState({ z: 1, x: 0, y: 0 });
   const massRef = useRef(mass);
-  const ansichtRef = useRef(ansicht);
   massRef.current = mass;
-  ansichtRef.current = ansicht;
+  // Zoom und Position laufen bewusst an React vorbei: pro Mausrad-Schritt nur
+  // ein transform direkt am Element, gebuendelt auf einen Frame. Waehrend der
+  // Bewegung skaliert die Grafikkarte das fertige Bild (will-change), erst
+  // 150 ms nach dem letzten Schritt zeichnet der Browser wieder scharf.
+  const ansichtRef = useRef({ z: 1, x: 0, y: 0 });
+
+  const zeichnen = useRef(null);
+  zeichnen.current = () => {
+    const el = leinwandRef.current;
+    if (!el) return;
+    const m = massRef.current;
+    const v = begrenzen(m, ansichtRef.current);
+    ansichtRef.current = v;
+    const g = geometrie(m, v.z);
+    el.style.width = `${g.breite}px`;
+    el.style.height = `${g.hoehe}px`;
+    el.style.transform = `translate(${v.x}px, ${v.y}px) scale(${g.s})`;
+  };
 
   useLayoutEffect(() => {
     const messen = () => {
@@ -502,15 +518,27 @@ function Buehne({ children, ebene, stil, klasse = '' }) {
     return () => ro.disconnect();
   }, []);
 
+  useLayoutEffect(() => { zeichnen.current(); }, [mass]);
+
   useEffect(() => {
     const el = buehneRef.current;
+    const leinwand = leinwandRef.current;
+    let frame = 0;
+    let ruhe = 0;
+    const setzen = (v) => {
+      ansichtRef.current = v;
+      leinwand.style.willChange = 'transform';
+      clearTimeout(ruhe);
+      ruhe = setTimeout(() => { leinwand.style.willChange = ''; }, 150);
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; zeichnen.current(); });
+    };
     const zoomen = (faktor, px, py) => {
       const m = massRef.current;
       const v = ansichtRef.current;
       const z = Math.min(4, Math.max(1, v.z * faktor));
       if (z === v.z) return;
       const q = geometrie(m, z).s / geometrie(m, v.z).s;
-      setAnsicht(begrenzen(m, { z, x: px - (px - v.x) * q, y: py - (py - v.y) * q }));
+      setzen(begrenzen(m, { z, x: px - (px - v.x) * q, y: py - (py - v.y) * q }));
     };
     const rad = (e) => {
       e.preventDefault();
@@ -519,7 +547,7 @@ function Buehne({ children, ebene, stil, klasse = '' }) {
         zoomen(Math.exp(-e.deltaY * 0.0025), e.clientX - r.left, e.clientY - r.top);
       } else {
         const v = ansichtRef.current;
-        setAnsicht(begrenzen(massRef.current, { ...v, x: v.x - e.deltaX, y: v.y - e.deltaY }));
+        setzen(begrenzen(massRef.current, { ...v, x: v.x - e.deltaX, y: v.y - e.deltaY }));
       }
     };
     const taste = (e) => {
@@ -527,7 +555,7 @@ function Buehne({ children, ebene, stil, klasse = '' }) {
       const r = el.getBoundingClientRect();
       if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomen(1.25, r.width / 2, r.height / 2); }
       else if (e.key === '-') { e.preventDefault(); zoomen(1 / 1.25, r.width / 2, r.height / 2); }
-      else if (e.key === '0') { e.preventDefault(); setAnsicht({ z: 1, x: 0, y: 0 }); }
+      else if (e.key === '0') { e.preventDefault(); setzen({ z: 1, x: 0, y: 0 }); }
     };
     let zieh = null;
     const runter = (e) => {
@@ -539,7 +567,7 @@ function Buehne({ children, ebene, stil, klasse = '' }) {
     };
     const bewegen = (e) => {
       if (!zieh) return;
-      setAnsicht(begrenzen(massRef.current, { ...zieh.v, x: zieh.v.x + e.clientX - zieh.x, y: zieh.v.y + e.clientY - zieh.y }));
+      setzen(begrenzen(massRef.current, { ...zieh.v, x: zieh.v.x + e.clientX - zieh.x, y: zieh.v.y + e.clientY - zieh.y }));
     };
     const hoch = () => {
       zieh = null;
@@ -551,6 +579,8 @@ function Buehne({ children, ebene, stil, klasse = '' }) {
     window.addEventListener('mouseup', hoch);
     window.addEventListener('keydown', taste);
     return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(ruhe);
       el.removeEventListener('wheel', rad);
       el.removeEventListener('mousedown', runter);
       window.removeEventListener('mousemove', bewegen);
@@ -559,14 +589,9 @@ function Buehne({ children, ebene, stil, klasse = '' }) {
     };
   }, []);
 
-  const v = begrenzen(mass, ansicht);
-  const g = geometrie(mass, v.z);
   return (
     <div ref={buehneRef} className="fixed inset-x-0 cursor-grab select-none overflow-hidden" style={{ top: KOPF_H, bottom: FUSS_H }}>
-      <div
-        className={`absolute left-0 top-0 isolate origin-top-left ${klasse}`}
-        style={{ width: g.breite, height: g.hoehe, transform: `translate(${v.x}px, ${v.y}px) scale(${g.s})`, ...stil }}
-      >
+      <div ref={leinwandRef} className={`absolute left-0 top-0 isolate origin-top-left ${klasse}`} style={stil}>
         {ebene}
         <div ref={inhaltRef} className="relative w-max">{children}</div>
       </div>
@@ -596,8 +621,8 @@ export default function Pitch() {
   const kopf = (
     <header className="fixed inset-x-0 top-0 z-30 border-b border-black/10 bg-background" style={{ height: KOPF_H }}>
       <div className="flex h-full items-center justify-between gap-4 px-5 lg:px-10">
-        <Link to="/" className="font-heading text-lg font-bold tracking-tight">Filip Sudermann</Link>
-        <Link to="/#beratung" className="btn-fill relative z-0 whitespace-nowrap bg-foreground px-5 py-2.5 text-sm font-medium text-white">Kostenloses Erstgespräch</Link>
+        <a href="/" className="font-heading text-lg font-bold tracking-tight">Filip Sudermann</a>
+        <a href="/#beratung" className="btn-fill relative z-0 whitespace-nowrap bg-foreground px-5 py-2.5 text-sm font-medium text-white">Kostenloses Erstgespräch</a>
       </div>
     </header>
   );
@@ -605,9 +630,9 @@ export default function Pitch() {
   const fuss = (
     <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-background" style={{ height: FUSS_H }}>
       <div className="flex h-full items-center justify-center px-5 text-[13px] font-medium text-[#111]">
-        <Link to="/impressum" className="hover:underline">Impressum</Link>
+        <a href="/impressum" className="hover:underline">Impressum</a>
         <span className="mx-2">·</span>
-        <Link to="/datenschutz" className="hover:underline">Datenschutz</Link>
+        <a href="/datenschutz" className="hover:underline">Datenschutz</a>
       </div>
     </footer>
   );
