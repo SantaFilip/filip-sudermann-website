@@ -381,9 +381,9 @@ von Filip am 29.11.2026 abgenommen):
    im Deck.“ Nicht „konservativ gerechnet“, nicht „Rechnung im Deck“.
 5. **Beleg:** „In der Spiritualität werfen heute viele Skool-Communities
    regelmäßig rund 10.000 € im Monat ab, Jake Whan zeigt es zum Beispiel.“
-   Dazu Filips eigener Beleg als kurzer Satz: „Ich selbst habe mit Phil und
-   Jonas die Skool Games gewonnen.“ Die Manifestation Masterclass nicht als
-   Referenz in Mails nennen (Filip, 29.11.2026).
+   Sonst kein eigener Beleg: Phil und Jonas bzw. die Skool Games und die
+   Manifestation Masterclass nie in Mails nennen, ohne Kontext bringt das
+   nichts (Filip, 30.11.2026). Diese Belege stehen nur im Deck.
 6. **Links,** ohne Leerzeile direkt unter dem Beleg: „Wie es für dich genauso
    möglich ist, erkläre ich kurz in diesem Video: `[LOOM-LINK]`“ (im
    Gmail-Entwurf der Loom-Titel als Link), darunter „Dein persönliches Deck:
