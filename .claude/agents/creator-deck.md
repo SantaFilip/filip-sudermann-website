@@ -47,6 +47,14 @@ YouTube, Linktree), dazu bei Bedarf eine Websuche nach Name + Angeboten.
 - Es gibt schon ein komplettes System: eigene bezahlte Community oder
   Mitgliedschaft **und** eigene Website **und** High-Ticket-Angebot. Dann gibt
   es für Filip nichts aufzubauen.
+- **Bezahlte Community auf Skool oder Circle** (Filip, 01.12.2026): kein Deck.
+  Filip im Bericht melden mit Plattform, Community-Name, Preis und Link; er
+  entscheidet selbst.
+
+**Community auf Steady** (Filip, 01.12.2026): Deck bauen, mit
+`bestand: { plattform: 'Steady', name, preis }` in der Datendatei. Das Deck
+zeigt dann die Karte „Steady vs. Skool“ unter „Das Beste System“. Steady
+monetarisiert eine Audience, Skool eine Community: genau das ist der Hebel.
 
 Creator **mit und ohne** bestehendes Angebot sind willkommen, solange das
 Deck rentabel ist. Ohne Angebot heißt: Filip baut alles neu auf. Mit Angebot
@@ -87,13 +95,26 @@ Filip den Kontostand melden.
 2. **Instagram-Profil:** `vidiq_ig_profile` für exakte Follower, Gefolgt,
    Beiträge, Bio, Link in der Bio und das Profilbild (Bilddatei im
    Tool-Ergebnis).
-3. **Link in der Bio komplett lesen:** Skript erneut mit
-   `--linktree <url>` aufrufen. Die URL kommt aus Instagram oder dem
-   TikTok-`bioLink`. Daraus festhalten:
+3. **Link in der Bio komplett lesen (Pflicht, Filip 01.12.2026):** Skript
+   erneut mit `--linktree <url>` aufrufen. Die URL kommt aus Instagram oder
+   dem TikTok-`bioLink`. Dann **jeden** Link dieser Seite öffnen (curl) und
+   auch dort jede Weiterleitung und Unterseite absuchen: Website-Startseite,
+   Angebotsseiten, Checkout-Links (Preis steht meist dort), Steady/Patreon/
+   Skool/Circle/Kajabi/Elopage/Digistore/Copecart, Podcast-Seiten. Eine
+   übersehene Mitgliedschaft ist der teuerste Fehler im ganzen Deck.
+   Daraus festhalten:
    - alle Plattformen
-   - Podcast-Name
-   - Telegram- bzw. WhatsApp-Gruppe
-   - bestehende Angebote mit Preis
+   - **Mitgliedschaften und Community-Plattformen** mit Plattform und Preis
+     (Steady, Skool, Circle, Patreon, bezahlte Telegram-/WhatsApp-Gruppen …)
+   - Podcast-Name und wo er läuft
+   - Kurse, Bücher, bezahlte Sessions/Readings, Produkte mit Preis
+   - Gratis-Einstiege (Freebie, Audio, Webinar)
+   - Affiliate-Links: nur „vorhanden“, ohne Details
+   Alles davon kommt als `angebote: [{ art, titel, detail }]` in die
+   Datendatei (art: Mitgliedschaft, Podcast, Kurs, Buch, Session, Produkt,
+   Gratis, Affiliate) und erscheint im Deck als Box „Deine bestehenden
+   Angebote“ direkt unter dem Instagram-Profil. Podcast auch in
+   `channelsRight`.
    Weichen YouTube- oder TikTok-Handle im Linktree vom Instagram-Handle ab,
    das Skript mit den richtigen Handles wiederholen.
    Andere Link-Seiten (beacons, stan.store, eigene Website) per curl

@@ -5,8 +5,12 @@
 // Link-Seite: 0-EUR-Audio "Raus aus On/Off & Rueckzuegen" (RECONNECTED),
 // Energetischer Adventskalender "Holy Healing" (55/88 EUR), Seelenbotschaft,
 // Website soulwhisper.co (Impressum: Nadine Flamm).
-// Bezahlte Mitgliedschaft THE SOUL CIRCLE auf Steady: 27,75 EUR/Monat bzw.
-// 333 EUR/Jahr, woechentliche Audios und Seelenreisen.
+// Bezahlte Mitgliedschaft THE SOUL CIRCLE auf Steady (steady.page/thesoulmatecast):
+// 29 EUR/Monat laut Filip (01.12.2026; 26.11. gelesen: 333 EUR/Jahr), woechentliche
+// Audios und Seelenreisen. Link-Pruefung 01.12.2026 (alle Unterseiten):
+// Podcast THE SOULMATE CAST (Folgen ueber Steady), Seelenbotschaft 111 EUR /
+// Express 140 EUR, Adventskalender Holy Healing 55 EUR (statt 99, Kursplattform),
+// Gratis-Audio RECONNECTED. Keine Affiliate-Links, kein Buch.
 // Pruefung: Website und bezahlte Mitgliedschaft ja, kein High-Ticket-Angebot
 // gefunden -> kein komplettes System. Nicht in Filips Lead-Liste.
 // Skool-Preis 29 EUR: Untergrenze der Nische, nah an ihrem Circle-Preis.
@@ -38,7 +42,15 @@ export default {
   ],
   kennzahlen: { hauptplattform: 'Instagram', likes: 327.2, kommentare: 104.4, views: 19117.5, posts: 12, stand: '26.11.2026' },
   channelsLeft: ['Instagram'],
-  channelsRight: ['Website'],
+  channelsRight: ['Website', 'Podcast'],
+  angebote: [
+    { art: 'Mitgliedschaft', titel: 'THE SOUL CIRCLE', detail: 'Steady · 29 €/Monat' },
+    { art: 'Podcast', titel: 'THE SOULMATE CAST', detail: 'Folgen über Steady' },
+    { art: 'Session', titel: 'Seelenbotschaft', detail: '111 € · Express 140 €' },
+    { art: 'Kurs', titel: 'Adventskalender Holy Healing', detail: '55 € statt 99 €' },
+    { art: 'Gratis', titel: 'RECONNECTED', detail: 'Audio für 0 €' },
+  ],
+  bestand: { plattform: 'Steady', name: 'THE SOUL CIRCLE', preis: 29 },
 
   strengths: [
     'Deine Reels holen im Schnitt 19.100 Views und 104 Kommentare bei 22.600 Followern',

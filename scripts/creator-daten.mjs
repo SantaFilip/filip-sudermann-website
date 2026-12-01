@@ -39,11 +39,15 @@ if (args.linktree) versuche('linktree', () => {
   const html = hole(args.linktree);
   const json = html.match(/<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s)?.[1];
   if (!json) throw new Error('kein Linktree-JSON gefunden');
-  const konto = JSON.parse(json).props.pageProps.account;
+  // Seit Ende 2026 liegen links/socialLinks direkt in pageProps, nicht mehr im account
+  const seite = JSON.parse(json).props.pageProps;
+  const konto = seite.account || {};
+  const links = seite.links || konto.links || [];
+  const social = seite.socialLinks || konto.socialLinks || [];
   return {
-    beschreibung: konto.description,
-    links: konto.links.map((l) => ({ titel: l.title, url: l.url })),
-    social: (konto.socialLinks || []).map((l) => ({ typ: l.type, url: l.url })),
+    beschreibung: seite.description ?? konto.description,
+    links: links.map((l) => ({ titel: l.title, url: l.url })),
+    social: social.map((l) => ({ typ: l.type, url: l.url })),
   };
 });
 

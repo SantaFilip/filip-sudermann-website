@@ -12,6 +12,12 @@
 // mit 104,7K Views, 1,8x Follower.
 // Themen: Tagesenergie und Zeitqualitaeten (Maya-Kalender, KIN), Portaltage,
 // Manifestation, Fuelle statt Mangel, Ahnenkraft, Frauen.
+// Link-Pruefung 01.12.2026 (seeleundmagie.com mit allen Unterseiten, Shop auf
+// myablefy.com/s/jessicalenz): keine Community auf Skool, Circle oder Steady.
+// DIE WEBERIN 39 EUR/Monat (ab 01.12. 44, 122 Buchungen in 72 h), LILITH 129 EUR,
+// Rauhnacht Magie 59 EUR, Ahnenaktivierung 39 EUR, Umkehrritual-Workshop 49 EUR,
+// Circles & Rituale Aufzeichnungen 33-49 EUR, E-Book Die 13. Frau 15 EUR, Buch
+// "Die Wende beginnt in Dir" (Koenigsfurt-Urania), Ahnen-Newsletter gratis.
 export default {
   slug: 'jessica-lenz',
   design: 'neu',
@@ -35,6 +41,16 @@ export default {
   kennzahlen: { hauptplattform: 'Instagram', likes: 0, kommentare: 17.6, views: 28091.7, posts: 12, stand: '21.11.2026' },
   channelsLeft: ['Instagram', 'YouTube'],
   channelsRight: ['Website'],
+  angebote: [
+    { art: 'Kurs', titel: 'DIE WEBERIN', detail: '39 €/Monat · 122 Buchungen in 72 h' },
+    { art: 'Kurs', titel: 'LILITH – Healing the Witch Wound', detail: '129 €' },
+    { art: 'Kurs', titel: 'Rauhnacht Magie', detail: '12 Ahnenklärungen · 59 €' },
+    { art: 'Kurs', titel: 'Ahnenaktivierung', detail: 'Kompaktkurs · 39 €' },
+    { art: 'Session', titel: 'Circles & Rituale', detail: 'Aufzeichnungen · 33–49 €' },
+    { art: 'Buch', titel: 'Die Wende beginnt in Dir', detail: 'Königsfurt-Urania' },
+    { art: 'Buch', titel: 'Die 13. Frau', detail: 'E-Book · 15 €' },
+    { art: 'Gratis', titel: 'Ahnen-Newsletter', detail: 'mit Geschenk' },
+  ],
 
   strengths: [
     'Deine Tagesenergie erreicht im Schnitt 28.000 Views, fast die Hälfte Deiner 58.600 Follower schwingt mit Dir',
