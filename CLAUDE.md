@@ -71,7 +71,9 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
   Weiterleitung, vor allem Mitgliedschaften, Community-Plattformen, Kurse,
   Bücher, Podcasts (Affiliate nur „vorhanden“). Ins Deck als Badges neben
   dem Instagram-Profil (`angebote: [{ art, wert }]`), je Kategorie nur das
-  teuerste Angebot, Shop/Buch/Affiliate ohne Preis.
+  teuerste Angebot. Coaching und Mentoring = eine Kategorie (Begriff des
+  Creators). Buch, Karten usw. ohne Preis = „Shop (Buch, Karten)“, Affiliate
+  nur als Kennzeichnung.
 - **Bezahlte Community auf Skool oder Circle:** kein Deck, Filip melden.
   **Auf Steady:** Deck mit `bestand: { plattform: 'Steady', name, preis }` →
   „Steady vs. Skool“ in der gelben Box statt „Konkrete Verbesserungen“.
