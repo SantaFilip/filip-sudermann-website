@@ -44,10 +44,9 @@ export default {
   ],
   kennzahlen: { hauptplattform: 'Instagram', likes: 522.3, kommentare: 39, views: 15340.5, posts: 12, stand: '26.11.2026' },
   channelsLeft: ['Instagram'],
-  channelsRight: ['Website', 'Shop', 'Podcast'],
+  channelsRight: ['Website', 'Podcast'],
   angebote: [
-    { art: 'Shop' },
-    { art: 'Buch & Karten' },
+    { art: 'Shop', wert: 'Onlineshop, Buch, Karten' },
     { art: 'Affiliate' },
   ],
 

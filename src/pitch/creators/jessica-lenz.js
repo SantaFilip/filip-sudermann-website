@@ -46,7 +46,7 @@ export default {
     { art: 'Programm', wert: '39 €/Monat' },
     { art: 'Kurs', wert: '129 €' },
     { art: 'Workshop', wert: '49 €' },
-    { art: 'Buch' },
+    { art: 'Shop', wert: 'Buch, E-Book' },
   ],
 
   strengths: [

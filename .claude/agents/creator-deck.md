@@ -115,9 +115,12 @@ Filip den Kontostand melden.
    **Badges neben dem Instagram-Profil** (Spalte „Angebote“, Kanäle links):
    `angebote: [{ art, wert? }]`, z. B. `{ art: 'Steady', wert: '29 €/Monat' }`,
    `{ art: '1:1 Coaching', wert: '140 €' }`. Je Kategorie nur das teuerste
-   Angebot: höchstens 1 Coaching/Session, 1 Group Retreat, 1 Workshop,
-   1 Kurs, 1 Programm. Shop, Buch und Affiliate nur als Kennzeichnung ohne
-   Preis (`{ art: 'Shop' }`). Gratis-Angebote nicht als Badge. Podcast
+   Angebot: höchstens 1 Coaching, 1 Group Retreat, 1 Workshop, 1 Kurs,
+   1 Programm. Coaching und Mentoring sind **eine** Kategorie; als Name
+   gilt der Begriff, den der Creator selbst nutzt. Bücher, Karten und
+   andere Produkte ohne Preis sind „Shop“ mit Inhalt in Klammern bzw. als
+   Wert (`{ art: 'Shop', wert: 'Buch, Karten' }`), Affiliate nur als
+   Kennzeichnung (`{ art: 'Affiliate' }`). Gratis-Angebote nicht als Badge. Podcast
    kommt als Kanal in `channelsRight`.
    Weichen YouTube- oder TikTok-Handle im Linktree vom Instagram-Handle ab,
    das Skript mit den richtigen Handles wiederholen.

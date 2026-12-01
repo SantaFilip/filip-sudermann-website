@@ -46,7 +46,6 @@ export default {
   channelsRight: ['Podcast', 'Newsletter'],
   angebote: [
     { art: '1:1 Coaching', wert: '250 €/Std.' },
-    { art: 'Mentoring' },
     { art: 'Audios', wert: '111 €' },
     { art: 'Kurs', wert: '19,99 €' },
   ],
