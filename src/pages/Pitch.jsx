@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { BookOpen, Check, Gift, GraduationCap, HeartHandshake, Link2, Mic, Sparkles, Users, X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import PageNotFound from '@/lib/PageNotFound';
 import { IMAGES } from '@/lib/links';
 import { findeCreator } from '@/pitch/creators';
@@ -121,43 +121,52 @@ const Etikett = ({ neu, children, className = '' }) => (
   <span className={`inline-block font-bold text-white ${neu ? 'rounded-full bg-gradient-to-b from-[#3a3340] to-[#16121a] px-6 py-2 shadow-[0_8px_20px_-8px_rgba(0,0,0,0.55)] ring-1 ring-white/20' : 'rounded-md bg-[#111] px-4 py-2'} ${className}`}>{children}</span>
 );
 
-// Bestehende Angebote des Creators (Filip, 01.12.2026): alles, was hinter dem
-// Instagram-Link steckt - Mitgliedschaft, Podcast, Kurse, Buecher, bezahlte
-// Sessions, Gratis-Einstieg. Affiliate nur als "vorhanden", ohne Details.
-// Datenfeld: angebote: [{ art, titel, detail? }]
-const ANGEBOT_ICON = {
-  Mitgliedschaft: Users, Community: Users, Podcast: Mic, Kurs: GraduationCap, Buch: BookOpen,
-  Session: HeartHandshake, Coaching: HeartHandshake, Retreat: HeartHandshake, Produkt: Sparkles, Gratis: Gift, Affiliate: Link2,
-};
-function Angebote({ c, neu }) {
-  if (!c.angebote?.length) return null;
+// Bestehende Angebote als Badges neben dem Instagram-Profil (Filip, 01.12.2026):
+// je Kategorie nur das teuerste Angebot (max. 1 Coaching, 1 Group Retreat,
+// 1 Workshop …), Shop und Affiliate nur als Kennzeichnung ohne Preis.
+// Datenfeld: angebote: [{ art: 'Steady', wert: '29 €/Monat' }, { art: 'Shop' }]
+function AngebotBadge({ a, neu }) {
   return (
-    <div className={neu ? 'mt-4 rounded-2xl bg-white/55 px-3.5 py-3 ring-1 ring-white/80' : 'mt-4 bg-white/70 px-3 py-2.5'}>
-      <h3 className={neu ? 'font-body text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#7a5a35]' : 'font-body text-[13px] font-bold'}>Deine bestehenden Angebote</h3>
-      <ul className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-2.5">
-        {c.angebote.map((a) => {
-          const Icon = ANGEBOT_ICON[a.art] || Sparkles;
-          return (
-            <li key={`${a.art}-${a.titel}`} className="flex items-start gap-2">
-              <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${neu ? 'bg-gradient-to-b from-[#f3c98f] to-[#d58a45] text-white shadow-[0_3px_8px_-3px_rgba(110,70,20,0.6)]' : 'bg-[#f2621d] text-white'}`}>
-                <Icon size={12} strokeWidth={2.5} />
-              </span>
-              <span className="min-w-0 leading-tight">
-                <span className="block text-[9px] font-bold uppercase tracking-[0.08em] text-[#9a7a52]">{a.art}</span>
-                <span className="block text-[11px] font-semibold text-[#2a2218]">{a.titel}</span>
-                {a.detail && <span className="block text-[10px] text-[#6b5a45]">{a.detail}</span>}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
+    <div className={`px-2 py-1.5 text-center leading-tight ${neu ? 'rounded-xl bg-white/90 shadow-[0_3px_10px_-4px_rgba(120,80,30,0.35)] ring-1 ring-[#e9d3ad]' : 'bg-white shadow-sm'}`}>
+      <p className={`text-[9.5px] font-bold uppercase tracking-[0.06em] ${a.wert ? 'text-[#9a7a52]' : 'text-[#5a4630]'}`}>{a.art}</p>
+      {a.wert && <p className="mt-0.5 text-[10.5px] font-semibold text-[#2a2218]">{a.wert}</p>}
+    </div>
+  );
+}
+const Spaltenkopf = ({ children }) => (
+  <p className="mb-1.5 text-center text-[9px] font-bold uppercase tracking-[0.1em] text-[#9a7a52]">{children}</p>
+);
+// Kanaele links, Angebote rechts; ohne Angebote bleibt die alte Aufteilung
+function ProfilZeile({ c, neu }) {
+  const mitAngeboten = c.angebote?.length > 0;
+  const profil = c.bilder?.instagram
+    ? <img src={c.bilder.instagram} alt={`Instagram-Profil von ${c.handle}`} className={neu ? 'w-full' : 'w-full rounded-md shadow-lg'} />
+    : <ProfilMockup c={c} />;
+  const mitte = neu
+    ? <div className="overflow-hidden rounded-xl shadow-[0_14px_30px_-14px_rgba(110,70,20,0.55)] ring-1 ring-black/5">{profil}</div>
+    : profil;
+  if (!mitAngeboten) {
+    return (
+      <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-2">
+        <div className="space-y-1.5">{c.channelsLeft.map((k) => <Kanal key={k} neu={neu}>{k}</Kanal>)}</div>
+        {mitte}
+        <div className="space-y-1.5">{c.channelsRight.map((k) => <Kanal key={k} neu={neu}>{k}</Kanal>)}</div>
+      </div>
+    );
+  }
+  const kanaele = [...new Set([...c.channelsLeft, ...c.channelsRight])];
+  return (
+    <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)_100px] items-start gap-2">
+      <div><Spaltenkopf>Kanäle</Spaltenkopf><div className="space-y-1.5">{kanaele.map((k) => <Kanal key={k} neu={neu}>{k}</Kanal>)}</div></div>
+      <div className="pt-[19px]">{mitte}</div>
+      <div><Spaltenkopf>Angebote</Spaltenkopf><div className="space-y-1.5">{c.angebote.map((a) => <AngebotBadge key={a.art} a={a} neu={neu} />)}</div></div>
     </div>
   );
 }
 
-// Vergleich, wenn der Creator schon eine bezahlte Community auf Steady hat
-// (Filip, 01.12.2026; Zahlen aus den offiziellen Preis- und Funktionsseiten,
-// Stand 12/2026). Bei Skool oder Circle gibt es kein Deck, nur eine Meldung.
+// Steady vs. Skool statt "Konkrete Verbesserungen", wenn der Creator schon
+// eine bezahlte Community auf Steady hat (Filip, 01.12.2026; offizielle
+// Preis- und Funktionsseiten, Stand 12/2026). Skool oder Circle: kein Deck.
 // Datenfeld: bestand: { plattform: 'Steady', name, preis }
 const STEADY_VS_SKOOL = [
   ['Monatliche Fixkosten', '0 €', 'ab 9 $'],
@@ -168,111 +177,67 @@ const STEADY_VS_SKOOL = [
   ['Leaderboard & Levels', false, true],
   ['Premium-Audios & Podcast', true, 'eingeschränkt'],
 ];
-function Zelle({ wert, neu }) {
+function Zelle({ wert }) {
   if (wert === true || wert === false) {
     return (
       <span className="flex justify-center">
-        <span className={`flex h-[18px] w-[18px] items-center justify-center rounded-full ${wert ? 'bg-gradient-to-b from-[#7fcf86] to-[#4fa957]' : 'bg-gradient-to-b from-[#ef8a7c] to-[#d65a4b]'} ${neu ? 'shadow-[0_2px_6px_-2px_rgba(0,0,0,0.35)]' : ''}`}>
-          {wert ? <Check size={10} strokeWidth={3.5} className="text-white" /> : <X size={10} strokeWidth={3.5} className="text-white" />}
+        <span className={`flex h-4 w-4 items-center justify-center rounded-full ${wert ? 'bg-gradient-to-b from-[#7fcf86] to-[#4fa957]' : 'bg-gradient-to-b from-[#ef8a7c] to-[#d65a4b]'}`}>
+          {wert ? <Check size={9} strokeWidth={3.5} className="text-white" /> : <X size={9} strokeWidth={3.5} className="text-white" />}
         </span>
       </span>
     );
   }
   return <span className="block text-center">{wert}</span>;
 }
-function PlattformVergleich({ c, neu }) {
-  if (c.bestand?.plattform !== 'Steady') return null;
+function SteadyVergleich({ c, neu }) {
   const b = c.bestand;
   return (
-    <Passform breite={460} data-export="3b-steady-vs-skool" className={neu ? `px-6 py-6 ${BOX_NEU.glas}` : 'border border-[#ddd] bg-white px-5 py-5'}>
+    <div data-export="1b-steady-vs-skool">
       {neu
-        ? <Titel>Steady <Akzent>vs.</Akzent> Skool</Titel>
-        : <h2 className="font-body text-[30px] font-bold tracking-tight">Steady <span className="text-[#f2621d]">vs.</span> Skool</h2>}
-      {neu && <Trenner farbe="#d58a45" />}
-      <p className="mt-3 text-center text-[13px] font-semibold text-[#3d3020]">
-        {b.name} heute: {euro(b.preis)}/Monat auf Steady
-      </p>
-      <div className={`mt-4 overflow-hidden ${neu ? 'rounded-2xl bg-white/70 ring-1 ring-white/80' : 'border border-[#eee]'}`}>
-        <div className="grid grid-cols-[1.35fr_1fr_1fr] items-center bg-black/[0.04] px-3 py-2 text-[12px] font-bold uppercase tracking-[0.06em] text-[#5a4630]">
+        ? <h3 className="mt-4 text-center font-heading text-[22px] font-semibold tracking-tight text-[#2a2218]">Steady <Akzent>vs.</Akzent> Skool</h3>
+        : <h3 className="mt-5 font-body text-[18px] font-bold tracking-tight">Steady <span className="text-[#f2621d]">vs.</span> Skool</h3>}
+      <p className="mt-1 text-center text-[11px] font-semibold text-[#3d3020]">{b.name} heute: {euro(b.preis)}/Monat auf Steady</p>
+      <div className={`mt-2 overflow-hidden ${neu ? 'rounded-2xl bg-white/60 ring-1 ring-white/80' : 'border border-[#eee] bg-white'}`}>
+        <div className="grid grid-cols-[1.45fr_1fr_1fr] items-center bg-black/[0.04] px-3 py-1.5 text-[9.5px] font-bold uppercase tracking-[0.06em] text-[#5a4630]">
           <span>Funktion</span><span className="text-center">Steady</span><span className="text-center">Skool</span>
         </div>
         {STEADY_VS_SKOOL.map(([f, steady, skool]) => (
-          <div key={f} className="grid grid-cols-[1.35fr_1fr_1fr] items-center border-t border-black/5 px-3 py-2 text-[12.5px] text-[#2a2218]">
-            <span className="font-semibold">{f}</span><Zelle wert={steady} neu={neu} /><Zelle wert={skool} neu={neu} />
+          <div key={f} className="grid grid-cols-[1.45fr_1fr_1fr] items-center border-t border-black/5 px-3 py-[5px] text-[10.5px] text-[#2a2218]">
+            <span className="font-semibold">{f}</span><Zelle wert={steady} /><Zelle wert={skool} />
           </div>
         ))}
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-3 text-center text-[12.5px] leading-snug">
-        <p className={`${neu ? 'rounded-xl bg-white/55 ring-1 ring-white/80' : 'bg-[#f6f6f6]'} px-3 py-2.5`}><b>Steady</b> monetarisiert eine Audience: Deine Hörerinnen zahlen für Inhalte.</p>
-        <p className={`${neu ? 'rounded-xl bg-white/55 ring-1 ring-white/80' : 'bg-[#f6f6f6]'} px-3 py-2.5`}><b>Skool</b> monetarisiert eine Community: Austausch, Kurse und Live-Calls halten sie.</p>
+      <div className="mt-2 grid grid-cols-2 gap-2 text-center text-[10.5px] leading-snug text-[#3d3020]">
+        <p className={`${neu ? 'rounded-xl bg-white/55 ring-1 ring-white/80' : 'bg-white'} px-2 py-1.5`}><b>Steady</b> monetarisiert eine Audience: Deine Hörerinnen zahlen für Inhalte.</p>
+        <p className={`${neu ? 'rounded-xl bg-white/55 ring-1 ring-white/80' : 'bg-white'} px-2 py-1.5`}><b>Skool</b> monetarisiert eine Community: Austausch, Kurse und Live-Calls halten sie.</p>
       </div>
-      <p className="mt-3 text-center text-[10px] text-[#8a7a66]">Quelle: offizielle Preis- und Funktionsübersichten, Stand 12/2026</p>
-    </Passform>
+      <p className="mt-1.5 text-center text-[9px] text-[#8a7a66]">Quelle: offizielle Preis- und Funktionsübersichten, Stand 12/2026</p>
+    </div>
   );
 }
 
-function Portfolio({ c, neu }) {
-  if (neu) return <PortfolioNeu c={c} />;
+function Verbesserungen({ c, neu }) {
+  if (c.bestand?.plattform === 'Steady') return <SteadyVergleich c={c} neu={neu} />;
+  if (!neu) {
+    return (
+      <>
+        <h3 className="mt-5 font-body text-[18px] font-bold tracking-tight">Konkrete Verbesserungen</h3>
+        <div className="mt-2 grid grid-cols-[1.4fr_1fr] gap-4">
+          <div className="flex flex-col">
+            <div className="overflow-hidden"><SkoolMini c={c} /></div>
+            <p className="mt-auto pt-2 text-center text-[10.5px] font-bold leading-snug">{c.improvements.community}</p>
+          </div>
+          <div className="text-center">
+            <p className="text-[10.5px] font-bold leading-snug">{REFERENZEN[c.referenz].titel}</p>
+            <img src={REFERENZEN[c.referenz].bild} alt="" className="mt-1.5 max-h-[118px] w-full rounded-sm object-cover shadow-md" />
+            <p className="mt-1 text-[12px]">{REFERENZEN[c.referenz].handle}</p>
+          </div>
+        </div>
+      </>
+    );
+  }
   return (
-    <Passform breite={440} data-export="1-instagram-portfolio" className="flex flex-col border border-[#f0b183] bg-[#fdf0d8] px-5 py-4 lg:!self-stretch">
-      <h2 className="text-center font-body text-[26px] font-bold tracking-tight">
-        {c.possessive} <span className="text-[#f2621d]">Creator Portfolio</span>
-      </h2>
-      <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-2">
-        <div className="space-y-1.5">{c.channelsLeft.map((k) => <Kanal key={k}>{k}</Kanal>)}</div>
-        {c.bilder?.instagram
-          ? <img src={c.bilder.instagram} alt={`Instagram-Profil von ${c.handle}`} className="w-full rounded-md shadow-lg" />
-          : <ProfilMockup c={c} />}
-        <div className="space-y-1.5">{c.channelsRight.map((k) => <Kanal key={k}>{k}</Kanal>)}</div>
-      </div>
-      <Angebote c={c} />
-
-      <h3 className="mt-5 font-body text-[13px] font-bold">Deine bisherigen Stärken</h3>
-      <ul className="mt-2 space-y-2 pl-2 text-[11.5px] leading-snug">{c.strengths.map((s) => <Punkt key={s} gut>{s}</Punkt>)}</ul>
-      <h3 className="mt-4 font-body text-[13px] font-bold">Opportunitätskosten im Marketing</h3>
-      <ul className="mt-2 space-y-2 pl-2 text-[11.5px] leading-snug">{c.opportunities.map((s) => <Punkt key={s}>{s}</Punkt>)}</ul>
-
-      <h3 className="mt-5 font-body text-[18px] font-bold tracking-tight">Konkrete Verbesserungen</h3>
-      <div className="mt-2 grid grid-cols-[1.4fr_1fr] gap-4">
-        <div className="flex flex-col">
-          <div className="overflow-hidden"><SkoolMini c={c} /></div>
-          <p className="mt-auto pt-2 text-center text-[10.5px] font-bold leading-snug">{c.improvements.community}</p>
-        </div>
-        <div className="text-center">
-          <p className="text-[10.5px] font-bold leading-snug">{REFERENZEN[c.referenz].titel}</p>
-          <img src={REFERENZEN[c.referenz].bild} alt="" className="mt-1.5 max-h-[118px] w-full rounded-sm object-cover shadow-md" />
-          <p className="mt-1 text-[12px]">{REFERENZEN[c.referenz].handle}</p>
-        </div>
-      </div>
-    </Passform>
-  );
-}
-
-function PortfolioNeu({ c }) {
-  const Sub = ({ children }) => <h3 className="font-body text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#7a5a35]">{children}</h3>;
-  return (
-    <Passform breite={440} data-export="1-instagram-portfolio" className={`flex flex-col px-5 py-5 lg:!self-stretch ${BOX_NEU.gelb}`}>
-      <Titel>{c.possessive} <Akzent>Creator Portfolio</Akzent></Titel>
-      <Trenner farbe="#d58a45" />
-      <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-2">
-        <div className="space-y-1.5">{c.channelsLeft.map((k) => <Kanal key={k} neu>{k}</Kanal>)}</div>
-        <div className="overflow-hidden rounded-xl shadow-[0_14px_30px_-14px_rgba(110,70,20,0.55)] ring-1 ring-black/5">
-          {c.bilder?.instagram
-            ? <img src={c.bilder.instagram} alt={`Instagram-Profil von ${c.handle}`} className="w-full" />
-            : <ProfilMockup c={c} />}
-        </div>
-        <div className="space-y-1.5">{c.channelsRight.map((k) => <Kanal key={k} neu>{k}</Kanal>)}</div>
-      </div>
-      <Angebote c={c} neu />
-
-      <Innen className="mt-4">
-        <Sub>Deine bisherigen Stärken</Sub>
-        <ul className="mt-2 space-y-2 text-[11.5px] leading-snug">{c.strengths.map((s) => <Punkt key={s} gut neu>{s}</Punkt>)}</ul>
-        <div className="my-3 h-px bg-gradient-to-r from-transparent via-[#e2c79c] to-transparent" />
-        <Sub>Opportunitätskosten im Marketing</Sub>
-        <ul className="mt-2 space-y-2 text-[11.5px] leading-snug">{c.opportunities.map((s) => <Punkt key={s} neu>{s}</Punkt>)}</ul>
-      </Innen>
-
+    <>
       <h3 className="mt-4 text-center font-heading text-[22px] font-semibold tracking-tight text-[#2a2218]">Konkrete <Akzent>Verbesserungen</Akzent></h3>
       <div className="mt-2 grid grid-cols-[1.4fr_1fr] gap-4">
         <div className="flex flex-col">
@@ -285,6 +250,46 @@ function PortfolioNeu({ c }) {
           <p className="mt-1 text-[12px] text-[#7a5a35]">{REFERENZEN[c.referenz].handle}</p>
         </div>
       </div>
+    </>
+  );
+}
+
+function Portfolio({ c, neu }) {
+  if (neu) return <PortfolioNeu c={c} />;
+  return (
+    <Passform breite={440} data-export="1-instagram-portfolio" className="flex flex-col border border-[#f0b183] bg-[#fdf0d8] px-5 py-4 lg:!self-stretch">
+      <h2 className="text-center font-body text-[26px] font-bold tracking-tight">
+        {c.possessive} <span className="text-[#f2621d]">Creator Portfolio</span>
+      </h2>
+      <ProfilZeile c={c} />
+
+      <h3 className="mt-5 font-body text-[13px] font-bold">Deine bisherigen Stärken</h3>
+      <ul className="mt-2 space-y-2 pl-2 text-[11.5px] leading-snug">{c.strengths.map((s) => <Punkt key={s} gut>{s}</Punkt>)}</ul>
+      <h3 className="mt-4 font-body text-[13px] font-bold">Opportunitätskosten im Marketing</h3>
+      <ul className="mt-2 space-y-2 pl-2 text-[11.5px] leading-snug">{c.opportunities.map((s) => <Punkt key={s}>{s}</Punkt>)}</ul>
+
+      <Verbesserungen c={c} />
+    </Passform>
+  );
+}
+
+function PortfolioNeu({ c }) {
+  const Sub = ({ children }) => <h3 className="font-body text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#7a5a35]">{children}</h3>;
+  return (
+    <Passform breite={440} data-export="1-instagram-portfolio" className={`flex flex-col px-5 py-5 lg:!self-stretch ${BOX_NEU.gelb}`}>
+      <Titel>{c.possessive} <Akzent>Creator Portfolio</Akzent></Titel>
+      <Trenner farbe="#d58a45" />
+      <ProfilZeile c={c} neu />
+
+      <Innen className="mt-4">
+        <Sub>Deine bisherigen Stärken</Sub>
+        <ul className="mt-2 space-y-2 text-[11.5px] leading-snug">{c.strengths.map((s) => <Punkt key={s} gut neu>{s}</Punkt>)}</ul>
+        <div className="my-3 h-px bg-gradient-to-r from-transparent via-[#e2c79c] to-transparent" />
+        <Sub>Opportunitätskosten im Marketing</Sub>
+        <ul className="mt-2 space-y-2 text-[11.5px] leading-snug">{c.opportunities.map((s) => <Punkt key={s} neu>{s}</Punkt>)}</ul>
+      </Innen>
+
+      <Verbesserungen c={c} neu />
     </Passform>
   );
 }
@@ -747,11 +752,7 @@ export default function Pitch() {
             <Portfolio c={c} neu={neu} />
             <WerIstFilip c={c} neu={neu} />
           </div>
-          {/* Bestehende Steady-Community: Vergleich direkt unter dem System */}
-          <div className="flex flex-col gap-12 lg:gap-8">
-            <BestesSystem c={c} neu={neu} />
-            <PlattformVergleich c={c} neu={neu} />
-          </div>
+          <BestesSystem c={c} neu={neu} />
           <Funnel c={c} neu={neu} />
           {/* Website-Entwurf und direkt darunter die Road-Map */}
           <div className="flex flex-col gap-12 lg:gap-8">

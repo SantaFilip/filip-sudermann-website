@@ -41,6 +41,9 @@ const MusikContext = createContext(null);
  * naechsten Besuch aus. Im Hintergrund-Tab pausiert die Musik.
  */
 const GESTEN = ['pointerdown', 'mousedown', 'click', 'keydown', 'touchend'];
+// Creator-Decks bleiben still (Filip, 01.12.2026): wer aus dem Loom kommt,
+// soll Zahlen lesen, nicht Ambient-Musik hoeren.
+const aufDeck = () => window.location.pathname.startsWith('/deck/');
 
 export function MusikProvider({ children }) {
   const [an, setAn] = useState(() => lesen(WAHL) !== 'aus');
@@ -64,6 +67,7 @@ export function MusikProvider({ children }) {
   }, []);
 
   const starten = useCallback(async () => {
+    if (aufDeck()) return;
     if (!musikRef.current) musikRef.current = erzeugeAmbientMusik();
     const musik = musikRef.current;
     if (!musik) return;

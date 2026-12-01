@@ -15,6 +15,7 @@
 // Ø 46.792 Views. Staerkstes Stueck: Quantensprung-Reel mit 199,2K Views.
 // Themen: Manifestation, Quantensprung, Geldmagnet, Law of Assumption,
 // Soulmate, Subliminals.
+// Badges je Kategorie nur das teuerste Angebot (Filip, 01.12.2026).
 // Link-Pruefung 01.12.2026 (Linktree mit allen Zielen): keine Community auf
 // Skool, Circle oder Steady. 1:1 Coaching 250 EUR/h bzw. 3 Sessions 600 EUR,
 // Business-Mentoring "Baddies in Business", Subliminals (Moonlight 111 EUR,
@@ -44,11 +45,10 @@ export default {
   channelsLeft: ['Instagram', 'TikTok', 'YouTube'],
   channelsRight: ['Podcast', 'Newsletter'],
   angebote: [
-    { art: 'Coaching', titel: '1:1 Coaching', detail: '250 €/h · 3 Sessions 600 €' },
-    { art: 'Kurs', titel: 'Baddies in Business', detail: 'Business-Mentoring' },
-    { art: 'Produkt', titel: 'Subliminals', detail: '49,99–111 € · drei Pakete' },
-    { art: 'Kurs', titel: 'Power of Manifestation', detail: 'Minikurs · 19,99 €' },
-    { art: 'Gratis', titel: 'Erstgespräch & Newsletter', detail: '0 €' },
+    { art: '1:1 Coaching', wert: '250 €/Std.' },
+    { art: 'Mentoring' },
+    { art: 'Audios', wert: '111 €' },
+    { art: 'Kurs', wert: '19,99 €' },
   ],
 
   strengths: [

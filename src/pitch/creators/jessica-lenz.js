@@ -12,6 +12,7 @@
 // mit 104,7K Views, 1,8x Follower.
 // Themen: Tagesenergie und Zeitqualitaeten (Maya-Kalender, KIN), Portaltage,
 // Manifestation, Fuelle statt Mangel, Ahnenkraft, Frauen.
+// Badges je Kategorie nur das teuerste Angebot (Filip, 01.12.2026).
 // Link-Pruefung 01.12.2026 (seeleundmagie.com mit allen Unterseiten, Shop auf
 // myablefy.com/s/jessicalenz): keine Community auf Skool, Circle oder Steady.
 // DIE WEBERIN 39 EUR/Monat (ab 01.12. 44, 122 Buchungen in 72 h), LILITH 129 EUR,
@@ -42,14 +43,10 @@ export default {
   channelsLeft: ['Instagram', 'YouTube'],
   channelsRight: ['Website'],
   angebote: [
-    { art: 'Kurs', titel: 'DIE WEBERIN', detail: '39 €/Monat · 122 Buchungen in 72 h' },
-    { art: 'Kurs', titel: 'LILITH – Healing the Witch Wound', detail: '129 €' },
-    { art: 'Kurs', titel: 'Rauhnacht Magie', detail: '12 Ahnenklärungen · 59 €' },
-    { art: 'Kurs', titel: 'Ahnenaktivierung', detail: 'Kompaktkurs · 39 €' },
-    { art: 'Session', titel: 'Circles & Rituale', detail: 'Aufzeichnungen · 33–49 €' },
-    { art: 'Buch', titel: 'Die Wende beginnt in Dir', detail: 'Königsfurt-Urania' },
-    { art: 'Buch', titel: 'Die 13. Frau', detail: 'E-Book · 15 €' },
-    { art: 'Gratis', titel: 'Ahnen-Newsletter', detail: 'mit Geschenk' },
+    { art: 'Programm', wert: '39 €/Monat' },
+    { art: 'Kurs', wert: '129 €' },
+    { art: 'Workshop', wert: '49 €' },
+    { art: 'Buch' },
   ],
 
   strengths: [

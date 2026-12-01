@@ -18,6 +18,7 @@
 // Themen: Selbstliebe, Authentizitaet, weibliche Kraft, Fuelle und Erfuellung,
 // Selbstvertrauen und Mut, Meditation, Retreats.
 // Rechner: 52 + 5 Kaeufer (VIP 2.000 EUR, vipHoch), Launch netto 10.825 EUR, MRR 1.724 EUR.
+// Badges je Kategorie nur das teuerste Angebot (Filip, 01.12.2026).
 // Link-Pruefung 01.12.2026 (Linktree, moveyourlove.com mit Unterseiten): keine
 // Community auf Skool, Circle oder Steady. 111 Tage Fuelle 111-1.111 EUR frei
 // waehlbar, Mallorca Women Retreat Mai 2027 2.222 EUR (Early Bird), Podcast
@@ -45,11 +46,9 @@ export default {
   channelsLeft: ['Instagram', 'YouTube'],
   channelsRight: ['Website', 'Podcast'],
   angebote: [
-    { art: 'Kurs', titel: '111 Tage Fülle', detail: '111–1.111 € frei wählbar' },
-    { art: 'Retreat', titel: 'Mallorca Women Retreat', detail: 'Mai 2027 · 2.222 €' },
-    { art: 'Podcast', titel: 'MOVEYOURLOVE', detail: 'Spotify & Apple' },
-    { art: 'Coaching', titel: 'Mentoring', detail: 'laut Website' },
-    { art: 'Gratis', titel: 'Fülle Initiation', detail: 'Aufzeichnung' },
+    { art: 'Group Retreat', wert: '2.222 €' },
+    { art: 'Programm', wert: 'bis 1.111 €' },
+    { art: 'Mentoring' },
   ],
 
   strengths: [

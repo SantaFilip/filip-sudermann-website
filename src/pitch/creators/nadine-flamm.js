@@ -44,11 +44,9 @@ export default {
   channelsLeft: ['Instagram'],
   channelsRight: ['Website', 'Podcast'],
   angebote: [
-    { art: 'Mitgliedschaft', titel: 'THE SOUL CIRCLE', detail: 'Steady · 29 €/Monat' },
-    { art: 'Podcast', titel: 'THE SOULMATE CAST', detail: 'Folgen über Steady' },
-    { art: 'Session', titel: 'Seelenbotschaft', detail: '111 € · Express 140 €' },
-    { art: 'Kurs', titel: 'Adventskalender Holy Healing', detail: '55 € statt 99 €' },
-    { art: 'Gratis', titel: 'RECONNECTED', detail: 'Audio für 0 €' },
+    { art: 'Steady', wert: '29 €/Monat' },
+    { art: '1:1 Session', wert: '140 €' },
+    { art: 'Kurs', wert: '55 €' },
   ],
   bestand: { plattform: 'Steady', name: 'THE SOUL CIRCLE', preis: 29 },
 
