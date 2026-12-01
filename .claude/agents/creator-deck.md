@@ -368,29 +368,30 @@ von Filip am 29.11.2026 abgenommen):
    dies?“, dann warum genau diese Reels laufen (Anleitung, Dringlichkeit,
    persönliche Geschichte …) und mit „jedoch“, dass die Leute danach keinen
    Ort haben, an dem sie dranbleiben. Muster von Filip am 29.11.2026.
-3. **Lösung:** Die Community klar als Evergreen: „Das ändert <Community> auf
-   der Community Plattform "Skool" für X €/Monat: Du gibst deine <Inhalte>
-   einmal hinein, danach läuft deine Community-Plattform als "Evergreen"
-   praktisch ohne Aufwand weiter.“ Das VIP-Programm als Option:
-   „Optional dazu ein VIP-Programm <Bezug>, welches mehr Zeit braucht, aber
-   auch viel mehr Geld und Mehrwert produziert.“ Ohne VIP-Preis und ohne
-   Platzzahl, das steht im Deck. (Muster von Filip, 30.11.2026)
+3. **Lösung:** Die Community klar als Evergreen: „Dies könnte <Community> auf
+   der Community Plattform "Skool" mit einem Monatsabo von X € ändern: Du
+   gibst deine <Inhalte> einmal hinein, danach läuft deine
+   Community-Plattform als "Evergreen" praktisch ohne Aufwand weiter.“ Das
+   VIP-Programm als Option: „Optional dazu könnte ein VIP-Programm <wie …>
+   nochmal mehr an finanziellem Gewinn und Qualität rausholen.“ Ohne
+   VIP-Preis und ohne Platzzahl, das steht im Deck. (Muster: Filips
+   gesendete Mail an Nicole, 01.12.2026)
 4. **Zahlen, sauber getrennt:** „Mit deinen Zahlen sind rund <Launch> €
    zum Launch aus <Community> und VIP-Programm zusammen möglich, danach <MRR> €
    jeden Monat allein aus <der Community>. Die genaue Berechnung findest du
    im Deck.“ Nicht „konservativ gerechnet“, nicht „Rechnung im Deck“.
-5. **Beleg:** „In der Spiritualität werfen heute viele Skool-Communities
-   regelmäßig rund 10.000 € im Monat ab, Jake Whan zeigt es zum Beispiel.“
+5. **Beleg:** „In der Spiritualitätsszene werfen heute viele Skool-Communities
+   regelmäßig rund 10.000 € im Monat ab, wie es zum Beispiel Jake Whan zeigt.“
    Sonst kein eigener Beleg: Phil und Jonas bzw. die Skool Games und die
    Manifestation Masterclass nie in Mails nennen, ohne Kontext bringt das
    nichts (Filip, 30.11.2026). Diese Belege stehen nur im Deck.
-6. **Links,** ohne Leerzeile direkt unter dem Beleg: „Wie es für dich genauso
-   möglich ist, erkläre ich kurz in diesem Video: `[LOOM-LINK]`“ (im
+6. **Links,** ohne Leerzeile direkt unter dem Beleg: „Wie dies genauso für
+   dich möglich ist, erkläre ich kurz in diesem Video: `[LOOM-LINK]`“ (im
    Gmail-Entwurf der Loom-Titel als Link), darunter „Dein persönliches Deck:
    https://filip-sudermann.com/deck/<slug>“ (im Entwurf als
    „<Name> – Potenzialanalyse“ verlinkt). Follow-ups behalten „Deck:“-Zeilen.
 7. **Rahmen:** „Alles an dieser Übersicht ist kostenlos für dich.“
-8. **Abschluss:** „Wenn du Interesse hast, warte ich an meinem PC ;)“
+8. **Abschluss:** „Wenn du Interesse hast, meld dich gerne zurück ;)“
 
 Keine Klammern mit Zusatzzahlen, keine internen Rechendetails. Die Mail soll
 nur zum Loom und zum Deck führen.
