@@ -211,7 +211,6 @@ function SteadyVergleich({ c, neu }) {
         <p className={`${neu ? 'rounded-xl bg-white/55 ring-1 ring-white/80' : 'bg-white'} px-2 py-1.5`}><b>Steady</b> monetarisiert eine Audience: Deine Hörerinnen zahlen für Inhalte.</p>
         <p className={`${neu ? 'rounded-xl bg-white/55 ring-1 ring-white/80' : 'bg-white'} px-2 py-1.5`}><b>Skool</b> monetarisiert eine Community: Austausch, Kurse und Live-Calls halten sie.</p>
       </div>
-      <p className="mt-1.5 text-center text-[9px] text-[#8a7a66]">Quelle: offizielle Preis- und Funktionsübersichten, Stand 12/2026</p>
     </div>
   );
 }
@@ -305,15 +304,15 @@ function WerIstFilip({ c, neu }) {
     ['Umsatz netto', p.netto, euro],
   ];
   const Zeile = ({ label, wert, fett }) => (
-    <div className={`flex justify-between gap-1 border-b border-black/5 px-1.5 py-px ${fett ? 'font-bold' : ''}`}><span>{label}</span><span>{wert}</span></div>
+    <div className={`flex justify-between gap-1 border-b border-black/5 px-2.5 py-0.5 ${fett ? 'font-bold' : ''}`}><span>{label}</span><span>{wert}</span></div>
   );
-  const Kopf = ({ children }) => <p className="bg-[#1d2a5a] px-1.5 py-0.5 font-bold uppercase text-white">{children}</p>;
+  const Kopf = ({ children }) => <p className="bg-[#1d2a5a] px-2.5 py-1 font-bold uppercase text-white">{children}</p>;
   // Kompakt wie im Figma-Original: Fotos, Belege, unten Text links und Rechner rechts
   const foto = neu
     ? 'aspect-square w-full rounded-2xl border-4 border-white object-cover shadow-[0_14px_30px_-12px_rgba(30,70,40,0.5)]'
     : 'aspect-square w-full rounded-md border-[3px] border-white object-cover shadow-md';
   return (
-    <Passform breite={400} className={`p-5 lg:!self-stretch ${neu ? BOX_NEU.gruen : 'border border-[#9ed8a4] bg-[#ddf5df]'}`}>
+    <Passform breite={400} className={`flex flex-col p-5 lg:!self-stretch ${neu ? BOX_NEU.gruen : 'border border-[#9ed8a4] bg-[#ddf5df]'}`}>
       {neu ? (
         <>
           <Titel>Wer ist <Akzent farbe="gruen">Filip?</Akzent></Titel>
@@ -332,33 +331,36 @@ function WerIstFilip({ c, neu }) {
       </div>
       <div className="mt-4 grid grid-cols-2 gap-2">{BELEGE.slice(0, 2).map((b) => <Beleg key={b.src} {...b} neu={neu} />)}</div>
       <p className={`mt-1.5 text-[11px] font-bold ${neu ? 'text-center text-[#24402a]' : ''}`}>{neu ? '🏆 ' : ''}Skool Games gewonnen, mit Phil &amp; Jonas</p>
-      <div className="mt-1.5 grid grid-cols-[1.35fr_1fr] items-start gap-2">
+      {/* Aufgedroeselt (Filip, 01.12.2026): Belege nebeneinander, darunter der
+          Rechner ueber die volle Breite und gross genug zum Lesen; die Box
+          verteilt sich ueber die ganze Hoehe der gelben Box. */}
+      <div className="mt-4 grid grid-cols-[1.35fr_1fr] items-start gap-2">
         {BELEGE.slice(2, 3).map((b) => <Beleg key={b.src} {...b} neu={neu} />)}
-        <div className="row-span-2">{BELEGE.slice(3).map((b) => <Beleg key={b.src} {...b} neu={neu} />)}</div>
-        <div className="flex flex-col justify-center gap-2 pt-1">
-          <p className={`text-center font-bold leading-snug ${neu ? 'font-heading text-[16px] text-[#24402a]' : 'text-[12px]'}`}>Bis zu {stellen}-stellige Umsätze möglich</p>
-          <div data-export="2-potenzial-rechner" className={`overflow-hidden bg-white text-[6.5px] leading-[1.35] ${neu ? 'rounded-xl shadow-[0_10px_24px_-12px_rgba(29,42,90,0.45)] ring-1 ring-[#1d2a5a]/15' : 'rounded border border-[#1d2a5a]/30'}`}>
+        {BELEGE.slice(3).map((b) => <Beleg key={b.src} {...b} neu={neu} />)}
+      </div>
+      <div className="mt-auto flex flex-col gap-2.5 pt-5">
+          <p className={`text-center font-bold leading-snug ${neu ? 'font-heading text-[20px] text-[#24402a]' : 'text-[15px]'}`}>Bis zu {stellen}-stellige Umsätze möglich</p>
+          <div data-export="2-potenzial-rechner" className={`overflow-hidden bg-white text-[10px] leading-[1.45] ${neu ? 'rounded-xl shadow-[0_10px_24px_-12px_rgba(29,42,90,0.45)] ring-1 ring-[#1d2a5a]/15' : 'rounded border border-[#1d2a5a]/30'}`}>
             <Kopf>Engagement Score · {k.hauptplattform}</Kopf>
             <Zeile label={`Follower ${k.hauptplattform}`} wert={kurz(p.follower)} />
             <Zeile label="Ø Likes / Kommentare" wert={`${kurz(k.likes)} / ${k.kommentare.toLocaleString('de-DE', { maximumFractionDigits: 1 })}`} />
             <Zeile label="Ø Views pro Post" wert={kurz(k.views)} />
             <Zeile label="Engagement Rate" wert={`${(p.engagementRate * 100).toLocaleString('de-DE', { maximumFractionDigits: 2 })} %`} />
-            <div className="flex justify-between gap-1 whitespace-nowrap bg-[#e9edf7] px-1.5 py-0.5 font-bold"><span>⚡ Score {p.score} / 100</span><span>{p.label.split(' – ')[0]}</span></div>
-            <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-0.5 bg-[#1d2a5a] px-1.5 py-0.5 font-bold uppercase text-white">
+            <div className="flex justify-between gap-1 whitespace-nowrap bg-[#e9edf7] px-2.5 py-1 font-bold"><span>⚡ Score {p.score} / 100</span><span>{p.label.split(' – ')[0]}</span></div>
+            <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-0.5 bg-[#1d2a5a] px-2.5 py-1 font-bold uppercase text-white">
               <span>Potenzial</span><span className="text-right">{c.community.price} €</span><span className="text-right">{c.premium[0].price} €</span><span className="text-right">Gesamt</span>
             </div>
             {zeilen.map(([label, werte, format]) => (
-              <div key={label} className="grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-0.5 border-b border-black/5 px-1.5 py-px">
+              <div key={label} className="grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-0.5 border-b border-black/5 px-2.5 py-0.5">
                 <span className="truncate">{label}</span><span className="text-right">{format(werte.low)}</span><span className="text-right">{format(werte.high)}</span><span className="text-right font-semibold">{format(werte.gesamt)}</span>
               </div>
             ))}
             <div className="grid grid-cols-2 bg-[#d6f1d6] text-center font-bold">
-              <div className="border-r border-black/10 py-1"><p className="text-[5.5px] uppercase">Launch netto</p><p className="text-[9px]">{euro(p.netto.gesamt)}</p></div>
-              <div className="py-1"><p className="text-[5.5px] uppercase">MRR nach Churn</p><p className="text-[9px]">{euro(p.mrr)}</p></div>
+              <div className="border-r border-black/10 py-2"><p className="text-[8px] uppercase">Launch netto</p><p className="text-[15px]">{euro(p.netto.gesamt)}</p></div>
+              <div className="py-2"><p className="text-[8px] uppercase">MRR nach Churn</p><p className="text-[15px]">{euro(p.mrr)}</p></div>
             </div>
-            <p className="px-1.5 py-0.5 text-[5px] text-black/50">Schätzung nach öffentlichen Daten (Stand {k.stand}), Ø der letzten {k.posts} Posts.</p>
+            <p className="px-2.5 py-1 text-[7.5px] text-black/50">Schätzung nach öffentlichen Daten (Stand {k.stand}), Ø der letzten {k.posts} Posts.</p>
           </div>
-        </div>
       </div>
     </Passform>
   );
@@ -445,11 +447,11 @@ const Pfeil = ({ children, className = '' }) => (
   <span className={`flex items-center justify-center text-[22px] font-bold text-[#8b7bc4] ${className}`} aria-hidden="true">{children}</span>
 );
 
-function RoadMap({ unten, stil, neu }) {
+function RoadMap({ stil, neu }) {
   const { t } = useLanguage();
   const anteil = t.profitShare;
   return (
-    <Passform breite={stil === 'liste' ? 420 : 520} className={`lg:!self-center ${unten ? 'lg:mt-[240px]' : ''}`}>
+    <Passform breite={stil === 'liste' ? 420 : 520} className="lg:!self-start">
       <div data-export="5-road-map" className={neu ? `overflow-hidden ${BOX_NEU.lila}` : 'overflow-hidden rounded-md border border-[#e8a0a0] bg-white'}>
         {neu ? (
           <div className="px-5 pt-5">
@@ -757,7 +759,8 @@ export default function Pitch() {
           {/* Website-Entwurf und direkt darunter die Road-Map */}
           <div className="flex flex-col gap-12 lg:gap-8">
             {!c.website && <Webseite c={c} neu={neu} />}
-            <RoadMap unten={Boolean(c.website)} stil={c.roadmapStil} neu={neu} />
+            {/* Ohne Website-Entwurf beginnt die Roadmap oben (Filip, 01.12.2026) */}
+            <RoadMap stil={c.roadmapStil} neu={neu} />
           </div>
         </main>
   );

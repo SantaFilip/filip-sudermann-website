@@ -98,14 +98,16 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
   - Fotos Bühne und Strand (`public/pitch/filip/`)
   - Belege: Phil und Jonas, Manifestation Masterclass, Leaderboard mit Marcin
     Teodoru
-  - Rechner kompakt
+  - Box verteilt sich über die ganze Höhe der gelben Box: Belege
+    nebeneinander, darunter der Rechner groß über die volle Breite
+    (01.12.2026)
 - **System-Diagramm:** quadratische Kästen mit runden Ecken.
 - **Fulfillment:** 3 gleich große Kacheln im Skool-Stil. Classroom mit
   eigenem Bild und Text pro Kurs, Kalender-Termine in den Feldern.
 - **Co-op Roadmap:**
   - 4 Phasen in 2×2 mit Pfeilen, Titel zentriert. Neda behält die Liste.
-  - Steht direkt unter dem Website-Entwurf; ohne Website-Entwurf auf halber
-    Höhe neben dem Skool-Mockup.
+  - Steht direkt unter dem Website-Entwurf; ohne Website-Entwurf beginnt sie
+    oben (Filip, 01.12.2026).
   - Fußzeile zur Gewinnbeteiligung: 80 % der Arbeit bei Filip, 70 % des
     Gewinns beim Creator.
 - **Board:** Auf dem Desktop wird das ganze Board auf die Fensterbreite
