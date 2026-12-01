@@ -53,7 +53,8 @@ YouTube, Linktree), dazu bei Bedarf eine Websuche nach Name + Angeboten.
 
 **Community auf Steady** (Filip, 01.12.2026): Deck bauen, mit
 `bestand: { plattform: 'Steady', name, preis }` in der Datendatei. Das Deck
-zeigt dann die Karte „Steady vs. Skool“ unter „Das Beste System“. Steady
+zeigt dann in der gelben Box „Steady vs. Skool“ an Stelle von „Konkrete
+Verbesserungen“. Steady
 monetarisiert eine Audience, Skool eine Community: genau das ist der Hebel.
 
 Creator **mit und ohne** bestehendes Angebot sind willkommen, solange das
@@ -110,11 +111,14 @@ Filip den Kontostand melden.
    - Kurse, Bücher, bezahlte Sessions/Readings, Produkte mit Preis
    - Gratis-Einstiege (Freebie, Audio, Webinar)
    - Affiliate-Links: nur „vorhanden“, ohne Details
-   Alles davon kommt als `angebote: [{ art, titel, detail }]` in die
-   Datendatei (art: Mitgliedschaft, Podcast, Kurs, Buch, Session, Produkt,
-   Gratis, Affiliate) und erscheint im Deck als Box „Deine bestehenden
-   Angebote“ direkt unter dem Instagram-Profil. Podcast auch in
-   `channelsRight`.
+   Alles vollständig in den Kopfkommentar der Datendatei. Ins Deck kommen
+   **Badges neben dem Instagram-Profil** (Spalte „Angebote“, Kanäle links):
+   `angebote: [{ art, wert? }]`, z. B. `{ art: 'Steady', wert: '29 €/Monat' }`,
+   `{ art: '1:1 Coaching', wert: '140 €' }`. Je Kategorie nur das teuerste
+   Angebot: höchstens 1 Coaching/Session, 1 Group Retreat, 1 Workshop,
+   1 Kurs, 1 Programm. Shop, Buch und Affiliate nur als Kennzeichnung ohne
+   Preis (`{ art: 'Shop' }`). Gratis-Angebote nicht als Badge. Podcast
+   kommt als Kanal in `channelsRight`.
    Weichen YouTube- oder TikTok-Handle im Linktree vom Instagram-Handle ab,
    das Skript mit den richtigen Handles wiederholen.
    Andere Link-Seiten (beacons, stan.store, eigene Website) per curl

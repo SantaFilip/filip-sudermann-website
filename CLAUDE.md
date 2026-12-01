@@ -69,11 +69,14 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
 - **Mindestens 5.000 € Launch netto** laut Rechner, sonst kein Deck.
 - **Link in der Bio komplett absuchen** (01.12.2026): jede Unterseite und
   Weiterleitung, vor allem Mitgliedschaften, Community-Plattformen, Kurse,
-  Bücher, Podcasts (Affiliate nur „vorhanden“). Ergebnis als `angebote` →
-  Box „Deine bestehenden Angebote“ unter dem Instagram-Profil.
+  Bücher, Podcasts (Affiliate nur „vorhanden“). Ins Deck als Badges neben
+  dem Instagram-Profil (`angebote: [{ art, wert }]`), je Kategorie nur das
+  teuerste Angebot, Shop/Buch/Affiliate ohne Preis.
 - **Bezahlte Community auf Skool oder Circle:** kein Deck, Filip melden.
   **Auf Steady:** Deck mit `bestand: { plattform: 'Steady', name, preis }` →
-  Karte „Steady vs. Skool“ unter „Das Beste System“.
+  „Steady vs. Skool“ in der gelben Box statt „Konkrete Verbesserungen“.
+- **Decks ohne Hintergrundmusik** (01.12.2026): Die Website-Musik startet auf
+  `/deck/` nie.
 - Nie jemanden, den Filip schon kontaktiert hat. Die führende Liste ist Filips
   Notion-Datenbank „Alle Leads“. Kontaktdaten nie ins Repo; Outreach-Texte und
   Lead-Listen liegen in `export/`, und das ist gitignored.

@@ -19,6 +19,7 @@
 // Manifestation (11.11. "hunderte Moonies manifestieren zusammen"), weibliche
 // Kraft, Selfcare-Produkte.
 // Rechner: 185 + 15 Kaeufer (VIP 1.000 EUR, Standard), Launch netto 19.994 EUR, MRR 6.133 EUR.
+// Badges je Kategorie nur das teuerste Angebot (Filip, 01.12.2026).
 // Link-Pruefung 01.12.2026 (wonderl.ink/@youmoon mit allen Zielen): keine
 // Community auf Skool, Circle oder Steady. Onlineshop youmoon.de, Buch und
 // Kartenset CREATE YOUR OWN MAGIC (Amazon), Podcast UNIVERSE UNPLUGGED
@@ -45,10 +46,9 @@ export default {
   channelsLeft: ['Instagram'],
   channelsRight: ['Website', 'Shop', 'Podcast'],
   angebote: [
-    { art: 'Produkt', titel: 'youmoon Online-Shop', detail: 'moderne Spiritualität' },
-    { art: 'Buch', titel: 'CREATE YOUR OWN MAGIC', detail: 'Buch & Kartenset' },
-    { art: 'Podcast', titel: 'UNIVERSE UNPLUGGED', detail: 'Spotify' },
-    { art: 'Affiliate', titel: 'Amazon-Empfehlungen', detail: 'vorhanden' },
+    { art: 'Shop' },
+    { art: 'Buch & Karten' },
+    { art: 'Affiliate' },
   ],
 
   strengths: [
