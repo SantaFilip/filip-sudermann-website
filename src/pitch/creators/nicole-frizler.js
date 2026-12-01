@@ -15,6 +15,11 @@
 // Ø 46.792 Views. Staerkstes Stueck: Quantensprung-Reel mit 199,2K Views.
 // Themen: Manifestation, Quantensprung, Geldmagnet, Law of Assumption,
 // Soulmate, Subliminals.
+// Link-Pruefung 01.12.2026 (Linktree mit allen Zielen): keine Community auf
+// Skool, Circle oder Steady. 1:1 Coaching 250 EUR/h bzw. 3 Sessions 600 EUR,
+// Business-Mentoring "Baddies in Business", Subliminals (Moonlight 111 EUR,
+// Dreamlife 99 EUR, Transformation 49,99 EUR), Minikurs Power of Manifestation
+// 19,99 EUR, Newsletter und Erstgespraech gratis.
 export default {
   slug: 'nicole-frizler',
   design: 'neu',
@@ -38,6 +43,13 @@ export default {
   kennzahlen: { hauptplattform: 'Instagram', likes: 1948.5, kommentare: 150.1, views: 46791.7, posts: 12, stand: '21.11.2026' },
   channelsLeft: ['Instagram', 'TikTok', 'YouTube'],
   channelsRight: ['Podcast', 'Newsletter'],
+  angebote: [
+    { art: 'Coaching', titel: '1:1 Coaching', detail: '250 €/h · 3 Sessions 600 €' },
+    { art: 'Kurs', titel: 'Baddies in Business', detail: 'Business-Mentoring' },
+    { art: 'Produkt', titel: 'Subliminals', detail: '49,99–111 € · drei Pakete' },
+    { art: 'Kurs', titel: 'Power of Manifestation', detail: 'Minikurs · 19,99 €' },
+    { art: 'Gratis', titel: 'Erstgespräch & Newsletter', detail: '0 €' },
+  ],
 
   strengths: [
     'Deine Reels gehen crazy: Ø 47.000 Views bei 35.300 Followern, dazu 86.800 auf TikTok',

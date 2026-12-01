@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { Check, X } from 'lucide-react';
+import { BookOpen, Check, Gift, GraduationCap, HeartHandshake, Link2, Mic, Sparkles, Users, X } from 'lucide-react';
 import PageNotFound from '@/lib/PageNotFound';
 import { IMAGES } from '@/lib/links';
 import { findeCreator } from '@/pitch/creators';
@@ -121,6 +121,96 @@ const Etikett = ({ neu, children, className = '' }) => (
   <span className={`inline-block font-bold text-white ${neu ? 'rounded-full bg-gradient-to-b from-[#3a3340] to-[#16121a] px-6 py-2 shadow-[0_8px_20px_-8px_rgba(0,0,0,0.55)] ring-1 ring-white/20' : 'rounded-md bg-[#111] px-4 py-2'} ${className}`}>{children}</span>
 );
 
+// Bestehende Angebote des Creators (Filip, 01.12.2026): alles, was hinter dem
+// Instagram-Link steckt - Mitgliedschaft, Podcast, Kurse, Buecher, bezahlte
+// Sessions, Gratis-Einstieg. Affiliate nur als "vorhanden", ohne Details.
+// Datenfeld: angebote: [{ art, titel, detail? }]
+const ANGEBOT_ICON = {
+  Mitgliedschaft: Users, Community: Users, Podcast: Mic, Kurs: GraduationCap, Buch: BookOpen,
+  Session: HeartHandshake, Coaching: HeartHandshake, Retreat: HeartHandshake, Produkt: Sparkles, Gratis: Gift, Affiliate: Link2,
+};
+function Angebote({ c, neu }) {
+  if (!c.angebote?.length) return null;
+  return (
+    <div className={neu ? 'mt-4 rounded-2xl bg-white/55 px-3.5 py-3 ring-1 ring-white/80' : 'mt-4 bg-white/70 px-3 py-2.5'}>
+      <h3 className={neu ? 'font-body text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#7a5a35]' : 'font-body text-[13px] font-bold'}>Deine bestehenden Angebote</h3>
+      <ul className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-2.5">
+        {c.angebote.map((a) => {
+          const Icon = ANGEBOT_ICON[a.art] || Sparkles;
+          return (
+            <li key={`${a.art}-${a.titel}`} className="flex items-start gap-2">
+              <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${neu ? 'bg-gradient-to-b from-[#f3c98f] to-[#d58a45] text-white shadow-[0_3px_8px_-3px_rgba(110,70,20,0.6)]' : 'bg-[#f2621d] text-white'}`}>
+                <Icon size={12} strokeWidth={2.5} />
+              </span>
+              <span className="min-w-0 leading-tight">
+                <span className="block text-[9px] font-bold uppercase tracking-[0.08em] text-[#9a7a52]">{a.art}</span>
+                <span className="block text-[11px] font-semibold text-[#2a2218]">{a.titel}</span>
+                {a.detail && <span className="block text-[10px] text-[#6b5a45]">{a.detail}</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+// Vergleich, wenn der Creator schon eine bezahlte Community auf Steady hat
+// (Filip, 01.12.2026; Zahlen aus den offiziellen Preis- und Funktionsseiten,
+// Stand 12/2026). Bei Skool oder Circle gibt es kein Deck, nur eine Meldung.
+// Datenfeld: bestand: { plattform: 'Steady', name, preis }
+const STEADY_VS_SKOOL = [
+  ['Monatliche Fixkosten', '0 €', 'ab 9 $'],
+  ['Gebühr pro Zahlung', '10 % + 1–3 %', '2,9–10 % + 0,30 $'],
+  ['Community-Forum', 'nur in der App', true],
+  ['Kurse (Classroom)', false, true],
+  ['Live-Calls & Kalender', false, true],
+  ['Leaderboard & Levels', false, true],
+  ['Premium-Audios & Podcast', true, 'eingeschränkt'],
+];
+function Zelle({ wert, neu }) {
+  if (wert === true || wert === false) {
+    return (
+      <span className="flex justify-center">
+        <span className={`flex h-[18px] w-[18px] items-center justify-center rounded-full ${wert ? 'bg-gradient-to-b from-[#7fcf86] to-[#4fa957]' : 'bg-gradient-to-b from-[#ef8a7c] to-[#d65a4b]'} ${neu ? 'shadow-[0_2px_6px_-2px_rgba(0,0,0,0.35)]' : ''}`}>
+          {wert ? <Check size={10} strokeWidth={3.5} className="text-white" /> : <X size={10} strokeWidth={3.5} className="text-white" />}
+        </span>
+      </span>
+    );
+  }
+  return <span className="block text-center">{wert}</span>;
+}
+function PlattformVergleich({ c, neu }) {
+  if (c.bestand?.plattform !== 'Steady') return null;
+  const b = c.bestand;
+  return (
+    <Passform breite={460} data-export="3b-steady-vs-skool" className={neu ? `px-6 py-6 ${BOX_NEU.glas}` : 'border border-[#ddd] bg-white px-5 py-5'}>
+      {neu
+        ? <Titel>Steady <Akzent>vs.</Akzent> Skool</Titel>
+        : <h2 className="font-body text-[30px] font-bold tracking-tight">Steady <span className="text-[#f2621d]">vs.</span> Skool</h2>}
+      {neu && <Trenner farbe="#d58a45" />}
+      <p className="mt-3 text-center text-[13px] font-semibold text-[#3d3020]">
+        {b.name} heute: {euro(b.preis)}/Monat auf Steady
+      </p>
+      <div className={`mt-4 overflow-hidden ${neu ? 'rounded-2xl bg-white/70 ring-1 ring-white/80' : 'border border-[#eee]'}`}>
+        <div className="grid grid-cols-[1.35fr_1fr_1fr] items-center bg-black/[0.04] px-3 py-2 text-[12px] font-bold uppercase tracking-[0.06em] text-[#5a4630]">
+          <span>Funktion</span><span className="text-center">Steady</span><span className="text-center">Skool</span>
+        </div>
+        {STEADY_VS_SKOOL.map(([f, steady, skool]) => (
+          <div key={f} className="grid grid-cols-[1.35fr_1fr_1fr] items-center border-t border-black/5 px-3 py-2 text-[12.5px] text-[#2a2218]">
+            <span className="font-semibold">{f}</span><Zelle wert={steady} neu={neu} /><Zelle wert={skool} neu={neu} />
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3 text-center text-[12.5px] leading-snug">
+        <p className={`${neu ? 'rounded-xl bg-white/55 ring-1 ring-white/80' : 'bg-[#f6f6f6]'} px-3 py-2.5`}><b>Steady</b> monetarisiert eine Audience: Deine Hörerinnen zahlen für Inhalte.</p>
+        <p className={`${neu ? 'rounded-xl bg-white/55 ring-1 ring-white/80' : 'bg-[#f6f6f6]'} px-3 py-2.5`}><b>Skool</b> monetarisiert eine Community: Austausch, Kurse und Live-Calls halten sie.</p>
+      </div>
+      <p className="mt-3 text-center text-[10px] text-[#8a7a66]">Quelle: offizielle Preis- und Funktionsübersichten, Stand 12/2026</p>
+    </Passform>
+  );
+}
+
 function Portfolio({ c, neu }) {
   if (neu) return <PortfolioNeu c={c} />;
   return (
@@ -135,6 +225,7 @@ function Portfolio({ c, neu }) {
           : <ProfilMockup c={c} />}
         <div className="space-y-1.5">{c.channelsRight.map((k) => <Kanal key={k}>{k}</Kanal>)}</div>
       </div>
+      <Angebote c={c} />
 
       <h3 className="mt-5 font-body text-[13px] font-bold">Deine bisherigen Stärken</h3>
       <ul className="mt-2 space-y-2 pl-2 text-[11.5px] leading-snug">{c.strengths.map((s) => <Punkt key={s} gut>{s}</Punkt>)}</ul>
@@ -172,6 +263,7 @@ function PortfolioNeu({ c }) {
         </div>
         <div className="space-y-1.5">{c.channelsRight.map((k) => <Kanal key={k} neu>{k}</Kanal>)}</div>
       </div>
+      <Angebote c={c} neu />
 
       <Innen className="mt-4">
         <Sub>Deine bisherigen Stärken</Sub>
@@ -655,7 +747,11 @@ export default function Pitch() {
             <Portfolio c={c} neu={neu} />
             <WerIstFilip c={c} neu={neu} />
           </div>
-          <BestesSystem c={c} neu={neu} />
+          {/* Bestehende Steady-Community: Vergleich direkt unter dem System */}
+          <div className="flex flex-col gap-12 lg:gap-8">
+            <BestesSystem c={c} neu={neu} />
+            <PlattformVergleich c={c} neu={neu} />
+          </div>
           <Funnel c={c} neu={neu} />
           {/* Website-Entwurf und direkt darunter die Road-Map */}
           <div className="flex flex-col gap-12 lg:gap-8">
