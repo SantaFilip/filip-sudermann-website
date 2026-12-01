@@ -95,16 +95,24 @@ const BOX_NEU = {
   gelb: 'rounded-[28px] border border-white/80 bg-gradient-to-b from-[#fffaf1] via-[#fdf1dc] to-[#f7e2bf] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_30px_60px_-24px_rgba(110,70,20,0.45),0_10px_24px_-12px_rgba(110,70,20,0.25)]',
   // Neutrale Glas-Karten fuer System und Funnel, damit Gelb und Gruen die Akzente bleiben
   glas: 'rounded-[28px] border border-white/80 bg-gradient-to-b from-white/85 to-white/60 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_30px_60px_-24px_rgba(60,40,80,0.35),0_10px_24px_-12px_rgba(60,40,80,0.18)]',
-  lila: 'rounded-[28px] border border-white/80 bg-gradient-to-b from-[#fcfaff] via-[#f3eefd] to-[#e4dbf8] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_30px_60px_-24px_rgba(70,40,130,0.4),0_10px_24px_-12px_rgba(70,40,130,0.2)]',
+  lila: 'rounded-[28px] border border-white/80 bg-gradient-to-b from-[#f8f3ff] via-[#ece2fc] to-[#d9c9f5] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_30px_60px_-24px_rgba(70,40,130,0.4),0_10px_24px_-12px_rgba(70,40,130,0.2)]',
   tuerkis: 'rounded-[28px] border border-white/80 bg-gradient-to-b from-[#f5fdfd] via-[#e3f6f6] to-[#cdeceb] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_30px_60px_-24px_rgba(20,90,95,0.4),0_10px_24px_-12px_rgba(20,90,95,0.2)]',
   gruen: 'rounded-[28px] border border-white/80 bg-gradient-to-b from-[#f6fcf6] via-[#e6f5e8] to-[#cfe8d3] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_30px_60px_-24px_rgba(30,80,45,0.45),0_10px_24px_-12px_rgba(30,80,45,0.25)]',
 };
 const Titel = ({ children }) => (
   <h2 className="text-center font-heading text-[34px] font-semibold leading-none tracking-tight text-[#2a2218]">{children}</h2>
 );
+// Jede Box hat ihre Farbe (Filip, 01.12.2026): Portfolio gold, Filip gruen,
+// Bestes System gelb, Roadmap lila.
+const AKZENT = {
+  gold: 'bg-gradient-to-r from-[#b9652a] via-[#e0893f] to-[#c9772f]',
+  gruen: 'bg-gradient-to-r from-[#2f7a3c] to-[#4fa957]',
+  gelb: 'bg-gradient-to-r from-[#c99400] via-[#ecb922] to-[#cf9a06]',
+  lila: 'bg-gradient-to-r from-[#5b43a8] via-[#8a6fd8] to-[#6a52b8]',
+};
 const Akzent = ({ children, farbe = 'gold' }) => (
   // pr: Platz fuer die Ueberhaenge der Kursiven, sonst schneidet bg-clip-text das Ende ab (z. B. "Filip?")
-  <span className={`bg-clip-text pr-[0.14em] italic text-transparent ${farbe === 'gold' ? 'bg-gradient-to-r from-[#b9652a] via-[#e0893f] to-[#c9772f]' : 'bg-gradient-to-r from-[#2f7a3c] to-[#4fa957]'}`}>{children}</span>
+  <span className={`bg-clip-text pr-[0.14em] italic text-transparent ${AKZENT[farbe] || AKZENT.gold}`}>{children}</span>
 );
 const Trenner = ({ farbe }) => (
   <div className="mx-auto mt-2.5 flex items-center justify-center gap-2" aria-hidden="true">
@@ -370,8 +378,8 @@ function BestesSystem({ c, neu }) {
   if (neu) {
     return (
       <Passform breite={460} data-export="3-marketing-system" className={`px-6 py-6 ${BOX_NEU.glas}`}>
-        <Titel>Das <Akzent>Beste</Akzent> System für dich</Titel>
-        <Trenner farbe="#d58a45" />
+        <Titel>Das <Akzent farbe="gelb">Beste</Akzent> System für dich</Titel>
+        <Trenner farbe="#e0ad1c" />
         <div className="mt-5"><SystemDiagramm c={c} /></div>
         <Innen className="mt-6 bg-white/70">
           <h3 className="font-body text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#7a5a35]">Wieso es besonders effektiv ist</h3>
@@ -396,7 +404,9 @@ function Funnel({ c, neu }) {
     // Karte mit 20 px Innenabstand: (560 - 40 - 2 x 8 px) / 3 = 168 px je Kachel
     return (
       <Passform breite={560} className={`p-5 ${BOX_NEU.glas}`}>
-        <div className="text-center"><Etikett neu className="text-[16px]">Funnel (Skool)</Etikett></div>
+        {/* Ueberschrift im Stil der anderen Boxen (Filip, 01.12.2026) */}
+        <Titel>Deine <Akzent>Community-Plattform</Akzent></Titel>
+        <Trenner farbe="#d58a45" />
         <div className="mt-5 overflow-hidden rounded-2xl shadow-[0_18px_40px_-18px_rgba(40,30,60,0.5)] ring-1 ring-black/5" data-export="4-skool-template"><SkoolMockup c={c} /></div>
         <div className="mt-8 text-center"><Etikett neu className="text-[16px]">Fulfillment (The 3C’s)</Etikett></div>
         <div className="mt-4 grid grid-cols-3 gap-2" style={{ '--kachel-zoom': 168 / 520 }}>
@@ -412,7 +422,7 @@ function Funnel({ c, neu }) {
   }
   return (
     <Passform breite={560}>
-      <div className="text-center"><Etikett className="text-[17px]">Funnel (Skool)</Etikett></div>
+      <h2 className="text-center font-body text-[30px] font-bold tracking-tight">Deine <span className="text-[#f2621d]">Community-Plattform</span></h2>
       <div className="mt-5" data-export="4-skool-template"><SkoolMockup c={c} /></div>
       <div className="mt-10 bg-[#111] py-2.5 text-center text-[17px] font-bold text-white">Fulfillment (The 3C’s)</div>
       {/* 3 gleich grosse Kacheln: (560 - 2 x 8 px Abstand) / 3 = 181 px von 520 px */}
@@ -455,7 +465,7 @@ function RoadMap({ stil, neu }) {
       <div data-export="5-road-map" className={neu ? `overflow-hidden ${BOX_NEU.lila}` : 'overflow-hidden rounded-md border border-[#e8a0a0] bg-white'}>
         {neu ? (
           <div className="px-5 pt-5">
-            <Titel>Co-op <Akzent>Roadmap</Akzent></Titel>
+            <Titel>Co-op <Akzent farbe="lila">Roadmap</Akzent></Titel>
             <Trenner farbe="#8b7bc4" />
           </div>
         ) : (
