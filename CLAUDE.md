@@ -102,6 +102,10 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
     nebeneinander, darunter der Rechner groß über die volle Breite
     (01.12.2026)
 - **System-Diagramm:** quadratische Kästen mit runden Ecken.
+- **Überschriften und Farben** (01.12.2026): jede Box hat ihre Farbe im
+  kursiven Akzentwort: Portfolio gold, „Wer ist Filip?“ grün, „Das Beste
+  System“ gelb, „Deine Community-Plattform“ gold (statt der Pille „Funnel
+  (Skool)“), Co-op Roadmap lila mit leicht lila Box.
 - **Fulfillment:** 3 gleich große Kacheln im Skool-Stil. Classroom mit
   eigenem Bild und Text pro Kurs, Kalender-Termine in den Feldern.
 - **Co-op Roadmap:**
