@@ -11,6 +11,24 @@ import '@fontsource/dm-serif-display/400-italic.css'
 import '@/index.css'
 import { erwarte, erledigt } from '@/lib/ladeSchranke'
 
+// Nach jedem Deploy tragen die Pakete neue Namen. Ein Tab, der noch die alte
+// Seite kennt, laedt dann ins Leere (Deck blieb weiss, Filip 01.12.2026).
+// Vite meldet das als vite:preloadError - einmal neu laden holt die neue
+// Fassung. Die Sperre verhindert eine Endlosschleife, falls es echt kaputt ist.
+window.addEventListener('vite:preloadError', (event) => {
+  const SCHLUESSEL = 'neu-geladen-nach-deploy'
+  let schonVersucht = false
+  try { schonVersucht = sessionStorage.getItem(SCHLUESSEL) === '1' } catch { /* privat */ }
+  if (schonVersucht) return
+  event.preventDefault()
+  try { sessionStorage.setItem(SCHLUESSEL, '1') } catch { /* privat */ }
+  window.location.reload()
+})
+window.addEventListener('load', () => {
+  // Erfolgreich geladen: Sperre fuer den naechsten Deploy wieder freigeben
+  setTimeout(() => { try { sessionStorage.removeItem('neu-geladen-nach-deploy') } catch { /* privat */ } }, 10000)
+})
+
 // Worauf der Ladevorhang wartet, bevor die Seite auf einen Schlag erscheint.
 // Muss zu den Bedingungen in RotaryStage passen (Buehne nur ab 768 px und
 // ohne reduzierte Bewegung) - sonst wartete der Vorhang auf eine Buehne, die

@@ -26,7 +26,8 @@ const MOBILE_QUERY = '(max-width: 767px)';
 // zeigt sie nie und laedt sie damit auch nicht. Auf dem Desktop startet der
 // Download sofort hier, parallel zum Rest, nicht erst beim ersten Rendern.
 const ladeBuehne = () => import('@/components/lab/RotaryStage');
-if (typeof window !== 'undefined' && !window.matchMedia(MOBILE_QUERY).matches) ladeBuehne();
+// Auf Decks nicht: dort braucht niemand three.js (117 KB).
+if (typeof window !== 'undefined' && !window.matchMedia(MOBILE_QUERY).matches && !window.location.pathname.startsWith('/deck/')) ladeBuehne();
 const RotaryStage = lazy(ladeBuehne);
 
 // Platzhalter in Hoehe und Farbe der Buehne (Header-Ausgleich + 90vh,
