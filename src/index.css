@@ -539,29 +539,38 @@
       display: grid;
     }
 
-    /* "Was du finden kannst" in der Vorschau groesser (Filip, 01.12.2026):
-       die Facette ist schmal, mit den Standardgroessen wirkte die Liste
-       verloren in der leeren Flaeche. */
+    /* "Was du finden kannst" in der Vorschau rund 50 % groesser als die
+       Standardgroesse (Filip, 01.12.2026). Die Buehne verkleinert alles, was
+       nicht in die Flaechenhoehe passt - deshalb kaum Innenabstand, sonst
+       frisst der Zoom die groessere Schrift wieder auf. Gemessen bei
+       1600x900: Zoom 1, Titel 28 px sichtbar (vorher 18,4 px). */
+    .rotary-face #was-du-findest {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+    .rotary-face #was-du-findest > div {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
     .rotary-face #was-du-findest .trust-kopf {
-      font-size: 1.35rem;
-      margin-bottom: 1.25rem;
+      font-size: 2.1rem;
+      margin-bottom: 1rem;
     }
     .rotary-face #was-du-findest .trust-eintrag {
       gap: 1rem;
-      padding-top: 1.6rem;
-      padding-bottom: 1.6rem;
+      padding: 0.7rem 0 0.7rem 0.5rem;
     }
     .rotary-face #was-du-findest .trust-eintrag svg {
-      width: 28px;
-      height: 28px;
+      width: 38px;
+      height: 38px;
     }
     .rotary-face #was-du-findest .trust-titel {
-      font-size: 1.15rem;
-      line-height: 1.35;
+      font-size: 1.75rem;
+      line-height: 1.22;
     }
     .rotary-face #was-du-findest .trust-unter {
-      font-size: 0.98rem;
-      line-height: 1.4;
+      font-size: 1.45rem;
+      line-height: 1.22;
     }
 
     /* Jedes mehrspaltige Raster auf eine Spalte. minmax(0, 1fr) statt 1fr,
