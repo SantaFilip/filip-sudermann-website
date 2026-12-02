@@ -25,7 +25,7 @@ export const translations = {
     },
     trustBarTitle: "Was du finden kannst:",
     trustBar: [
-      { icon: "Layers", title: "Next Level für dein Personal Brand", sub: "Strategie auf höchstem Niveau" },
+      { icon: "Layers", title: "Next Level für deine Personal Brand", sub: "Strategie auf höchstem Niveau" },
       { icon: "Target", title: "Individuelle Absprache mit dir als Creator", sub: "Maßgeschneidert & partnerschaftlich" },
       { icon: "Cpu", title: "Moderne & effiziente Systeme", sub: "Automatisiert & reproduzierbar" },
       { icon: "Boxes", title: "Community · Website · Funnel", sub: "alles aus einer Hand" }

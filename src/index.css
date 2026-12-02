@@ -539,6 +539,31 @@
       display: grid;
     }
 
+    /* "Was du finden kannst" in der Vorschau groesser (Filip, 01.12.2026):
+       die Facette ist schmal, mit den Standardgroessen wirkte die Liste
+       verloren in der leeren Flaeche. */
+    .rotary-face #was-du-findest .trust-kopf {
+      font-size: 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .rotary-face #was-du-findest .trust-eintrag {
+      gap: 1rem;
+      padding-top: 1.6rem;
+      padding-bottom: 1.6rem;
+    }
+    .rotary-face #was-du-findest .trust-eintrag svg {
+      width: 28px;
+      height: 28px;
+    }
+    .rotary-face #was-du-findest .trust-titel {
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+    .rotary-face #was-du-findest .trust-unter {
+      font-size: 0.98rem;
+      line-height: 1.4;
+    }
+
     /* Jedes mehrspaltige Raster auf eine Spalte. minmax(0, 1fr) statt 1fr,
        damit lange Woerter die Spalte nicht aufspreizen. */
     .rotary-face [class*="grid-cols-"],
