@@ -544,13 +544,27 @@
        nicht in die Flaechenhoehe passt - deshalb kaum Innenabstand, sonst
        frisst der Zoom die groessere Schrift wieder auf. Gemessen bei
        1600x900: Zoom 1, Titel 28 px sichtbar (vorher 18,4 px). */
+    /* Genau so hoch wie die Flaeche (100cqh = Inhaltshoehe der Facette): die
+       Eintraege verteilen sich gleichmaessig, der Inhalt ist nie hoeher als
+       die Flaeche, die Buehne muss also nicht herunterzoomen. */
     .rotary-face #was-du-findest {
       padding-top: 0;
       padding-bottom: 0;
+      height: 100cqh;
+      display: flex;
     }
     .rotary-face #was-du-findest > div {
-      padding-left: 0.5rem;
+      padding-left: 1.5rem;
       padding-right: 0.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .rotary-face #was-du-findest > div > .grid {
+      flex: 1;
+      max-height: 34rem;
+      align-content: space-evenly;
     }
     .rotary-face #was-du-findest .trust-kopf {
       font-size: 2.1rem;
@@ -558,7 +572,7 @@
     }
     .rotary-face #was-du-findest .trust-eintrag {
       gap: 1rem;
-      padding: 0.7rem 0 0.7rem 0.5rem;
+      padding: 0.5rem 0 0.5rem 0.5rem;
     }
     .rotary-face #was-du-findest .trust-eintrag svg {
       width: 38px;
