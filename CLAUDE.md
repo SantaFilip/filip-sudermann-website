@@ -128,30 +128,39 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
   Moonies“; Follow-ups „Re: …“. Kein Zitat im Betreff.
 - **Einstieg:** ein echtes Kommentar-Zitat oder das Reel-Muster. Keine nackten
   Viewzahlen als Einstieg.
+- **Prinzip** (gesendete Mail an Jessica, 02.12.2026): Interesse entsteht, weil
+  die Mail zeigt, dass Filip den Creator wirklich angeschaut hat, und weil die
+  Lösung auf dem aufbaut, was schon da ist.
 - **Danach:**
-  - Marketinglücke: „Was zeigt dies?“ direkt unter dem Zitat, warum die
-    Top-Reels laufen, mit „jedoch“ die Lücke
-  - Zeitgewinn
-  - Zahlen getrennt: Launch aus Community und VIP-Programm zusammen, MRR
-    allein aus der Community, „Die genaue Berechnung findest du im Deck.“
-  - Beleg: „In der Spiritualitätsszene werfen heute viele Skool-Communities
-    regelmäßig rund 10.000 € im Monat ab, wie es zum Beispiel Jake Whan zeigt.“
-    Kein eigener Beleg in Mails: Phil und Jonas, Skool Games und Masterclass
-    nie nennen, ohne Kontext bringt das nichts (Filip, 30.11.2026)
-  - „Dies könnte <Community> auf der Community Plattform "Skool" mit einem Monatsabo von X € ändern“, läuft als "Evergreen" „praktisch ohne Aufwand“; „Optional dazu könnte ein VIP-Programm wie … nochmal mehr an finanziellem Gewinn und Qualität rausholen“; Zahlen „sind rund … zusammen möglich“ (Muster: gesendete Mail an Nicole, 01.12.2026)
-  - Knapp: kein VIP-Preis, keine Platzzahl, keine Klammern, kein
-    „konservativ gerechnet“ (Muster 29.11.2026)
+  - „Was zeigt dies?“ direkt unter dem Zitat: ehrlich, was die Inhalte stark
+    macht, dann mit „Jedoch“ die Lücke **aus der Link-Prüfung** (z. B.
+    Angebote verstreut außerhalb des Hauptkanals, Interessierte schauen nie
+    tiefer in die Produkte). Keine Lücke, die die Link-Prüfung widerlegt.
+  - Lösung: „Das kann eine Community Plattform für dein <Name> wie "Skool"
+    verbessern: Du verlagerst deine besten Angebote, … und Teachings einmal in
+    eine monatlich bezahlte Community …“ als "Evergreen" „mit minimalem
+    Aufwand von alleine“. Kein Monatspreis.
+  - VIP: „Optional dazu könnte ein VIP-Programm wie … nochmal mehr Qualität,
+    Einkommen und vor allem persönliche Transformation bewirken.“
+  - Zahlen: Launch groß und rund („mehrere 10.000 €“, unter 20.000 €
+    „rund X.000 €“), MRR exakt „allein durch Skool“, „Die genaue Berechnung
+    findest du im Deck.“
+  - Beleg: „In der Spiritualität werfen heute viele Creator-Communities
+    regelmäßig rund 10.000 € im Monat ab, Jake Whan zeigt es zum Beispiel.“
+    Phil und Jonas, Skool Games und Masterclass nie nennen (30.11.2026).
+  - Knapp: kein VIP-Preis, keine Platzzahl, keine Klammern.
 - **Links:** zuerst Loom, direkt dahinter der Deck-Link.
 - **Loom-Links eintragen (Daueraufgabe):** Sobald Filip ein Loom für einen
   Creator gedreht hat, findet Claude es über die Atlassian-Verbindung
   (`listLoomObjects`, Loom liegt in filips-workspace.atlassian.net), prüft,
   ob der Deck-Link angepinnt ist (Anpinnen kann nur Filip), und ersetzt
   `[LOOM-LINK]` in `fertige-decks/<slug>/Mail und Instagram-DM.txt`.
-- **Video-Zeile:** „Wie dies genauso für dich möglich ist, erkläre ich kurz in
-  diesem Video: <Loom>“, darunter „Dein persönliches Deck: <Link>“.
-- **Rahmen:** „Alles an dieser Übersicht ist kostenlos für dich.“
-- **Abschluss:** „Wenn du Interesse hast, meld dich gerne zurück ;)“
-  (Muster von Filip, 01.12.2026; Follow-ups bleiben wie gehabt)
+- **Video-Zeile:** „Wie es für dich genauso möglich ist, erkläre ich kurz in
+  diesem Video: <Loom>“ (Loom-Titel spiegelt den Betreff), darunter „Dein
+  persönliches Deck: <Link>“.
+- **Abschluss:** „Wünsche dir alles Beste, und schreib gerne zurück, wenn du
+  dein <Portfolio/Universum> hochleveln willst ;)“. Kein „kostenlos“-Satz,
+  kein „Herzlich“ (02.12.2026; Follow-ups bleiben wie gehabt)
 - **Signatur** unter Mail und Follow-ups, als Text ohne Links:
   „Filip Sudermann / Growth Operator: filip-sudermann.com“, kein Instagram.
   In Gmail-Entwürfen Filips Name und der Vorname in der Anrede fett.
