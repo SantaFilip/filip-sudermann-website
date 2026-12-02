@@ -387,39 +387,50 @@ speichern (lokal, nie im Repo, weil Kontaktdaten darin stehen), dazu
 `Deck Desktop.png`. Zuerst die Kontaktadresse suchen: Linktree, Bio,
 Impressum der Website.
 
-**Mail, knapp und im Tonfall des Creators, in dieser Reihenfolge** (Muster
-von Filip am 29.11.2026 abgenommen):
+**Mail, knapp und im Tonfall des Creators, in dieser Reihenfolge** (aktuelles
+Muster: Filips gesendete Mail an Jessica, 02.12.2026). Das Prinzip: Die Mail
+fängt Interesse, weil sie zeigt, dass Filip den Creator **wirklich
+angeschaut** hat (echter Kommentar, echte Angebotsstruktur aus der
+Link-Prüfung), und weil die Lösung auf dem **aufbaut, was schon da ist**,
+statt etwas Neues zu verkaufen.
 1. **Aufhänger:** ein echtes Kommentar-Zitat aus Schritt 1b. Ohne Zitat das
-   Reel-Muster, z. B. „Deine stärksten Reels sind die mit Ablaufdatum“.
-   **Keine Viewzahlen**, auch nicht in Klammern.
-2. **Marketinglücke:** direkt unter dem Zitat (ohne Leerzeile) „Was zeigt
-   dies?“, dann warum genau diese Reels laufen (Anleitung, Dringlichkeit,
-   persönliche Geschichte …) und mit „jedoch“, dass die Leute danach keinen
-   Ort haben, an dem sie dranbleiben. Muster von Filip am 29.11.2026.
-3. **Lösung:** Die Community klar als Evergreen: „Dies könnte <Community> auf
-   der Community Plattform "Skool" mit einem Monatsabo von X € ändern: Du
-   gibst deine <Inhalte> einmal hinein, danach läuft deine
-   Community-Plattform als "Evergreen" praktisch ohne Aufwand weiter.“ Das
-   VIP-Programm als Option: „Optional dazu könnte ein VIP-Programm <wie …>
-   nochmal mehr an finanziellem Gewinn und Qualität rausholen.“ Ohne
-   VIP-Preis und ohne Platzzahl, das steht im Deck. (Muster: Filips
-   gesendete Mail an Nicole, 01.12.2026)
-4. **Zahlen, sauber getrennt:** „Mit deinen Zahlen sind rund <Launch> €
-   zum Launch aus <Community> und VIP-Programm zusammen möglich, danach <MRR> €
-   jeden Monat allein aus <der Community>. Die genaue Berechnung findest du
-   im Deck.“ Nicht „konservativ gerechnet“, nicht „Rechnung im Deck“.
-5. **Beleg:** „In der Spiritualitätsszene werfen heute viele Skool-Communities
-   regelmäßig rund 10.000 € im Monat ab, wie es zum Beispiel Jake Whan zeigt.“
+   Reel-Muster. **Keine Viewzahlen**, auch nicht in Klammern.
+2. **Wert und Lücke:** direkt unter dem Zitat (ohne Leerzeile) „Was zeigt
+   dies?“, dann ehrlich, was die Inhalte stark macht („Deine Inhalte sind
+   voller Inspiration und ziehen Menschen an.“). Mit „Jedoch“ die Lücke,
+   **abgeleitet aus der Link-Prüfung**: z. B. Angebote weit verstreut
+   außerhalb des Hauptkanals, sodass Interessierte nie tiefer in die
+   Produkte schauen; oder: nach Mentoring/Retreat endet die Verbindung.
+   Nie eine Lücke behaupten, die die Link-Prüfung widerlegt.
+3. **Lösung aus dem Bestehenden:** „Das kann eine Community Plattform für
+   dein <Community-Name> wie "Skool" verbessern: Du verlagerst deine besten
+   Angebote, <Workbooks/Kurse/Meditationen> und Teachings einmal in eine
+   monatlich bezahlte Community, wodurch dieses digitale Zuhause für deine
+   Community als "Evergreen" mit minimalem Aufwand von alleine weiterläuft.“
+   Kein Monatspreis in der Mail.
+4. **VIP als Option, Nutzen für die Mitglieder:** „Optional dazu könnte ein
+   VIP-Programm wie <Group Retreats / passendes Format> nochmal mehr
+   Qualität, Einkommen und vor allem persönliche Transformation bewirken.“
+   Ohne VIP-Preis und ohne Platzzahl.
+5. **Zahlen:** Launch nicht exakt, sondern groß und rund: „Mit deinen Zahlen
+   sind mehrere 10.000 € zum Launch aus der Community und dem VIP-Programm
+   zusammen möglich“ (bei einem Launch unter 20.000 €: „rund <X>.000 €“),
+   dann exakt: „danach <MRR> € jeden Monat allein durch Skool. Die genaue
+   Berechnung findest du im Deck.“
+6. **Beleg:** „In der Spiritualität werfen heute viele Creator-Communities
+   regelmäßig rund 10.000 € im Monat ab, Jake Whan zeigt es zum Beispiel.“
    Sonst kein eigener Beleg: Phil und Jonas bzw. die Skool Games und die
-   Manifestation Masterclass nie in Mails nennen, ohne Kontext bringt das
-   nichts (Filip, 30.11.2026). Diese Belege stehen nur im Deck.
-6. **Links,** ohne Leerzeile direkt unter dem Beleg: „Wie dies genauso für
-   dich möglich ist, erkläre ich kurz in diesem Video: `[LOOM-LINK]`“ (im
-   Gmail-Entwurf der Loom-Titel als Link), darunter „Dein persönliches Deck:
-   https://filip-sudermann.com/deck/<slug>“ (im Entwurf als
-   „<Name> – Potenzialanalyse“ verlinkt). Follow-ups behalten „Deck:“-Zeilen.
-7. **Rahmen:** „Alles an dieser Übersicht ist kostenlos für dich.“
-8. **Abschluss:** „Wenn du Interesse hast, meld dich gerne zurück ;)“
+   Manifestation Masterclass nie in Mails nennen (Filip, 30.11.2026).
+7. **Links,** ohne Leerzeile direkt unter dem Beleg: „Wie es für dich genauso
+   möglich ist, erkläre ich kurz in diesem Video: `[LOOM-LINK]`“ (im
+   Gmail-Entwurf der Loom-Titel als Link; der Loom-Titel spiegelt den
+   Betreff, z. B. „Inspiration für dich und das Seelenmagie-Universum“),
+   darunter „Dein persönliches Deck: https://filip-sudermann.com/deck/<slug>“
+   (im Entwurf als „<Name> – Potenzialanalyse“ verlinkt). Follow-ups
+   behalten „Deck:“-Zeilen.
+8. **Abschluss, an ihr Ziel gebunden:** „Wünsche dir alles Beste, und schreib
+   gerne zurück, wenn du dein <Portfolio / Universum / Business> hochleveln
+   willst ;)“. Kein „kostenlos“-Satz mehr, kein „Herzlich“ vor der Signatur.
 
 Keine Klammern mit Zusatzzahlen, keine internen Rechendetails. Die Mail soll
 nur zum Loom und zum Deck führen.
