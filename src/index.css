@@ -543,7 +543,7 @@
        Standardgroesse (Filip, 01./02.12.2026: Platz ausfuellen, Schrift nur leicht groesser). Die Buehne verkleinert alles, was
        nicht in die Flaechenhoehe passt - deshalb kaum Innenabstand, sonst
        frisst der Zoom die groessere Schrift wieder auf. Gemessen bei
-       1600x900: Zoom 1, Titel rund 17 px sichtbar. */
+       1600x900: Zoom 1, Titel 14,4 px. */
     /* Genau so hoch wie die Flaeche (100cqh = Inhaltshoehe der Facette): die
        Eintraege verteilen sich gleichmaessig, der Inhalt ist nie hoeher als
        die Flaeche, die Buehne muss also nicht herunterzoomen. */
@@ -567,7 +567,7 @@
       align-content: space-evenly;
     }
     .rotary-face #was-du-findest .trust-kopf {
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       margin-bottom: 1rem;
     }
     .rotary-face #was-du-findest .trust-eintrag {
@@ -575,15 +575,15 @@
       padding: 0.5rem 0 0.5rem 0.5rem;
     }
     .rotary-face #was-du-findest .trust-eintrag svg {
-      width: 24px;
-      height: 24px;
+      width: 21px;
+      height: 21px;
     }
     .rotary-face #was-du-findest .trust-titel {
-      font-size: 1.05rem;
+      font-size: 0.9rem;
       line-height: 1.3;
     }
     .rotary-face #was-du-findest .trust-unter {
-      font-size: 0.88rem;
+      font-size: 0.78rem;
       line-height: 1.3;
     }
 
