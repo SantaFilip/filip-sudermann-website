@@ -162,7 +162,8 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
   dein <Portfolio/Universum> hochleveln willst ;)“. Kein „kostenlos“-Satz,
   kein „Herzlich“ (02.12.2026; Follow-ups bleiben wie gehabt)
 - **Signatur** unter Mail und Follow-ups, als Text ohne Links:
-  „Filip Sudermann / Growth Operator: filip-sudermann.com“, kein Instagram.
+  „Filip Sudermann / Business Growth Partner: filip-sudermann.com“, kein
+  Instagram (Selbstbezeichnung seit 03.12.2026).
   In Gmail-Entwürfen Filips Name und der Vorname in der Anrede fett.
 - **Dazu:** 2 Follow-ups und eine Instagram-DM.
 

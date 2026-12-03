@@ -442,7 +442,7 @@ Signatur und den Vornamen des Creators in der Anrede fett:
 
 ```
 Filip Sudermann
-Growth Operator: filip-sudermann.com
+Business Growth Partner: filip-sudermann.com
 ```
 
 **Betreff:** „Inspiration für dich und <dein/deine/deinen + Community-Name aus dem Deck>“, mit dem Namen, den nur dieser
