@@ -68,8 +68,8 @@ export default {
 
   systemPlatforms: ['TikTok', 'Instagram'],
   community: {
-    name: 'Klarheit statt Mangel Circle',
-    url: 'skool.com/klarheit-statt-mangel',
+    name: 'Klarheit Circle',
+    url: 'skool.com/klarheit-circle',
     description: 'Hellsichtigkeit trifft auf Psychologie: Innere-Kind-Arbeit, Selbstwert und Liebe aus Klarheit mit Christine.',
     features: ['Innere-Kind-Arbeit', 'Dating & Beziehung', 'Hellsichtige Impulse', 'Live-Calls mit Christine'],
     eyebrow: 'Christine Iorga',
@@ -87,7 +87,7 @@ export default {
   ],
   gruende: [
     'Basic: Deine Reels zu Dating, Mangel und innerem Kind holen mit bis zu 82.900 Views täglich neue Frauen zu dir',
-    'Advanced: Der Klarheit statt Mangel Circle für 39 €/Monat macht aus Einzelterminen eine Gemeinschaft',
+    'Advanced: Der Klarheit Circle für 39 €/Monat macht aus Einzelterminen eine Gemeinschaft',
     'Premium: VIP-Programm und Retreats für alle, die ihren Weg zu sich selbst ganz mit dir gehen',
   ],
 };
