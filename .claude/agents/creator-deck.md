@@ -34,6 +34,10 @@ Vorlage für Aufbau und Tonfall: `src/pitch/creators/neda-rezawi.js`.
   „Du/Dein“, wenn der Creator so schreibt), Emojis und Anglizismen aus Bio,
   Captions und Linktree. Community-Beschreibung, Stärken, Lücken und Strategie
   sollen klingen, als hätte der Creator sie selbst geschrieben.
+- **Community-Name** (`community.name`, Filip 05.12.2026): ein Kernwort oder eine
+  feste Marke des Creators plus höchstens Club/Circle/Realm, z. B. „Her Inner Voice
+  Club“, „Magical Realm“, „Klarheit Circle“. Nie zwei tragende Nomen oder ein
+  ganzer Satz („Klarheit statt Mangel Circle“ ist kein Titel).
 - Pronomen: Name verwenden, kein Geschlecht annehmen.
 
 ## 0. Passt der Creator? (vor jeder VidIQ-Abfrage)
