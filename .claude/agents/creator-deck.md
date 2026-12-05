@@ -393,53 +393,47 @@ speichern (lokal, nie im Repo, weil Kontaktdaten darin stehen), dazu
 `Deck Desktop.png`. Zuerst die Kontaktadresse suchen: Linktree, Bio,
 Impressum der Website.
 
-**Mail, knapp und im Tonfall des Creators, in dieser Reihenfolge** (aktuelles
-Muster: Filips gesendete Mail an Jessica, 02.12.2026). Das Prinzip: Die Mail
-fängt Interesse, weil sie zeigt, dass Filip den Creator **wirklich
-angeschaut** hat (echter Kommentar, echte Angebotsstruktur aus der
-Link-Prüfung), und weil die Lösung auf dem **aufbaut, was schon da ist**,
-statt etwas Neues zu verkaufen.
-1. **Aufhänger:** ein echtes Kommentar-Zitat aus Schritt 1b. Ohne Zitat das
-   Reel-Muster. **Keine Viewzahlen**, auch nicht in Klammern.
-2. **Wert und Lücke:** direkt unter dem Zitat (ohne Leerzeile) „Was zeigt
-   dies?“, dann ehrlich, was die Inhalte stark macht („Deine Inhalte sind
-   voller Inspiration und ziehen Menschen an.“). Mit „Jedoch“ die Lücke,
-   **abgeleitet aus der Link-Prüfung**: z. B. Angebote weit verstreut
-   außerhalb des Hauptkanals, sodass Interessierte nie tiefer in die
-   Produkte schauen; oder: nach Mentoring/Retreat endet die Verbindung.
-   Nie eine Lücke behaupten, die die Link-Prüfung widerlegt.
+**Mail: einladend, ohne über Geld zu reden** (aktuelles Muster: Filips
+gesendete Mail an Tanina, 05.12.2026; ersetzt das Jessica-Muster). Das Prinzip:
+Die Mail ist eine Einladung und ein Geschenk, kein Verkaufs- oder Zahlenpitch.
+Sie zeigt, dass Filip den Creator **wirklich angeschaut** hat (Themen, Kanäle,
+Angebote aus der Link-Prüfung), und baut auf dem **auf, was schon da ist**.
+**Keine Eurobeträge, kein Launch, kein MRR, kein Jake Whan, keine Zitate,
+kein „Was zeigt dies?“/„Jedoch“.** Die Zahlen stehen nur im Deck.
+In dieser Reihenfolge, Absätze mit Leerzeile:
+1. **Anerkennung:** „du hast eine tolle Followerschaft auf den sozialen
+   Medien. Deine Reels gehen viral, und mit deinen Inhalten über <Thema in
+   ihren Worten>, gibst du vielen Menschen <was sie ihnen gibt>.“ Ehrlich:
+   „gehen viral“ nur, wenn Reels deutlich über der Followerzahl liegen,
+   sonst z. B. „Deine Reels berühren viele Menschen“.
+2. **Möglichkeit und Lücke aus der Link-Prüfung:** „Genau hier bietet sich
+   eine mega Möglichkeit für dich an. Aktuell ist dein Wissen mit deinen
+   <Ratschlägen/Coachings/…> <wo es verteilt ist: Insta-Feed, TikTok,
+   Website, Highlights …> verteilt. Dadurch sind viele Inhalte nicht
+   aufbauend gebündelt.“ Nie eine Lücke, die die Link-Prüfung widerlegt.
 3. **Lösung aus dem Bestehenden:** „Das kann eine Community Plattform für
-   dein <Community-Name> wie "Skool" verbessern: Du verlagerst deine besten
-   Angebote, <Workbooks/Kurse/Meditationen> und Teachings einmal in eine
-   monatlich bezahlte Community, wodurch dieses digitale Zuhause für deine
-   Community als "Evergreen" mit minimalem Aufwand von alleine weiterläuft.“
-   Kein Monatspreis in der Mail.
-4. **VIP als Option, Nutzen für die Mitglieder:** „Optional dazu könnte ein
-   VIP-Programm wie <Group Retreats / passendes Format> nochmal mehr
-   Qualität, Einkommen und vor allem persönliche Transformation bewirken.“
-   Ohne VIP-Preis und ohne Platzzahl.
-5. **Zahlen:** Launch nicht exakt, sondern groß und rund: „Mit deinen Zahlen
-   sind mehrere 10.000 € zum Launch aus der Community und dem VIP-Programm
-   zusammen möglich“ (bei einem Launch unter 20.000 €: „rund <X>.000 €“),
-   dann exakt: „danach <MRR> € jeden Monat allein durch Skool. Die genaue
-   Berechnung findest du im Deck.“
-6. **Beleg:** „In der Spiritualität werfen heute viele Creator-Communities
-   regelmäßig rund 10.000 € im Monat ab, Jake Whan zeigt es zum Beispiel.“
-   Sonst kein eigener Beleg: Phil und Jonas bzw. die Skool Games und die
-   Manifestation Masterclass nie in Mails nennen (Filip, 30.11.2026).
-7. **Links,** ohne Leerzeile direkt unter dem Beleg: „Wie es für dich genauso
-   möglich ist, erkläre ich kurz in diesem Video: `[LOOM-LINK]`“ (im
-   Gmail-Entwurf der Loom-Titel als Link; der Loom-Titel spiegelt den
-   Betreff, z. B. „Inspiration für dich und das Seelenmagie-Universum“),
-   darunter „Dein persönliches Deck: https://filip-sudermann.com/deck/<slug>“
-   (im Entwurf als „<Name> – Potenzialanalyse“ verlinkt). Follow-ups
-   behalten „Deck:“-Zeilen.
-8. **Abschluss, an ihr Ziel gebunden:** „Wünsche dir alles Beste, und schreib
-   gerne zurück, wenn du dein <Portfolio / Universum / Business> hochleveln
-   willst ;)“. Kein „kostenlos“-Satz mehr, kein „Herzlich“ vor der Signatur.
+   dich wie "Skool" verbessern: Du verlagerst deine <drei echte Inhalte>
+   einmal in eine monatlich bezahlte Community, wodurch dieses digitale
+   Zuhause für deine Community alles schön übersichtlich und interaktiv
+   anbietet.“ Kein Monatspreis.
+4. **VIP als Erweiterung für die Mitglieder:** „Neben dem könnte ein
+   VIP-Programm wie 1:1 Sessions & Group Retreats die Erfahrungen erweitern
+   und durch den persönlichen Kontakt nochmal deutlich mehr Wert und Tiefe
+   zum Verinnerlichen deiner <Lebensperspektiven / Teachings / …> bieten.“
+   Format an den Creator anpassen, ohne Preis und Platzzahl.
+5. **Links:** „Wie dies bereits viele Social Media Creator erfolgreich
+   umsetzen, und damit auch nebenbei gut Geld verdienen, erkläre ich kurz in
+   diesem Video: `[LOOM-LINK]`“ (im Gmail-Entwurf als Link mit dem Loom-Titel
+   „Ein Geschenk für <Vorname>“), direkt darunter „Dein persönliches Deck:
+   https://filip-sudermann.com/deck/<slug>“ (im Entwurf als
+   „<Name> – Potenzialanalyse“ verlinkt). Mehr Geld-Bezug als dieser
+   Halbsatz kommt nicht vor.
+6. **Abschluss:** „Wünsche dir alles Beste, und schreib gerne zurück, wenn du
+   eine dieser Ideen interessant findest und umsetzen willst ;)“. Kein
+   „kostenlos“, kein „Herzlich“.
 
-Keine Klammern mit Zusatzzahlen, keine internen Rechendetails. Die Mail soll
-nur zum Loom und zum Deck führen.
+Phil und Jonas, Skool Games und Manifestation Masterclass nie in Mails nennen
+(Filip, 30.11.2026).
 
 **Signatur** unter Mail und beiden Follow-ups (nicht unter der DM), als Text,
 nicht als klickbare Links (Zustellbarkeit, Fokus auf Loom und Deck), ohne
@@ -451,20 +445,16 @@ Filip Sudermann
 Business Growth Partner: filip-sudermann.com
 ```
 
-**Betreff:** „Inspiration für dich und <dein/deine/deinen + Community-Name aus dem Deck>“, mit dem Namen, den nur dieser
-Creator benutzt (Community-Name, Name der Follower, Marke), z. B.
-„Inspiration für dich und deine Moonies“, „Inspiration für dich und deinen Spiritual Baddies Club“, „Inspiration für dich und dein Portal of Love“. Kurz, kein
-Zitat, kein „kurz dazu“, keine Zahlen. Follow-ups: „Re: <Betreff>“. Anrede
-im Tonfall des Creators („Deinen“ groß, wenn er so schreibt). Muster von
-Filip am 29.11.2026 abgenommen.
+**Betreff:** „Hey <Vorname> - Ein Geschenk für dich und deine Community!“
+(Filip, 05.12.2026). Follow-ups: „Re: <Betreff>“. Anrede „Hey <Vorname>,“.
 
 **Dazu:**
 - **Follow-up 1 nach 3 Tagen:** nur die Links und „ein kurzes Ja oder Nein
   reicht“.
 - **Follow-up 2 nach weiteren 5 Tagen:** Gewinnbeteiligung, Kickoff-Call als
-  einziger Aufwand, ehrlicher Ausstieg.
-- **Instagram-DM:** unter 60 Wörter, Aufhänger, Loom- und Deck-Link, eine
-  Frage.
+  einziger Aufwand, ehrlicher Ausstieg. Keine Eurobeträge.
+- **Instagram-DM:** unter 60 Wörter, einladend wie die Mail (Anerkennung,
+  Idee, Geschenk), Loom- und Deck-Link, eine Frage. Keine Eurobeträge.
 
 ## 7. Abliefern (geht automatisch live, kein Merge-Schritt)
 
