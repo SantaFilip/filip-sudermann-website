@@ -43,6 +43,8 @@ export default {
     { platform: 'TikTok', followers: 65600 },
   ],
   kennzahlen: { hauptplattform: 'Instagram', likes: 3371.2, kommentare: 13.5, views: 101559.8, posts: 12, stand: '04.12.2026' },
+  // Deck vor dem TikTok-Zuschlag (05.12.2026) gebaut, Zahlen bleiben eingefroren
+  tiktokZuschlag: false,
   channelsLeft: ['Instagram', 'TikTok'],
   channelsRight: ['Podcast'],
 

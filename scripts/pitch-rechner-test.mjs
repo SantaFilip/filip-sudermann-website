@@ -50,3 +50,23 @@ for (const d of readdirSync(ordner).filter((x) => x.endsWith('.js') && x !== 'in
 }
 
 console.log('Rechner stimmt (Excel-Basis mit Abo-Quote 0,375 %, VIP 10 % der Abo-Kaeufer, max. 15, VIP-Preis-Regel).');
+
+// TikTok-Zuschlag (Filip, 05.12.2026): ab gleich vielen TikTok-Followern zaehlen
+// 50 % der Mehrfollower zur Kaeufer-Basis, Score bleibt Instagram.
+{
+  const { berechnePotenzial: bp } = await import('../src/pitch/potenzial.js');
+  const basisDeck = {
+    reach: [{ platform: 'Instagram', followers: 40000 }, { platform: 'TikTok', followers: 100000 }],
+    kennzahlen: { hauptplattform: 'Instagram', likes: 800, kommentare: 20, views: 15000 },
+    community: { price: 29 }, premium: [{ price: 1000 }],
+  };
+  const mit = bp(basisDeck);
+  const ohne = bp({ ...basisDeck, tiktokZuschlag: false });
+  assert.equal(mit.zuschlag, 30000);
+  assert.equal(mit.basis, 70000);
+  assert.equal(mit.score, ohne.score, 'Score darf sich durch TikTok nicht aendern');
+  assert.ok(mit.kaeufer.low > ohne.kaeufer.low);
+  const kleiner = bp({ ...basisDeck, reach: [{ platform: 'Instagram', followers: 40000 }, { platform: 'TikTok', followers: 39000 }] });
+  assert.equal(kleiner.zuschlag, 0, 'TikTok unter Instagram: kein Zuschlag');
+  console.log('TikTok-Zuschlag stimmt (50 % der Mehrfollower ab gleicher Followerzahl).');
+}

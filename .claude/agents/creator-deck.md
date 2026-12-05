@@ -199,7 +199,13 @@ Der Rechner ist `src/pitch/potenzial.js`, eine 1:1-Kopie von Filips Excel
   YouTube …). Podcast- und Telegram-Gruppen nur, wenn eine echte Zahl
   öffentlich ist. Die Zahlen werden **nie addiert**: Das Publikum überschneidet
   sich. Der Rechner nimmt nur die Follower der Hauptplattform, passend zu
-  deren Ø-Werten. Auch in Texten keine Summen wie „über 150.000 Follower auf
+  deren Ø-Werten. **Ausnahme TikTok-Zuschlag (Filip, 05.12.2026):** Hat der
+  Creator auf TikTok mindestens so viele Follower wie auf Instagram, rechnet
+  der Rechner automatisch 50 % der TikTok-Mehrfollower zur Käufer-Basis dazu
+  (Score und Engagement-Rate bleiben Instagram). Dafür muss TikTok in `reach`
+  stehen; das Deck zeigt die Zeile „+ 50 % TikTok-Mehrfollower“. Nicht
+  `tiktokZuschlag: false` setzen, das steht nur in den alten Decks (Neda,
+  Nicole, Tanina), deren Zahlen eingefroren sind. Auch in Texten keine Summen wie „über 150.000 Follower auf
   drei Plattformen“, sondern jede Plattform einzeln nennen.
 - **Preise:**
   - Low-Ticket = `community.price` (Skool pro Monat).

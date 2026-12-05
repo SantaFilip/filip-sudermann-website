@@ -351,6 +351,7 @@ function WerIstFilip({ c, neu }) {
           <div data-export="2-potenzial-rechner" className={`overflow-hidden bg-white text-[10px] leading-[1.45] ${neu ? 'rounded-xl shadow-[0_10px_24px_-12px_rgba(29,42,90,0.45)] ring-1 ring-[#1d2a5a]/15' : 'rounded border border-[#1d2a5a]/30'}`}>
             <Kopf>Engagement Score · {k.hauptplattform}</Kopf>
             <Zeile label={`Follower ${k.hauptplattform}`} wert={kurz(p.follower)} />
+            {p.zuschlag > 0 && <Zeile label="+ 50 % TikTok-Mehrfollower" wert={kurz(p.zuschlag)} />}
             <Zeile label="Ø Likes / Kommentare" wert={`${kurz(k.likes)} / ${k.kommentare.toLocaleString('de-DE', { maximumFractionDigits: 1 })}`} />
             <Zeile label="Ø Views pro Post" wert={kurz(k.views)} />
             <Zeile label="Engagement Rate" wert={`${(p.engagementRate * 100).toLocaleString('de-DE', { maximumFractionDigits: 2 })} %`} />
