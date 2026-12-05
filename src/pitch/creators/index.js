@@ -17,7 +17,8 @@ import deniseLembrecht from './denise-lembrecht';
 import lauraWacker from './laura-wacker';
 import tanitaRomina from './tanita-romina';
 import nadineFlamm from './nadine-flamm';
+import taninaArambasic from './tanina-arambasic';
 
-const CREATORS = [nedaRezawi, jessicaLenz, nicoleFrizler, annaKluger, deniseLembrecht, lauraWacker, tanitaRomina, nadineFlamm];
+const CREATORS = [nedaRezawi, jessicaLenz, nicoleFrizler, annaKluger, deniseLembrecht, lauraWacker, tanitaRomina, nadineFlamm, taninaArambasic];
 
 export const findeCreator = (slug) => CREATORS.find((c) => c.slug === slug);
