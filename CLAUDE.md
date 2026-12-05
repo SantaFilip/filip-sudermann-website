@@ -63,6 +63,11 @@ Ergebnis zuerst, dann was Filip als Nächstes tun muss.
 
 - Deutschsprachig, Spiritualität, Mindset oder Bewusstsein, **10.000–100.000
   Instagram-Follower**. Es zählt nur Instagram, Plattformen werden nie addiert.
+  Ausnahme **TikTok-Zuschlag** (05.12.2026, für alle Decks ab diesem Tag):
+  Hat der Creator auf TikTok mindestens so viele Follower wie auf Instagram,
+  zählen 50 % der TikTok-Mehrfollower zur Käufer-Basis; Score und
+  Engagement bleiben Instagram. Alte Decks (Neda, Nicole, Tanina) sind mit
+  `tiktokZuschlag: false` eingefroren.
 - **Creator mit und ohne bestehendes Angebot** sind willkommen. Raus nur, wer
   schon ein komplettes System hat: bezahlte Community, Website und
   High-Ticket-Angebot.

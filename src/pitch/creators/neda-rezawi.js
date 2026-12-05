@@ -36,6 +36,8 @@ export default {
   // vom 16.-20.11.2026, keins angepinnt (TikTok ohne angepinnte: 7 Videos,
   // Ø 2.058 Views; YouTube: 15 Videos, Ø 1.272 Views).
   kennzahlen: { hauptplattform: 'Instagram', likes: 160.5, kommentare: 4.2, views: 7775, posts: 12, stand: '20.11.2026' },
+  // Deck vor dem TikTok-Zuschlag (05.12.2026) gebaut, Zahlen bleiben eingefroren
+  tiktokZuschlag: false,
   channelsLeft: ['Instagram', 'YouTube', 'TikTok'],
   channelsRight: ['Podcast', 'Telegram'],
 

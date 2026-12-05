@@ -49,15 +49,17 @@ export function scoreLabel(score) {
  * @param {number} e.views     Ø Views pro Post (C14)
  * @param {number} e.preisLow  Low-Ticket-Preis (C21)
  * @param {number} e.preisHigh High-Ticket-Preis (D21)
+ * @param {number} [e.basis]   Kaeufer-Basis; Standard = follower. Mit
+ *   TikTok-Zuschlag groesser als follower (siehe berechnePotenzial).
  */
-export function rechne({ follower, likes, kommentare, views, preisLow, preisHigh }) {
+export function rechne({ follower, likes, kommentare, views, preisLow, preisHigh, basis = follower }) {
   const a = ANNAHMEN;
   const engagementRate = follower > 0 ? (likes + kommentare) / follower : 0; // C15
   const score = follower > 0 // C16
     ? Math.min(100, runde((likes / follower * 40 + kommentare / follower * 50 + views / follower * 10) / 0.05))
     : 0;
   const faktor = Math.min(1.4, Math.max(0.4, score / 50));
-  const kaeuferLow = Math.max(1, runde(follower * a.convLow * faktor * a.realismus)); // C27
+  const kaeuferLow = Math.max(1, runde(basis * a.convLow * faktor * a.realismus)); // C27
   const kaeuferHigh = Math.min(a.maxVip, runde(kaeuferLow * a.vipAnteil)); // 10 % der Abo-Kaeufer, gedeckelt
   const bruttoLow = kaeuferLow * preisLow; // C28
   const bruttoHigh = kaeuferHigh * preisHigh;
@@ -78,11 +80,29 @@ export function rechne({ follower, likes, kommentare, views, preisLow, preisHigh
 // Hauptplattform. Plattformen nicht addieren: das Publikum ueberschneidet sich,
 // und die Ø-Werte gehoeren nur zu dieser einen Plattform.
 // Low-Ticket = Skool-Preis, High-Ticket = erstes Premium-Angebot.
+//
+// TikTok-Zuschlag (Filip, 05.12.2026): Hat der Creator auf TikTok mindestens
+// so viele Follower wie auf Instagram, zaehlen 50 % der TikTok-Mehrfollower
+// zur Kaeufer-Basis. Score und Engagement-Rate bleiben reine Instagram-Werte.
+// Gilt fuer alle Decks ab 05.12.2026; aeltere Decks stehen mit
+// `tiktokZuschlag: false` in der Datendatei und rechnen wie bisher.
+export const TIKTOK_ZUSCHLAG = 0.5;
+
+export function tiktokZuschlag(c) {
+  if (c.tiktokZuschlag === false) return 0;
+  const ig = c.reach.find((r) => r.platform === c.kennzahlen.hauptplattform)?.followers ?? 0;
+  const tt = c.reach.find((r) => r.platform === 'TikTok')?.followers ?? 0;
+  return tt >= ig && tt > 0 ? Math.round((tt - ig) * TIKTOK_ZUSCHLAG) : 0;
+}
+
 export function berechnePotenzial(c) {
   const k = c.kennzahlen;
   const follower = c.reach.find((r) => r.platform === k.hauptplattform).followers;
+  const zuschlag = tiktokZuschlag(c);
   return {
     follower,
+    zuschlag,
+    basis: follower + zuschlag,
     ...rechne({
       follower,
       likes: k.likes,
@@ -90,6 +110,7 @@ export function berechnePotenzial(c) {
       views: k.views,
       preisLow: c.community.price,
       preisHigh: c.premium[0].price,
+      basis: follower + zuschlag,
     }),
   };
 }
